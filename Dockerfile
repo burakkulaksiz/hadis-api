@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1
+# Veritabanı imaj içinde üretilir: build sırasında jsDelivr'dan indirilir, içe aktarılır ve doğrulanır.
+FROM python:3.13-slim AS base
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1
+RUN pip install --no-cache-dir uv==0.11.*
+WORKDIR /app
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
+COPY hadis ./hadis
+
+FROM base AS data
+# Import + sayım kontrolü; kontrol başarısızsa build durur.
+RUN --mount=type=secret,id=ca,required=false \
+    if [ -f /run/secrets/ca ]; then export SSL_CERT_FILE=/run/secrets/ca; fi; \
+    .venv/bin/python -m hadis.importers.fawaz \
+ && .venv/bin/python -c "import sqlite3; c=sqlite3.connect('data/hadis.db'); c.execute('PRAGMA journal_mode=DELETE'); c.execute('VACUUM'); c.close()"
+
+FROM base
+RUN useradd --system --no-create-home app
+# Salt okunur kullanım: dosya root'a ait kalır, app kullanıcısı yalnızca okur.
+COPY --from=data /app/data/hadis.db /app/data/hadis.db
+USER app
+ENV HADIS_DB=/app/data/hadis.db
+EXPOSE 8080
+CMD [".venv/bin/uvicorn", "hadis.api:app", "--host", "0.0.0.0", "--port", "8080", "--proxy-headers", "--forwarded-allow-ips", "*"]

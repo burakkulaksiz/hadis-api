@@ -1,0 +1,27 @@
+# Fly.io yapılandırması. `app` adını kendi uygulama adınla değiştir (fly apps create <ad>).
+app = "hadis-api-CHANGE-ME"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HADIS_DB = "/app/data/hadis.db"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"   # boştayken durur -> maliyet ~0
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
