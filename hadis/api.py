@@ -246,6 +246,47 @@ def random_hadith(collection: str | None = None, grade: str | None = GradeParam,
         return hadith_detail(conn, row[0])
 
 
+@router.get("/read/unique")
+def read_unique(page: int = Query(1, ge=1), per_page: int = Query(20, ge=1, le=100),
+                include_zawaid: bool = Query(False, description="Editörün (ed-Dağıstânî) eklediği zevâid hadisler")):
+    """Tekrarsız okuma: Buhârî, Zebîdî'nin et-Tecrîdü's-Sarîh sırasıyla (OpenITI).
+
+    Her madde Tecrîd metnini ve kaynağın verdiği Buhârî numarasındaki hadisi (Arapça + Türkçe) içerir.
+    """
+    schemes = ("openiti.tajrid", "openiti.tajrid.zawaid") if include_zawaid else ("openiti.tajrid",)
+    with db() as conn:
+        coll = conn.execute("SELECT id FROM collections WHERE slug='tajrid-sarih'").fetchone()
+        if coll is None:
+            raise HTTPException(404, "Tecrîd verisi yüklenmemiş")
+        ph = ",".join("?" * len(schemes))
+        base = f"""FROM hadiths h JOIN hadith_numbers n ON n.hadith_id = h.id
+                   WHERE h.collection_id = ? AND n.scheme IN ({ph})"""
+        total = conn.execute(f"SELECT COUNT(*) {base}", (coll[0], *schemes)).fetchone()[0]
+        rows = conn.execute(
+            f"""SELECT h.id, n.value, n.scheme, s.name_ar AS section {base.replace('WHERE', 'LEFT JOIN sections s ON s.id = h.section_id WHERE')}
+                ORDER BY h.sort_key LIMIT ? OFFSET ?""",
+            (coll[0], *schemes, per_page, (page - 1) * per_page)).fetchall()
+        items = []
+        for r in rows:
+            t = conn.execute(
+                """SELECT t.text, e.code AS edition, e.version, src.code AS source, src.license
+                   FROM hadith_texts t JOIN editions e ON e.id = t.edition_id JOIN sources src ON src.id = e.source_id
+                   WHERE t.hadith_id = ?""", (r["id"],)).fetchone()
+            links = conn.execute(
+                """SELECT l.hadith_id_b, json_extract(l.note, '$.ref') AS ref, json_extract(l.note, '$.primary') AS prim,
+                          json_extract(l.note, '$.overlap') AS overlap
+                   FROM hadith_links l WHERE l.hadith_id_a = ? ORDER BY prim DESC, ref""", (r["id"],)).fetchall()
+            primary = links[0] if links else None
+            items.append({
+                "tajrid": {"number": r["value"], "zawaid": r["scheme"].endswith("zawaid"), "section_ar": r["section"],
+                           **(dict(t) if t else {})},
+                "bukhari_refs": [l["ref"] for l in links],
+                "text_overlap": primary["overlap"] if primary else None,
+                "hadith": hadith_detail(conn, primary["hadith_id_b"]) if primary else None,
+            })
+        return paginate(page, per_page, total, items)
+
+
 @app.get("/health")
 def health():
     with db() as conn:

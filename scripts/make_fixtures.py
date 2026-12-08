@@ -41,6 +41,18 @@ def main():
             p.write_text(json.dumps({"metadata": meta, "hadiths": hs}, ensure_ascii=False, indent=1), encoding="utf-8")
             print(code, [num_str(h["hadithnumber"]) for h in hs])
     (OUT / "editions.json").write_text(json.dumps(subset, ensure_ascii=False, indent=1), encoding="utf-8")
+    tajrid_fixture()
+
+
+def tajrid_fixture():
+    """Tecrîd dosyasının başı (başlık + ilk maddeler, bir zevâid dahil): gerçek dosyadan kesit."""
+    from hadis.importers import openiti_tajrid as t
+    lines = t.fetch().decode("utf-8").splitlines(keepends=True)
+    end = next(i for i, l in enumerate(lines) if l.startswith("### | 8 -"))
+    out = ROOT / "tests" / "fixtures" / "openiti" / t.RAW.name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("".join(lines[:end]), encoding="utf-8")
+    print("tajrid fixture:", out.name, end, "satır")
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ FROM base AS data
 RUN --mount=type=secret,id=ca,required=false \
     if [ -f /run/secrets/ca ]; then export SSL_CERT_FILE=/run/secrets/ca; fi; \
     .venv/bin/python -m hadis.importers.fawaz \
+ && .venv/bin/python -m hadis.importers.openiti_tajrid \
  && .venv/bin/python -c "import sqlite3; c=sqlite3.connect('data/hadis.db'); c.execute('PRAGMA journal_mode=DELETE'); c.execute('VACUUM'); c.close()"
 
 FROM base

@@ -5,8 +5,10 @@ import pytest
 from fastapi.testclient import TestClient
 
 import hadis.importers.fawaz as fawaz
+import hadis.importers.openiti_tajrid as tajrid
 
 FIXTURES = Path(__file__).parent / "fixtures" / "fawazahmed0" / "1"
+TAJRID_FIXTURE = Path(__file__).parent / "fixtures" / "openiti" / tajrid.RAW.name
 BOOKS = ["bukhari", "abudawud", "nasai"]
 
 
@@ -24,8 +26,10 @@ def db_path(tmp_path_factory):
     mp = pytest.MonkeyPatch()
     mp.setattr(fawaz, "RAW_DIR", FIXTURES)
     path = tmp_path_factory.mktemp("db") / "test.db"
+    mp.setattr(tajrid, "RAW", TAJRID_FIXTURE)
     conn = fawaz.run(path, books=BOOKS, log=lambda *a: None)
     conn.close()
+    tajrid.run(path, log=lambda *a: None)[0].close()
     yield path
     mp.undo()
 

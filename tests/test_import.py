@@ -63,5 +63,13 @@ def test_provenance(db_path):
     c = sqlite3.connect(db_path)
     rows = c.execute("""SELECT e.code, e.version, e.content_sha256, s.code FROM editions e
                         JOIN sources s ON s.id = e.source_id""").fetchall()
-    assert len(rows) == 9
-    assert all(v == "1" and sha and len(sha) == 64 and src == "fawazahmed0" for _, v, sha, src in rows)
+    fawaz_rows = [r for r in rows if r[3] == "fawazahmed0"]
+    assert len(fawaz_rows) == 9
+    assert all(v == "1" and sha and len(sha) == 64 for _, v, sha, _ in fawaz_rows)
+    openiti = [r for r in rows if r[3] == "openiti"]
+    assert len(openiti) == 1 and openiti[0][1] == fawaz_openiti_commit() and len(openiti[0][2]) == 64
+
+
+def fawaz_openiti_commit():
+    from hadis.importers.openiti_tajrid import COMMIT
+    return COMMIT

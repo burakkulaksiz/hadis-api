@@ -5,7 +5,7 @@ def test_collections(client):
     r = client.get("/collections")
     assert r.status_code == 200
     by = {c["slug"]: c for c in r.json()}
-    assert set(by) == {"bukhari", "abudawud", "nasai"}
+    assert set(by) == {"bukhari", "abudawud", "nasai", "tajrid-sarih"}
     assert by["bukhari"]["hadith_count"] == 13
     assert by["bukhari"]["languages"] == ["ar", "tr"]
     assert {e["code"] for e in by["bukhari"]["editions"]} == {"ara-bukhari", "ara-bukhari1", "tur-bukhari"}
