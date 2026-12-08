@@ -246,45 +246,112 @@ def random_hadith(collection: str | None = None, grade: str | None = GradeParam,
         return hadith_detail(conn, row[0])
 
 
-@router.get("/read/unique")
-def read_unique(page: int = Query(1, ge=1), per_page: int = Query(20, ge=1, le=100),
-                include_zawaid: bool = Query(False, description="Editörün (ed-Dağıstânî) eklediği zevâid hadisler")):
-    """Tekrarsız okuma: Buhârî, Zebîdî'nin et-Tecrîdü's-Sarîh sırasıyla (OpenITI).
+READ_ORDER = ("bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik")
+READ_BASIS = {
+    "bukhari": "Zebîdî, et-Tecrîdü's-Sarîh (OpenITI): kaynaktaki Buhârî numarasıyla.",
+    "muslim": "Humeydî, el-Cem' beyne's-Sahîhayn (OpenITI): yalnızca Müslim'in ferdi olan hadisler. "
+              "Kategori kaynaktan, Müslim numarası hesaplanmış eşleşmeden (skor >= 0.5).",
+    "abudawud": "Zubair Ali Zai'nin Buhârî/Müslim atıfı olan hadisler çıkarıldı (kaynak: fawazahmed0 dereceleri). "
+                "Kitap içi tekrarlar ayıklanmadı.",
+}
+READ_MIN_SCORE = 0.5   # Humeydî -> Müslim hesaplanmış eşleşmede okuma listesi için alt sınır
+OTHER_BASIS = "Kaynağa dayalı tekrar verisi yok: tüm hadisler gösterilir."
 
-    Her madde Tecrîd metnini ve kaynağın verdiği Buhârî numarasındaki hadisi (Arapça + Türkçe) içerir.
-    """
-    schemes = ("openiti.tajrid", "openiti.tajrid.zawaid") if include_zawaid else ("openiti.tajrid",)
-    with db() as conn:
-        coll = conn.execute("SELECT id FROM collections WHERE slug='tajrid-sarih'").fetchone()
-        if coll is None:
-            raise HTTPException(404, "Tecrîd verisi yüklenmemiş")
+
+def _unique_ids(conn, collection, include_zawaid=False):
+    """(toplam, sorgu, parametreler): sıralı (hadith_id, extra) listesi veren SQL."""
+    if collection == "bukhari":
+        schemes = ("openiti.tajrid", "openiti.tajrid.zawaid") if include_zawaid else ("openiti.tajrid",)
         ph = ",".join("?" * len(schemes))
-        base = f"""FROM hadiths h JOIN hadith_numbers n ON n.hadith_id = h.id
-                   WHERE h.collection_id = ? AND n.scheme IN ({ph})"""
-        total = conn.execute(f"SELECT COUNT(*) {base}", (coll[0], *schemes)).fetchone()[0]
-        rows = conn.execute(
-            f"""SELECT h.id, n.value, n.scheme, s.name_ar AS section {base.replace('WHERE', 'LEFT JOIN sections s ON s.id = h.section_id WHERE')}
-                ORDER BY h.sort_key LIMIT ? OFFSET ?""",
-            (coll[0], *schemes, per_page, (page - 1) * per_page)).fetchall()
-        items = []
-        for r in rows:
-            t = conn.execute(
-                """SELECT t.text, e.code AS edition, e.version, src.code AS source, src.license
-                   FROM hadith_texts t JOIN editions e ON e.id = t.edition_id JOIN sources src ON src.id = e.source_id
-                   WHERE t.hadith_id = ?""", (r["id"],)).fetchone()
-            links = conn.execute(
-                """SELECT l.hadith_id_b, json_extract(l.note, '$.ref') AS ref, json_extract(l.note, '$.primary') AS prim,
-                          json_extract(l.note, '$.overlap') AS overlap
-                   FROM hadith_links l WHERE l.hadith_id_a = ? ORDER BY prim DESC, ref""", (r["id"],)).fetchall()
-            primary = links[0] if links else None
-            items.append({
-                "tajrid": {"number": r["value"], "zawaid": r["scheme"].endswith("zawaid"), "section_ar": r["section"],
-                           **(dict(t) if t else {})},
-                "bukhari_refs": [l["ref"] for l in links],
-                "text_overlap": primary["overlap"] if primary else None,
-                "hadith": hadith_detail(conn, primary["hadith_id_b"]) if primary else None,
-            })
-        return paginate(page, per_page, total, items)
+        return (f"""SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id
+                    JOIN hadith_numbers n ON n.hadith_id = h.id
+                    WHERE c.slug = 'tajrid-sarih' AND n.scheme IN ({ph}) ORDER BY h.sort_key""", schemes)
+    if collection == "muslim":
+        return ("""SELECT l.hadith_id_b FROM hadith_links l JOIN hadiths m ON m.id = l.hadith_id_b
+                   WHERE l.relation = 'humaydi_muslim' AND json_extract(l.note, '$.category') = 'muslim'
+                     AND json_extract(l.note, '$.score') >= ?
+                   GROUP BY l.hadith_id_b ORDER BY MIN(m.sort_key)""", (READ_MIN_SCORE,))
+    return ("""SELECT h.id FROM hadiths h JOIN collections c ON c.id = h.collection_id
+               WHERE c.slug = ? AND NOT EXISTS (
+                 SELECT 1 FROM hadith_links l JOIN hadiths t ON t.id = l.hadith_id_b
+                 JOIN collections tc ON tc.id = t.collection_id
+                 WHERE l.hadith_id_a = h.id AND l.relation = 'takhrij' AND tc.slug IN ('bukhari', 'muslim'))
+               ORDER BY h.sort_key""", (collection,))
+
+
+def _tajrid_item(conn, tid):
+    r = conn.execute("""SELECT n.value, n.scheme, s.name_ar FROM hadiths h JOIN hadith_numbers n ON n.hadith_id = h.id
+                        LEFT JOIN sections s ON s.id = h.section_id WHERE h.id = ?""", (tid,)).fetchone()
+    t = conn.execute(
+        """SELECT t.text, e.code AS edition, e.version, src.code AS source, src.license
+           FROM hadith_texts t JOIN editions e ON e.id = t.edition_id JOIN sources src ON src.id = e.source_id
+           WHERE t.hadith_id = ?""", (tid,)).fetchone()
+    links = conn.execute(
+        """SELECT l.hadith_id_b, json_extract(l.note, '$.ref') AS ref, json_extract(l.note, '$.primary') AS prim,
+                  json_extract(l.note, '$.overlap') AS overlap
+           FROM hadith_links l WHERE l.hadith_id_a = ? ORDER BY prim DESC, ref""", (tid,)).fetchall()
+    primary = links[0] if links else None
+    return {
+        "tajrid": {"number": r["value"], "zawaid": r["scheme"].endswith("zawaid"), "section_ar": r["name_ar"],
+                   **(dict(t) if t else {})},
+        "bukhari_refs": [l["ref"] for l in links],
+        "text_overlap": primary["overlap"] if primary else None,
+        "hadith": hadith_detail(conn, primary["hadith_id_b"]) if primary else None,
+    }
+
+
+def _muslim_item(conn, hid):
+    rows = conn.execute(
+        """SELECT n.value AS humaydi_number, json_extract(l.note, '$.score') AS score
+           FROM hadith_links l JOIN hadith_numbers n ON n.hadith_id = l.hadith_id_a AND n.scheme = 'openiti.humaydi'
+           WHERE l.hadith_id_b = ? AND l.relation = 'humaydi_muslim'""", (hid,)).fetchall()
+    return {"humaydi": [dict(r) for r in rows], "hadith": hadith_detail(conn, hid)}
+
+
+@router.get("/read/unique")
+def read_unique(collection: str = Query("bukhari", description="Kitap: " + ", ".join(READ_ORDER)),
+                page: int = Query(1, ge=1), per_page: int = Query(20, ge=1, le=100),
+                include_zawaid: bool = Query(False, description="Buhârî: editörün (ed-Dağıstânî) eklediği zevâid")):
+    """Tekrarsız okuma (Kütüb-i Sitte geneli). Önerilen sıra: Buhârî → Müslim → Ebû Dâvûd → diğerleri.
+
+    - Buhârî: Tecrîd-i Sarîh sırasıyla.
+    - Müslim: Humeydî'ye göre Buhârî'de olmayan (Müslim'in ferdi) hadisler.
+    - Ebû Dâvûd: Buhârî/Müslim'e atfı olanlar (Zubair Ali Zai) çıkarılmış.
+    - Diğerleri: kaynağa dayalı tekrar verisi yok, hepsi gelir.
+    """
+    if collection not in READ_ORDER:
+        raise HTTPException(422, f"Geçersiz kitap. Seçenekler: {', '.join(READ_ORDER)}")
+    with db() as conn:
+        get_collection(conn, collection)
+        sql, params = _unique_ids(conn, collection, include_zawaid)
+        total = conn.execute(f"SELECT COUNT(*) FROM ({sql})", params).fetchone()[0]
+        ids = [r[0] for r in conn.execute(f"{sql} LIMIT ? OFFSET ?", (*params, per_page, (page - 1) * per_page))]
+        if collection == "bukhari":
+            items = [_tajrid_item(conn, i) for i in ids]
+        elif collection == "muslim":
+            items = [_muslim_item(conn, i) for i in ids]
+        else:
+            items = [{"hadith": hadith_detail(conn, i)} for i in ids]
+        out = paginate(page, per_page, total, items)
+        out["collection"] = collection
+        out["basis"] = READ_BASIS.get(collection, OTHER_BASIS)
+        return out
+
+
+@router.get("/read/unique/summary")
+def read_unique_summary():
+    """Her kitap için tekrarsız okuma listesindeki hadis sayısı."""
+    with db() as conn:
+        out = []
+        for c in READ_ORDER:
+            if conn.execute("SELECT 1 FROM collections WHERE slug=?", (c,)).fetchone() is None:
+                continue
+            sql, params = _unique_ids(conn, c)
+            unique = conn.execute(f"SELECT COUNT(*) FROM ({sql})", params).fetchone()[0]
+            total = conn.execute("SELECT COUNT(*) FROM hadiths h JOIN collections k ON k.id=h.collection_id WHERE k.slug=?",
+                                 (c,)).fetchone()[0]
+            out.append({"collection": c, "unique": unique, "total": total, "basis": READ_BASIS.get(c, OTHER_BASIS)})
+        return out
 
 
 @app.get("/health")

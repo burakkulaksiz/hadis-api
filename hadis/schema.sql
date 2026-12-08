@@ -66,7 +66,8 @@ CREATE TABLE IF NOT EXISTS hadiths (
   id             INTEGER PRIMARY KEY,
   collection_id  INTEGER NOT NULL REFERENCES collections(id),
   section_id     INTEGER REFERENCES sections(id),
-  sort_key       REAL NOT NULL
+  sort_key       REAL NOT NULL,
+  attributes_json TEXT               -- kaynağa özgü ek bilgiler (ör. Humeydî kategorisi)
 );
 CREATE INDEX IF NOT EXISTS ix_hadiths_coll ON hadiths(collection_id, sort_key);
 CREATE INDEX IF NOT EXISTS ix_hadiths_section ON hadiths(section_id, sort_key);

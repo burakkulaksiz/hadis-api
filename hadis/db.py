@@ -4,12 +4,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB = ROOT / "data" / "hadis.db"
 SCHEMA = Path(__file__).with_name("schema.sql")
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 # Eski veritabanlarına eklenecek sütunlar: (tablo, sütun, tanım)
 MIGRATIONS = [
     ("collections", "collection_grade", "TEXT"),
     ("collections", "collection_grade_basis", "TEXT"),
+    ("hadiths", "attributes_json", "TEXT"),
 ]
 
 

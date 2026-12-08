@@ -5,10 +5,19 @@ import pytest
 from fastapi.testclient import TestClient
 
 import hadis.importers.fawaz as fawaz
+import hadis.importers.openiti_common as ocommon
+import hadis.importers.openiti_humaydi as humaydi
 import hadis.importers.openiti_tajrid as tajrid
+import hadis.importers.takhrij_links as takhrij
 
 FIXTURES = Path(__file__).parent / "fixtures" / "fawazahmed0" / "1"
 TAJRID_FIXTURE = Path(__file__).parent / "fixtures" / "openiti" / tajrid.RAW.name
+HUMAYDI_FIXTURE = Path(__file__).parent / "fixtures" / "openiti" / (humaydi.VERSION_URI + ".txt")
+
+
+def fake_openiti_fetch(repo, commit, path, refresh=False):
+    f = Path(__file__).parent / "fixtures" / "openiti" / (path.rsplit("/", 1)[-1] + ".txt")
+    return f.read_bytes(), f
 BOOKS = ["bukhari", "abudawud", "nasai"]
 
 
@@ -30,6 +39,9 @@ def db_path(tmp_path_factory):
     conn = fawaz.run(path, books=BOOKS, log=lambda *a: None)
     conn.close()
     tajrid.run(path, log=lambda *a: None)[0].close()
+    mp.setattr(humaydi, "fetch", fake_openiti_fetch)
+    humaydi.run(path, log=lambda *a: None)[0].close()
+    takhrij.run(path, log=lambda *a: None).close()
     yield path
     mp.undo()
 

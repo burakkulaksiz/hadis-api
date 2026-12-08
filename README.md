@@ -21,16 +21,29 @@ Doküman: http://localhost:8000/docs. Veritabanı varsayılan olarak `data/hadis
 | `GET /collections/{slug}/sections/{no}/hadiths?page=&per_page=` | Bölümdeki hadisler |
 | `GET /search?q=&lang=ar\|tr&collection=&grade=&scholar=` | Arama |
 | `GET /random?collection=&grade=&scholar=` | Rastgele hadis |
-| `GET /read/unique?page=&per_page=&include_zawaid=` | Tekrarsız okuma: Buhârî, Zebîdî'nin *et-Tecrîdü's-Sarîh* sırasıyla |
+| `GET /read/unique?collection=&page=&per_page=&include_zawaid=` | Tekrarsız okuma (Kütüb-i Sitte geneli) |
+| `GET /read/unique/summary` | Her kitapta tekrarsız listede kaç hadis olduğu |
 
 `grade` şu değerlerden biri olur: `sahih`, `hasen`, `zayif`, `mevzu`, `diger`. Bu değer derece metninden türetilir; orijinal derece metni de yanıtta gelir. Kurallar: `hadis/normalize.py`.
 
-## Tekrarsız okuma (Tecrîd-i Sarîh)
+## Tekrarsız okuma
+Önerilen sıra: Buhârî → Müslim → Ebû Dâvûd → Tirmizî → Nesâî → İbn Mâce → Muvatta.
+
+| Kitap | Dayanak |
+|---|---|
+| Buhârî | Zebîdî, *et-Tecrîdü's-Sarîh* (OpenITI). Kaynaktaki Buhârî numarasıyla. |
+| Müslim | Humeydî, *el-Cem' beyne's-Sahîhayn* (OpenITI): yalnızca Müslim'in ferdi olanlar. Kategori kaynaktan gelir; Müslim numarası hesaplanmış eşleşmeden (skor ≥ 0.5). |
+| Ebû Dâvûd | Zubair Ali Zai'nin Buhârî/Müslim atfı olan hadisler çıkarılır. |
+| Diğerleri | Kaynağa dayalı tekrar verisi yok; hepsi gösterilir. |
+
+Raporlar: `reports/tajrid-raporu.md`, `reports/humaydi-raporu.md`.
+
+### Tecrîd-i Sarîh
 - Kaynak: OpenITI `0893IbnAhmadZaynDinSharji.TajridSarih` (sabitlenmiş commit). Lisans: CC BY-NC-SA 4.0 (ticari olmayan kullanım, kaynak gösterilmeli).
 - Her madde kaynakta "(بخاري: N)" ile Buhârî numarasını verir. Bağlantı bu numarayla kurulur ve Türkçe metin `tur-bukhari`'den gelir.
 - `include_zawaid=true` ile editör ed-Dağıstânî'nin eklediği 88 zevâid hadis de gelir. Bunlar Zebîdî'nin aslında yoktur.
 - Numarasız ya da metni düşük örtüşen maddeler `reports/tajrid-raporu.md` dosyasında listelenir.
-- Import: `uv run python -m hadis.importers.openiti_tajrid --md reports/tajrid-raporu.md` (fawaz importundan sonra çalıştırılır).
+- Import sırası: `hadis.importers.fawaz` → `openiti_tajrid` → `openiti_humaydi` → `takhrij_links`.
 
 ## Notlar
 - Kaynak metinler değiştirilmeden saklanır. Arama, ayrı tutulan `text_normalized` alanında yapılır.

@@ -42,6 +42,19 @@ def main():
             print(code, [num_str(h["hadithnumber"]) for h in hs])
     (OUT / "editions.json").write_text(json.dumps(subset, ensure_ascii=False, indent=1), encoding="utf-8")
     tajrid_fixture()
+    humaydi_fixture()
+
+
+def humaydi_fixture():
+    """Humeydî dosyasının başı (ilk maddeler, iki kategori): gerçek dosyadan kesit."""
+    from hadis.importers import openiti_humaydi as h
+    from hadis.importers.openiti_common import fetch as ofetch
+    raw, cache = ofetch(h.REPO, h.COMMIT, h.PATH)
+    lines = raw.decode("utf-8").splitlines(keepends=True)
+    end = next(i for i, l in enumerate(lines) if l.startswith("### | 13 -"))
+    out = ROOT / "tests" / "fixtures" / "openiti" / cache.name
+    out.write_text("".join(lines[:end]), encoding="utf-8")
+    print("humaydi fixture:", out.name, end, "satır")
 
 
 def tajrid_fixture():

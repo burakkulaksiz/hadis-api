@@ -66,10 +66,9 @@ def test_provenance(db_path):
     fawaz_rows = [r for r in rows if r[3] == "fawazahmed0"]
     assert len(fawaz_rows) == 9
     assert all(v == "1" and sha and len(sha) == 64 for _, v, sha, _ in fawaz_rows)
-    openiti = [r for r in rows if r[3] == "openiti"]
-    assert len(openiti) == 1 and openiti[0][1] == fawaz_openiti_commit() and len(openiti[0][2]) == 64
+    openiti = {r[0]: r for r in rows if r[3] == "openiti"}
+    from hadis.importers import openiti_humaydi, openiti_tajrid
+    assert openiti[openiti_tajrid.VERSION_URI][1] == openiti_tajrid.COMMIT
+    assert openiti[openiti_humaydi.VERSION_URI][1] == openiti_humaydi.COMMIT
+    assert all(len(r[2]) == 64 for r in openiti.values())
 
-
-def fawaz_openiti_commit():
-    from hadis.importers.openiti_tajrid import COMMIT
-    return COMMIT
