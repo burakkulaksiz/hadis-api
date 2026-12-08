@@ -19,10 +19,10 @@ RUN --mount=type=secret,id=ca,required=false \
  && .venv/bin/python -c "import sqlite3; c=sqlite3.connect('data/hadis.db'); c.execute('PRAGMA journal_mode=DELETE'); c.execute('VACUUM'); c.close()"
 
 FROM base
-RUN useradd --system --no-create-home app
-# Salt okunur kullanım: dosya root'a ait kalır, app kullanıcısı yalnızca okur.
+RUN useradd --system --no-create-home app && mkdir -p /data
+# Hadis veritabanı root'a ait kalır, app kullanıcısı yalnızca okur.
 COPY --from=data /app/data/hadis.db /app/data/hadis.db
-USER app
-ENV HADIS_DB=/app/data/hadis.db
+ENV HADIS_DB=/app/data/hadis.db HADIS_USER_DB=/data/user.db
 EXPOSE 8080
-CMD [".venv/bin/uvicorn", "hadis.api:app", "--host", "0.0.0.0", "--port", "8080", "--proxy-headers", "--forwarded-allow-ips", "*"]
+# Volume root olarak bağlanır: sahipliği app kullanıcısına verip sunucuyu onunla başlat.
+CMD ["sh", "-c", "chown app /data && exec su app -s /bin/sh -c 'exec .venv/bin/uvicorn hadis.api:app --host 0.0.0.0 --port 8080 --proxy-headers --forwarded-allow-ips \"*\"'"]

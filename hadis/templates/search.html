@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_hadith.html" import card %}
+{% block title %}Ara · Hadis{% endblock %}
+{% block content %}
+<form method="get" action="/ara" class="searchform"
+      hx-get="/ara" hx-trigger="input delay:500ms, change" hx-target="#results"
+      hx-select="#results" hx-swap="outerHTML" hx-push-url="true">
+  <input name="q" type="search" value="{{ q }}" placeholder="Ara…" autocomplete="off" enterkeyhint="search"
+         {% if lang == 'ar' %}dir="rtl" lang="ar"{% endif %}>
+  <div class="filters">
+    <select name="lang" aria-label="Dil">
+      <option value="tr" {% if lang == 'tr' %}selected{% endif %}>Türkçe</option>
+      <option value="ar" {% if lang == 'ar' %}selected{% endif %}>Arapça</option>
+    </select>
+    <select name="collection" aria-label="Kitap">
+      <option value="">Tüm kitaplar</option>
+      {% for slug, n in COLLECTION_NAMES.items() %}
+      <option value="{{ slug }}" {% if collection == slug %}selected{% endif %}>{{ n }}</option>
+      {% endfor %}
+    </select>
+    <select name="grade" aria-label="Derece">
+      <option value="">Tüm dereceler</option>
+      {% for g in grades %}<option value="{{ g }}" {% if grade == g %}selected{% endif %}>{{ GRADE_LABELS[g] }}</option>{% endfor %}
+    </select>
+  </div>
+</form>
+
+<section id="results">
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if results %}
+    <p class="muted">{{ results.total }} sonuç</p>
+    {% for h in results["items"] %}{{ card(h, compact=true, lang=lang) }}{% endfor %}
+    <nav class="pager">
+      {% if page > 1 %}<a class="btn" href="/ara?q={{ q | urlencode }}&lang={{ lang }}&collection={{ collection }}&grade={{ grade }}&page={{ page - 1 }}">← Önceki</a>{% else %}<span></span>{% endif %}
+      {% if page * 20 < results.total %}<a class="btn" href="/ara?q={{ q | urlencode }}&lang={{ lang }}&collection={{ collection }}&grade={{ grade }}&page={{ page + 1 }}">Sonraki →</a>{% endif %}
+    </nav>
+  {% elif q %}<p class="muted">Sonuç yok.</p>{% endif %}
+</section>
+{% endblock %}

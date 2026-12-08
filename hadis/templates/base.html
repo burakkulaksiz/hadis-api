@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}Hadis{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body hx-boost="true">
+  <header class="topbar">
+    <a href="/" class="brand">Hadis</a>
+    <nav>
+      <a href="/">Oku</a>
+      <a href="/ara">Ara</a>
+      <form method="post" action="/cikis" class="inline"><button type="submit" class="link">Çıkış</button></form>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

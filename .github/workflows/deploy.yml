@@ -36,7 +36,20 @@ jobs:
           test -n "${{ secrets.HADIS_API_KEY }}" || { echo "::error::HADIS_API_KEY secret'ı eksik"; exit 1; }
       - name: Uygulama yoksa oluştur
         run: flyctl status --app "$FLY_APP" >/dev/null 2>&1 || flyctl apps create "$FLY_APP" --org personal
-      - name: API anahtarını ayarla
-        run: echo "HADIS_API_KEY=${{ secrets.HADIS_API_KEY }}" | flyctl secrets import --app "$FLY_APP" --stage
+      - name: Gizli değerleri ayarla
+        run: |
+          {
+            echo "HADIS_API_KEY=${{ secrets.HADIS_API_KEY }}"
+            if [ -n "${{ secrets.HADIS_WEB_PASSWORD }}" ]; then echo "HADIS_WEB_PASSWORD=${{ secrets.HADIS_WEB_PASSWORD }}"; fi
+          } | flyctl secrets import --app "$FLY_APP" --stage
+      - name: Volume yoksa oluştur (okuma ilerlemesi)
+        run: |
+          if [ "$(flyctl volumes list --app "$FLY_APP" --json | jq 'length')" = "0" ]; then
+            flyctl volumes create hadis_data --app "$FLY_APP" --region fra --size 1 --yes
+            # Volume'süz eski makine yenisiyle değiştirilecek
+            for id in $(flyctl machines list --app "$FLY_APP" --json | jq -r '.[].id'); do
+              flyctl machines destroy "$id" --app "$FLY_APP" --force
+            done
+          fi
       - name: Deploy
         run: flyctl deploy --app "$FLY_APP" --remote-only --ha=false

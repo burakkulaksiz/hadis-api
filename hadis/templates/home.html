@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tekrarsız okuma</h1>
+<ul class="books">
+  {% for r in rows %}
+  <li>
+    <a href="/oku/{{ r.slug }}" class="book">
+      <span class="name">{{ r.name }}</span>
+      <span class="count">{{ r.position }} / {{ r.total }}</span>
+      <span class="bar"><span style="width: {{ r.percent }}%"></span></span>
+    </a>
+    <details class="basis"><summary>Nasıl?</summary><p>{{ r.basis }}</p></details>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

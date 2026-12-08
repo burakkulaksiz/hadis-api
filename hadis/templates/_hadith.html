@@ -1,0 +1,37 @@
+{# Tek hadis kartı. hadith: api.hadith_detail çıktısı #}
+{% macro card(hadith, show_link=true, compact=false, lang="tr") %}
+{% set ar = hadith.texts | selectattr("kind", "equalto", "original") | selectattr("language", "equalto", "ar") | list %}
+{% set tr = hadith.texts | selectattr("language", "equalto", "tr") | list %}
+<article class="hadith">
+  <header class="meta">
+    {% if show_link %}<a href="/hadis/{{ hadith.collection.slug }}/{{ hadith.number }}">{% endif %}
+    <strong>{{ hadith.collection.name_tr }}</strong> · {{ hadith.number }}
+    {% if show_link %}</a>{% endif %}
+    {% if hadith.section and hadith.section.name_en %}<span class="muted"> · {{ hadith.section.name_en }}</span>{% endif %}
+  </header>
+
+  {% set ar_html %}{% if ar %}<p class="arabic" lang="ar" dir="rtl">{{ ar[0].text }}</p>{% else %}<p class="missing">Arapça metin kaynakta yok.</p>{% endif %}{% endset %}
+  {% set tr_html %}{% if tr %}<p class="turkish">{{ tr[0].text }}</p>{% else %}<p class="missing">Türkçe tercüme kaynakta yok.</p>{% endif %}{% endset %}
+  {% if not compact %}{{ ar_html }}{{ tr_html }}
+  {% elif lang == "ar" %}{{ ar_html }}<details class="extra"><summary>Türkçe</summary>{{ tr_html }}</details>
+  {% else %}{{ tr_html }}<details class="extra"><summary>Arapça</summary>{{ ar_html }}</details>{% endif %}
+
+  <div class="grades">
+    {% if hadith.collection_grade %}
+      <span class="badge {{ hadith.collection_grade.category }}" title="{{ hadith.collection_grade.basis }}">
+        {{ GRADE_LABELS[hadith.collection_grade.category] }} (koleksiyon)</span>
+    {% endif %}
+    {% for g in hadith.grades %}
+      <span class="badge {{ g.category }}" title="{{ g.grade }}">{{ g.scholar }}: {{ g.grade }}</span>
+    {% endfor %}
+  </div>
+
+  <details class="source">
+    <summary>Kaynak</summary>
+    <ul>
+      {% for t in hadith.texts %}<li>{{ t.edition }} · {{ t.source }} · sürüm {{ t.version }}</li>{% endfor %}
+      {% for n, v in hadith.numbers.items() %}<li>{{ n }} = {{ v }}</li>{% endfor %}
+    </ul>
+  </details>
+</article>
+{% endmacro %}

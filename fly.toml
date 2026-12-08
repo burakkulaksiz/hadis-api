@@ -7,6 +7,12 @@ primary_region = "fra"
 
 [env]
   HADIS_DB = "/app/data/hadis.db"
+  HADIS_USER_DB = "/data/user.db"
+
+# Okuma ilerlemesi için kalıcı disk (hadis veritabanı imajda, salt okunur)
+[mounts]
+  source = "hadis_data"
+  destination = "/data"
 
 [http_service]
   internal_port = 8080

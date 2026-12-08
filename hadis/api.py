@@ -5,8 +5,13 @@ import re
 import secrets
 from contextlib import contextmanager
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Security
+from pathlib import Path
+
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request, Security
+from fastapi.responses import RedirectResponse
 from fastapi.security import APIKeyHeader
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.sessions import SessionMiddleware
 
 from hadis.db import DEFAULT_DB, connect
 from hadis.normalize import GRADE_CATEGORIES, normalize
@@ -361,5 +366,20 @@ def health():
 
 
 app.include_router(router)
+
+from hadis import web  # noqa: E402  (web, api'deki fonksiyonları kullanır)
+
+app.add_middleware(SessionMiddleware, secret_key=web.session_secret(), session_cookie="hadis_oturum",
+                   max_age=60 * 60 * 24 * 365, same_site="lax", https_only=bool(os.environ.get("FLY_APP_NAME")))
+app.mount("/static", StaticFiles(directory=str(Path(__file__).with_name("static"))), name="static")
+app.include_router(web.router)
+app.include_router(web.pages)
+
+
+@app.exception_handler(web.LoginRequired)
+def _login_redirect(request: Request, exc):
+    if request.headers.get("HX-Request"):
+        return RedirectResponse("/giris", status_code=303, headers={"HX-Redirect": "/giris"})
+    return RedirectResponse("/giris", status_code=303)
 if not os.environ.get("HADIS_API_KEY"):
     log.warning("HADIS_API_KEY tanımlı değil: API anahtarsız açık.")

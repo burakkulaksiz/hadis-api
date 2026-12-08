@@ -12,6 +12,12 @@ uv run uvicorn hadis.api:app --reload
 ```
 Doküman: http://localhost:8000/docs. Veritabanı varsayılan olarak `data/hadis.db` dosyasında; `HADIS_DB` ortam değişkeniyle değiştirilebilir.
 
+## Web arayüzü
+Telefon öncelikli sayfalar: `/` (tekrarsız okuma ve ilerleme), `/oku/{kitap}`, `/hadis/{kitap}/{no}`, `/ara`.
+- Giriş şifresi: `HADIS_WEB_PASSWORD`, tanımlı değilse `HADIS_API_KEY`. İkisi de yoksa giriş kapalıdır (yerel geliştirme).
+- Okuma ilerlemesi ayrı, yazılabilir bir SQLite dosyasında tutulur: `HADIS_USER_DB` (canlıda Fly volume `/data/user.db`).
+- Jinja şablonları + htmx (`hadis/static/htmx.min.js`, sürüm 2.0.4, projeye gömülü).
+
 ## Endpoint'ler
 | Yol | Açıklama |
 |---|---|
