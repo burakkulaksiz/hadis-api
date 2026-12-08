@@ -38,7 +38,11 @@ CREATE TABLE IF NOT EXISTS collections (
   name_tr   TEXT,
   name_en   TEXT,
   name_ar   TEXT,
-  kind      TEXT NOT NULL DEFAULT 'hadith'   -- hadith | commentary
+  kind      TEXT NOT NULL DEFAULT 'hadith',  -- hadith | commentary
+  -- Koleksiyon düzeyinde kabul (ör. Sahîhayn = sahih). Hadis bazında derece DEĞİLDİR;
+  -- grades tablosuna yazılmaz. Dayanağı collection_grade_basis'te tutulur.
+  collection_grade        TEXT,
+  collection_grade_basis  TEXT
 );
 
 -- Bölüm (kitâb/bâb). Numaralandırma kaynağa bağlıdır.

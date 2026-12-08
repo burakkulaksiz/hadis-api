@@ -26,7 +26,8 @@ Doküman: http://localhost:8000/docs. Veritabanı varsayılan olarak `data/hadis
 
 ## Notlar
 - Kaynak metinler değiştirilmeden saklanır. Arama, ayrı tutulan `text_normalized` alanında yapılır.
-- Buhârî ve Müslim'de kaynakta derece yok. Bu yüzden `grade` filtresi bu iki kitaptan sonuç döndürmez.
+- Buhârî ve Müslim'de kaynakta derece yok. Proje kararı gereği bu iki kitabın tüm hadisleri koleksiyon düzeyinde sahih kabul edilir (`collection_grade`). Bu bilgi `grades` tablosuna yazılmaz. `grade=sahih` filtresi bu kitapları da kapsar; `scholar` filtresi verildiğinde koleksiyon düzeyindeki kabul uygulanmaz.
+- `HADIS_API_KEY` tanımlıysa tüm veri uçları `X-API-Key` başlığı ister. `/health` ve `/docs` her zaman açıktır.
 - Boş, eksik ya da bölümsüz kayıtlar `import_issues` tablosuna yazılır ve `reports/import-raporu.md` dosyasında listelenir.
 
 ## Test

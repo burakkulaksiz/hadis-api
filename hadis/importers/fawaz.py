@@ -36,6 +36,14 @@ BOOKS = {
 }
 
 
+# Koleksiyon düzeyinde kabul. Kaynak veri değil, proje kararıdır (kullanıcı, 2026-12-08):
+# "Buhârî ve Müslim içindeki tüm hadisler sahih kabul edilmeli."
+COLLECTION_GRADES = {
+    "bukhari": ("sahih", "Proje kararı: Sahîhayn'daki tüm hadisler sahih kabul edilir (kaynakta derece yok)."),
+    "muslim": ("sahih", "Proje kararı: Sahîhayn'daki tüm hadisler sahih kabul edilir (kaynakta derece yok)."),
+}
+
+
 def edition_specs(book):
     """(baskı kodu, dil, tür). İlk baskı dereceler ve bölümler için esas alınır."""
     return [
@@ -93,10 +101,13 @@ def upsert_source(conn):
 
 
 def upsert_collection(conn, slug, name_tr, name_en):
+    cg, basis = COLLECTION_GRADES.get(slug, (None, None))
     conn.execute(
-        """INSERT INTO collections(slug, name_tr, name_en) VALUES (?,?,?)
-           ON CONFLICT(slug) DO UPDATE SET name_tr=excluded.name_tr, name_en=excluded.name_en""",
-        (slug, name_tr, name_en),
+        """INSERT INTO collections(slug, name_tr, name_en, collection_grade, collection_grade_basis)
+           VALUES (?,?,?,?,?)
+           ON CONFLICT(slug) DO UPDATE SET name_tr=excluded.name_tr, name_en=excluded.name_en,
+             collection_grade=excluded.collection_grade, collection_grade_basis=excluded.collection_grade_basis""",
+        (slug, name_tr, name_en, cg, basis),
     )
     return conn.execute("SELECT id FROM collections WHERE slug=?", (slug,)).fetchone()[0]
 

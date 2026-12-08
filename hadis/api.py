@@ -1,9 +1,12 @@
 """Hadis API (FastAPI). Çalıştırma: uv run uvicorn hadis.api:app"""
+import logging
 import os
 import re
+import secrets
 from contextlib import contextmanager
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Security
+from fastapi.security import APIKeyHeader
 
 from hadis.db import DEFAULT_DB, connect
 from hadis.normalize import GRADE_CATEGORIES, normalize
@@ -13,6 +16,21 @@ app = FastAPI(
     version="0.1.0",
     description="Kişisel hadis API'si. Veri: fawazahmed0/hadith-api (Unlicense).",
 )
+
+log = logging.getLogger("hadis.api")
+api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+def require_api_key(key: str | None = Security(api_key_header)):
+    """HADIS_API_KEY tanımlıysa X-API-Key başlığı zorunludur; tanımlı değilse API açıktır (yerel geliştirme)."""
+    expected = os.environ.get("HADIS_API_KEY")
+    if not expected:
+        return
+    if not key or not secrets.compare_digest(key, expected):
+        raise HTTPException(401, "Geçersiz veya eksik API anahtarı (X-API-Key)")
+
+
+router = APIRouter(dependencies=[Depends(require_api_key)])
 
 DEFAULT_SCHEME = "fawaz.hadithnumber"
 GradeParam = Query(None, description="Derece kategorisi: " + ", ".join(GRADE_CATEGORIES))
@@ -66,13 +84,19 @@ def filter_sql(collection_id=None, grade=None, scholar=None):
         if scholar:
             sub += " AND s.name = ?"
             params.append(scholar)
-        where.append(f"EXISTS ({sub})")
+        cond = f"EXISTS ({sub})"
+        if grade and not scholar:
+            # Koleksiyon düzeyinde kabul (Sahîhayn). Âlim filtresi varsa uygulanmaz.
+            cond = f"({cond} OR (SELECT collection_grade FROM collections WHERE id = h.collection_id) = ?)"
+            params.append(grade)
+        where.append(cond)
     return where, params
 
 
 def hadith_detail(conn, hadith_id):
     h = conn.execute(
-        """SELECT h.id, c.slug, c.name_tr, c.name_en, s.number AS section_number, s.name_en AS section_name_en,
+        """SELECT h.id, c.slug, c.name_tr, c.name_en, c.collection_grade, c.collection_grade_basis,
+                  s.number AS section_number, s.name_en AS section_name_en,
                   s.name_tr AS section_name_tr
            FROM hadiths h JOIN collections c ON c.id = h.collection_id
            LEFT JOIN sections s ON s.id = h.section_id WHERE h.id = ?""",
@@ -107,6 +131,8 @@ def hadith_detail(conn, hadith_id):
             "number": h["section_number"], "name_en": h["section_name_en"], "name_tr": h["section_name_tr"]},
         "texts": texts,
         "grades": grades,
+        "collection_grade": None if h["collection_grade"] is None else {
+            "category": h["collection_grade"], "basis": h["collection_grade_basis"]},
         "missing_texts": missing,
     }
 
@@ -115,7 +141,7 @@ def paginate(page, per_page, total, items):
     return {"page": page, "per_page": per_page, "total": total, "items": items}
 
 
-@app.get("/collections")
+@router.get("/collections")
 def list_collections():
     with db() as conn:
         out = []
@@ -129,13 +155,15 @@ def list_collections():
             out.append({
                 "slug": c["slug"], "name_tr": c["name_tr"], "name_en": c["name_en"],
                 "hadith_count": count,
+                "collection_grade": None if c["collection_grade"] is None else {
+                    "category": c["collection_grade"], "basis": c["collection_grade_basis"]},
                 "languages": sorted({e["language"] for e in editions}),
                 "editions": editions,
             })
         return out
 
 
-@app.get("/collections/{slug}/sections")
+@router.get("/collections/{slug}/sections")
 def list_sections(slug: str):
     with db() as conn:
         c = get_collection(conn, slug)
@@ -145,7 +173,7 @@ def list_sections(slug: str):
                FROM sections s WHERE s.collection_id = ? ORDER BY s.sort_key""", (c["id"],))]
 
 
-@app.get("/collections/{slug}/hadiths/{number}")
+@router.get("/collections/{slug}/hadiths/{number}")
 def get_hadith(slug: str, number: str,
                scheme: str = Query(DEFAULT_SCHEME, description="Numara sistemi")):
     with db() as conn:
@@ -160,7 +188,7 @@ def get_hadith(slug: str, number: str,
         return hadith_detail(conn, row[0])
 
 
-@app.get("/collections/{slug}/sections/{section}/hadiths")
+@router.get("/collections/{slug}/sections/{section}/hadiths")
 def section_hadiths(slug: str, section: str,
                     page: int = Query(1, ge=1), per_page: int = Query(20, ge=1, le=100)):
     with db() as conn:
@@ -182,7 +210,7 @@ def fts_query(q: str, lang: str) -> str:
     return " ".join(f'"{t}"*' for t in tokens)
 
 
-@app.get("/search")
+@router.get("/search")
 def search(q: str = Query(..., min_length=1, description="Arama metni"),
            lang: str = Query("tr", pattern="^(ar|tr)$", description="ar: Arapça (harekesiz/normalize), tr: Türkçe"),
            collection: str | None = None, grade: str | None = GradeParam, scholar: str | None = ScholarParam,
@@ -204,7 +232,7 @@ def search(q: str = Query(..., min_length=1, description="Arama metni"),
         return paginate(page, per_page, total, [hadith_detail(conn, r[0]) for r in rows])
 
 
-@app.get("/random")
+@router.get("/random")
 def random_hadith(collection: str | None = None, grade: str | None = GradeParam,
                   scholar: str | None = ScholarParam):
     check_grade(grade)
@@ -222,3 +250,8 @@ def random_hadith(collection: str | None = None, grade: str | None = GradeParam,
 def health():
     with db() as conn:
         return {"status": "ok", "hadiths": conn.execute("SELECT COUNT(*) FROM hadiths").fetchone()[0]}
+
+
+app.include_router(router)
+if not os.environ.get("HADIS_API_KEY"):
+    log.warning("HADIS_API_KEY tanımlı değil: API anahtarsız açık.")

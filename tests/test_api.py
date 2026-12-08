@@ -76,14 +76,37 @@ def test_search_turkish_with_filters(client):
     cat = client.get("/collections/abudawud/hadiths/2").json()["grades"][0]["category"]
     r2 = client.get("/search", params={"q": w, "lang": "tr", "grade": cat})
     assert all(any(g["category"] == cat for g in h["grades"]) for h in r2.json()["items"])
-    # Buhârî'de kaynakta derece yok: derece filtresi Buhârî döndürmemeli
-    assert client.get("/search", params={"q": w, "lang": "tr", "collection": "bukhari", "grade": "sahih"}).json()["total"] == 0
     assert client.get("/search", params={"q": w, "grade": "yanlis"}).status_code == 422
 
 
 def test_random(client):
     r = client.get("/random", params={"collection": "nasai"})
     assert r.status_code == 200 and r.json()["collection"]["slug"] == "nasai"
-    r = client.get("/random", params={"grade": "sahih"})
-    assert r.status_code == 200 and any(g["category"] == "sahih" for g in r.json()["grades"])
-    assert client.get("/random", params={"collection": "bukhari", "grade": "sahih"}).status_code == 404
+    for _ in range(10):
+        d = client.get("/random", params={"grade": "sahih"}).json()
+        assert any(g["category"] == "sahih" for g in d["grades"]) or d["collection_grade"]["category"] == "sahih"
+    assert client.get("/random", params={"collection": "bukhari", "grade": "zayif"}).status_code == 404
+
+
+def test_sahihayn_collection_grade(client):
+    # Buhârî'de kaynakta derece yok; koleksiyon düzeyinde sahih kabul edilir (proje kararı).
+    d = client.get("/collections/bukhari/hadiths/1").json()
+    assert d["grades"] == []
+    assert d["collection_grade"]["category"] == "sahih"
+    assert client.get("/collections/abudawud/hadiths/1").json()["collection_grade"] is None
+    r = client.get("/random", params={"collection": "bukhari", "grade": "sahih"})
+    assert r.status_code == 200 and r.json()["collection"]["slug"] == "bukhari"
+    w = _word("tur-bukhari", "1", "tr")
+    r = client.get("/search", params={"q": w, "lang": "tr", "collection": "bukhari", "grade": "sahih"})
+    assert r.json()["total"] >= 1
+    # Âlim filtresi varken koleksiyon düzeyi kabul uygulanmaz
+    r = client.get("/random", params={"collection": "bukhari", "grade": "sahih", "scholar": "Al-Albani"})
+    assert r.status_code == 404
+
+
+def test_api_key(client, monkeypatch):
+    monkeypatch.setenv("HADIS_API_KEY", "test-anahtar")
+    assert client.get("/collections").status_code == 401
+    assert client.get("/collections", headers={"X-API-Key": "yanlis"}).status_code == 401
+    assert client.get("/collections", headers={"X-API-Key": "test-anahtar"}).status_code == 200
+    assert client.get("/health").status_code == 200
