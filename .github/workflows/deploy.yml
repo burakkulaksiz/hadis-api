@@ -1,0 +1,42 @@
+name: Test ve Fly.io deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run pytest -q
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      FLY_APP: ${{ vars.FLY_APP }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Ayarları kontrol et
+        run: |
+          test -n "$FLY_API_TOKEN" || { echo "::error::FLY_API_TOKEN secret'ı eksik"; exit 1; }
+          test -n "$FLY_APP" || { echo "::error::FLY_APP değişkeni eksik"; exit 1; }
+          test -n "${{ secrets.HADIS_API_KEY }}" || { echo "::error::HADIS_API_KEY secret'ı eksik"; exit 1; }
+      - name: Uygulama yoksa oluştur
+        run: flyctl status --app "$FLY_APP" >/dev/null 2>&1 || flyctl apps create "$FLY_APP" --org personal
+      - name: API anahtarını ayarla
+        run: echo "HADIS_API_KEY=${{ secrets.HADIS_API_KEY }}" | flyctl secrets import --app "$FLY_APP" --stage
+      - name: Deploy
+        run: flyctl deploy --app "$FLY_APP" --remote-only --ha=false
