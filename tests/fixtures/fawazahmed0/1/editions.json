@@ -1,0 +1,341 @@
+{
+ "bukhari": {
+  "name": "Sahih al Bukhari",
+  "collection": [
+   {
+    "name": "ara-bukhari",
+    "book": "bukhari",
+    "author": "Unknown",
+    "language": "Arabic",
+    "has_sections": true,
+    "direction": "rtl",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari.min.json"
+   },
+   {
+    "name": "ara-bukhari1",
+    "book": "bukhari",
+    "author": "Unknown",
+    "language": "Arabic",
+    "has_sections": true,
+    "direction": "rtl",
+    "source": "",
+    "comments": "Diacritics removed for easier searching",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari1.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari1.min.json"
+   },
+   {
+    "name": "ben-bukhari",
+    "book": "bukhari",
+    "author": "Unknown",
+    "language": "Bengali",
+    "has_sections": true,
+    "direction": "rtl",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-bukhari.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-bukhari.min.json"
+   },
+   {
+    "name": "eng-bukhari",
+    "book": "bukhari",
+    "author": "Muhsin Khan",
+    "language": "English",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.min.json"
+   },
+   {
+    "name": "fra-bukhari",
+    "book": "bukhari",
+    "author": "Unknown",
+    "language": "French",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/fra-bukhari.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/fra-bukhari.min.json"
+   },
+   {
+    "name": "ind-bukhari",
+    "book": "bukhari",
+    "author": "Unknown",
+    "language": "Indonesian",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ind-bukhari.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ind-bukhari.min.json"
+   },
+   {
+    "name": "rus-bukhari",
+    "book": "bukhari",
+    "author": "Abdullah Nirsha And Editors Of Daura.com",
+    "language": "Russian",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "https://isnad.link/book/sahih-al-buhari",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/rus-bukhari.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/rus-bukhari.min.json"
+   },
+   {
+    "name": "tam-bukhari",
+    "book": "bukhari",
+    "author": "Unknown",
+    "language": "Tamil",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/tam-bukhari.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/tam-bukhari.min.json"
+   },
+   {
+    "name": "tur-bukhari",
+    "book": "bukhari",
+    "author": "Unknown",
+    "language": "Turkish",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/tur-bukhari.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/tur-bukhari.min.json"
+   },
+   {
+    "name": "urd-bukhari",
+    "book": "bukhari",
+    "author": "Unknown",
+    "language": "Urdu",
+    "has_sections": true,
+    "direction": "rtl",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-bukhari.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-bukhari.min.json"
+   }
+  ]
+ },
+ "abudawud": {
+  "name": "Sunan Abu Dawud",
+  "collection": [
+   {
+    "name": "ara-abudawud",
+    "book": "abudawud",
+    "author": "Unknown",
+    "language": "Arabic",
+    "has_sections": true,
+    "direction": "rtl",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud.min.json"
+   },
+   {
+    "name": "ara-abudawud1",
+    "book": "abudawud",
+    "author": "Unknown",
+    "language": "Arabic",
+    "has_sections": true,
+    "direction": "rtl",
+    "source": "",
+    "comments": "Diacritics removed for easier searching",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud1.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-abudawud1.min.json"
+   },
+   {
+    "name": "ben-abudawud",
+    "book": "abudawud",
+    "author": "Unknown",
+    "language": "Bengali",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-abudawud.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-abudawud.min.json"
+   },
+   {
+    "name": "eng-abudawud",
+    "book": "abudawud",
+    "author": "Unknown",
+    "language": "English",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-abudawud.min.json"
+   },
+   {
+    "name": "fra-abudawud",
+    "book": "abudawud",
+    "author": "Unknown",
+    "language": "French",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/fra-abudawud.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/fra-abudawud.min.json"
+   },
+   {
+    "name": "ind-abudawud",
+    "book": "abudawud",
+    "author": "Unknown",
+    "language": "Indonesian",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ind-abudawud.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ind-abudawud.min.json"
+   },
+   {
+    "name": "rus-abudawud",
+    "book": "abudawud",
+    "author": "Unknown",
+    "language": "Russian",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "https://isnad.link/",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/rus-abudawud.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/rus-abudawud.min.json"
+   },
+   {
+    "name": "tur-abudawud",
+    "book": "abudawud",
+    "author": "Unknown",
+    "language": "Turkish",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/tur-abudawud.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/tur-abudawud.min.json"
+   },
+   {
+    "name": "urd-abudawud",
+    "book": "abudawud",
+    "author": "Unknown",
+    "language": "Urdu",
+    "has_sections": true,
+    "direction": "rtl",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-abudawud.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-abudawud.min.json"
+   }
+  ]
+ },
+ "nasai": {
+  "name": "Sunan an Nasai",
+  "collection": [
+   {
+    "name": "ara-nasai",
+    "book": "nasai",
+    "author": "Unknown",
+    "language": "Arabic",
+    "has_sections": true,
+    "direction": "rtl",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-nasai.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-nasai.min.json"
+   },
+   {
+    "name": "ara-nasai1",
+    "book": "nasai",
+    "author": "Unknown",
+    "language": "Arabic",
+    "has_sections": true,
+    "direction": "rtl",
+    "source": "",
+    "comments": "Diacritics removed for easier searching",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-nasai1.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-nasai1.min.json"
+   },
+   {
+    "name": "ben-nasai",
+    "book": "nasai",
+    "author": "Unknown",
+    "language": "Bengali",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-nasai.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-nasai.min.json"
+   },
+   {
+    "name": "eng-nasai",
+    "book": "nasai",
+    "author": "Unknown",
+    "language": "English",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-nasai.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-nasai.min.json"
+   },
+   {
+    "name": "fra-nasai",
+    "book": "nasai",
+    "author": "Unknown",
+    "language": "French",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/fra-nasai.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/fra-nasai.min.json"
+   },
+   {
+    "name": "ind-nasai",
+    "book": "nasai",
+    "author": "Unknown",
+    "language": "Indonesian",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ind-nasai.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ind-nasai.min.json"
+   },
+   {
+    "name": "tur-nasai",
+    "book": "nasai",
+    "author": "Unknown",
+    "language": "Turkish",
+    "has_sections": true,
+    "direction": "ltr",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/tur-nasai.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/tur-nasai.min.json"
+   },
+   {
+    "name": "urd-nasai",
+    "book": "nasai",
+    "author": "Unknown",
+    "language": "Urdu",
+    "has_sections": true,
+    "direction": "rtl",
+    "source": "",
+    "comments": "",
+    "link": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-nasai.json",
+    "linkmin": "https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-nasai.min.json"
+   }
+  ]
+ }
+}

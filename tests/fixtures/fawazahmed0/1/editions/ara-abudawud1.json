@@ -1,0 +1,326 @@
+{
+ "metadata": {
+  "name": "Sunan Abu Dawud",
+  "sections": {
+   "1": "Purification (Kitab Al-Taharah)"
+  },
+  "section_details": {
+   "1": {
+    "hadithnumber_first": 1,
+    "hadithnumber_last": 390,
+    "arabicnumber_first": 1,
+    "arabicnumber_last": 390
+   }
+  }
+ },
+ "hadiths": [
+  {
+   "hadithnumber": 1,
+   "arabicnumber": 1,
+   "text": "حدثنا عبد الله بن مسلمة بن قعنب القعنبي، حدثنا عبد العزيز، - يعني ابن محمد - عن محمد، - يعني ابن عمرو - عن ابي سلمة، عن المغيرة بن شعبة، ان النبي صلى الله عليه وسلم كان اذا ذهب المذهب ابعد",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Hasan Sahih"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Hasan Sahih"
+    },
+    {
+     "name": "Shuaib Al Arnaut",
+     "grade": "Sahih Lighairihi"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Isnaad Hasan"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 1
+   }
+  },
+  {
+   "hadithnumber": 2,
+   "arabicnumber": 2,
+   "text": "حدثنا مسدد بن مسرهد، حدثنا عيسى بن يونس، اخبرنا اسماعيل بن عبد الملك، عن ابي الزبير، عن جابر بن عبد الله، ان النبي صلى الله عليه وسلم كان اذا اراد البراز انطلق حتى لا يراه احد",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Shuaib Al Arnaut",
+     "grade": "Sahih Lighairihi"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Daif"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 2
+   }
+  },
+  {
+   "hadithnumber": 3,
+   "arabicnumber": 3,
+   "text": "حدثنا موسى بن اسماعيل، حدثنا حماد، اخبرنا ابو التياح، حدثني شيخ، قال لما قدم عبد الله بن عباس البصرة فكان يحدث عن ابي موسى، فكتب عبد الله الى ابي موسى يساله عن اشياء، فكتب اليه ابو موسى اني كنت مع رسول الله صلى الله عليه وسلم ذات يوم فاراد ان يبول فاتى دمثا في اصل جدار فبال ثم قال صلى الله عليه وسلم \" اذا اراد احدكم ان يبول فليرتد لبوله موضعا",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Daif"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Daif"
+    },
+    {
+     "name": "Shuaib Al Arnaut",
+     "grade": "Daif"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Daif"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 3
+   }
+  },
+  {
+   "hadithnumber": 4,
+   "arabicnumber": 4,
+   "text": "حدثنا مسدد بن مسرهد، حدثنا حماد بن زيد، وعبد الوارث، عن عبد العزيز بن صهيب، عن انس بن مالك، قال كان رسول الله صلى الله عليه وسلم اذا دخل الخلاء - قال عن حماد قال \" اللهم اني اعوذ بك \" . وقال عن عبد الوارث - قال \" اعوذ بالله من الخبث والخبايث \" . قال ابو داود رواه شعبة عن عبد العزيز اللهم اني اعوذ بك وقال مرة اعوذ بالله و قال وهيب فليتعوذ بالله",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Shuaib Al Arnaut",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Sahih Bukhari (142) Sahih Muslim (375)"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 4
+   }
+  },
+  {
+   "hadithnumber": 5,
+   "arabicnumber": 5,
+   "text": "حدثنا الحسن بن عمرو، - يعني السدوسي - حدثنا وكيع، عن شعبة، عن عبد العزيز، - هو ابن صهيب - عن انس، بهذا الحديث قال \" اللهم اني اعوذ بك \" . وقال شعبة وقال مرة \" اعوذ بالله",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Shadh"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Shadh"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Isnaad Sahih"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 5
+   }
+  },
+  {
+   "hadithnumber": 6,
+   "arabicnumber": 6,
+   "text": "حدثنا عمرو بن مرزوق، اخبرنا شعبة، عن قتادة، عن النضر بن انس، عن زيد بن ارقم، عن رسول الله صلى الله عليه وسلم قال \" ان هذه الحشوش محتضرة فاذا اتى احدكم الخلاء فليقل اعوذ بالله من الخبث والخبايث",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Isnaad Sahih"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 6
+   }
+  },
+  {
+   "hadithnumber": 7,
+   "arabicnumber": 7,
+   "text": "حدثنا مسدد بن مسرهد، حدثنا ابو معاوية، عن الاعمش، عن ابراهيم، عن عبد الرحمن بن يزيد، عن سلمان، قال قيل له لقد علمكم نبيكم كل شىء حتى الخراءة . قال اجل لقد نهانا صلى الله عليه وسلم ان نستقبل القبلة بغايط او بول وان لا نستنجي باليمين وان لا يستنجي احدنا باقل من ثلاثة احجار او يستنجي برجيع او عظم",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Shuaib Al Arnaut",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Sahih Muslim (262)"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 7
+   }
+  },
+  {
+   "hadithnumber": 8,
+   "arabicnumber": 8,
+   "text": "حدثنا عبد الله بن محمد النفيلي، حدثنا ابن المبارك، عن محمد بن عجلان، عن القعقاع بن حكيم، عن ابي صالح، عن ابي هريرة، قال قال رسول الله صلى الله عليه وسلم \" انما انا لكم بمنزلة الوالد اعلمكم فاذا اتى احدكم الغايط فلا يستقبل القبلة ولا يستدبرها ولا يستطب بيمينه \" . وكان يامر بثلاثة احجار وينهى عن الروث والرمة",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Hasan"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Hasan"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Isnaad Hasan"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 8
+   }
+  },
+  {
+   "hadithnumber": 9,
+   "arabicnumber": 9,
+   "text": "حدثنا مسدد بن مسرهد، حدثنا سفيان، عن الزهري، عن عطاء بن يزيد الليثي، عن ابي ايوب، رواية قال \" اذا اتيتم الغايط فلا تستقبلوا القبلة بغايط ولا بول ولكن شرقوا او غربوا \" . فقدمنا الشام فوجدنا مراحيض قد بنيت قبل القبلة فكنا ننحرف عنها ونستغفر الله",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Shuaib Al Arnaut",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Sahih Bukhari (394) Sahih Muslim (264)"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 9
+   }
+  },
+  {
+   "hadithnumber": 10,
+   "arabicnumber": 10,
+   "text": "حدثنا موسى بن اسماعيل، حدثنا وهيب، حدثنا عمرو بن يحيى، عن ابي زيد، عن معقل بن ابي معقل الاسدي، قال نهى رسول الله صلى الله عليه وسلم ان نستقبل القبلتين ببول او غايط . قال ابو داود وابو زيد هو مولى بني ثعلبة",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Daif"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Munkar"
+    },
+    {
+     "name": "Shuaib Al Arnaut",
+     "grade": "Daif"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Daif"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 10
+   }
+  },
+  {
+   "hadithnumber": 11,
+   "arabicnumber": 11,
+   "text": "حدثنا محمد بن يحيى بن فارس، حدثنا صفوان بن عيسى، عن الحسن بن ذكوان، عن مروان الاصفر، قال رايت ابن عمر اناخ راحلته مستقبل القبلة ثم جلس يبول اليها فقلت يا ابا عبد الرحمن اليس قد نهي عن هذا قال بلى انما نهي عن ذلك في الفضاء فاذا كان بينك وبين القبلة شىء يسترك فلا باس",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Hasan"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Hasan"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Daif"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 11
+   }
+  },
+  {
+   "hadithnumber": 12,
+   "arabicnumber": 12,
+   "text": "حدثنا عبد الله بن مسلمة، عن مالك، عن يحيى بن سعيد، عن محمد بن يحيى بن حبان، عن عمه، واسع بن حبان، عن عبد الله بن عمر، قال لقد ارتقيت على ظهر البيت فرايت رسول الله صلى الله عليه وسلم على لبنتين مستقبل بيت المقدس لحاجته",
+   "grades": [
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Muhammad Muhyi Al-Din Abdul Hamid",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Shuaib Al Arnaut",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Sahih Bukhari (145) Sahih Muslim (266)"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 12
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+# Hadis API
+
+Kişisel hadis API'si. Faz 1: Kütüb-i Sitte + Muvatta. Arapça (harekeli/harekesiz), Türkçe tercüme ve âlim bazlı sıhhat dereceleri.
+Veri kaynağı: [fawazahmed0/hadith-api](https://github.com/fawazahmed0/hadith-api) (Unlicense).
+
+## Kurulum
+```bash
+uv sync
+uv run python -m hadis.importers.fawaz          # indir + içe aktar + sayım kontrolü (~15 sn)
+uv run python -m hadis.verify --md reports/import-raporu.md
+uv run uvicorn hadis.api:app --reload
+```
+Doküman: http://localhost:8000/docs. Veritabanı varsayılan olarak `data/hadis.db` dosyasında; `HADIS_DB` ortam değişkeniyle değiştirilebilir.
+
+## Endpoint'ler
+| Yol | Açıklama |
+|---|---|
+| `GET /collections` | Koleksiyonlar, hadis sayısı, diller, baskılar |
+| `GET /collections/{slug}/sections` | Bölümler |
+| `GET /collections/{slug}/hadiths/{no}?scheme=` | Tek hadis (varsayılan numara sistemi `fawaz.hadithnumber`; diğerleri `fawaz.arabicnumber`, `fawaz.reference`) |
+| `GET /collections/{slug}/sections/{no}/hadiths?page=&per_page=` | Bölümdeki hadisler |
+| `GET /search?q=&lang=ar\|tr&collection=&grade=&scholar=` | Arama |
+| `GET /random?collection=&grade=&scholar=` | Rastgele hadis |
+
+`grade` şu değerlerden biri olur: `sahih`, `hasen`, `zayif`, `mevzu`, `diger`. Bu değer derece metninden türetilir; orijinal derece metni de yanıtta gelir. Kurallar: `hadis/normalize.py`.
+
+## Notlar
+- Kaynak metinler değiştirilmeden saklanır. Arama, ayrı tutulan `text_normalized` alanında yapılır.
+- Buhârî ve Müslim'de kaynakta derece yok. Bu yüzden `grade` filtresi bu iki kitaptan sonuç döndürmez.
+- Boş, eksik ya da bölümsüz kayıtlar `import_issues` tablosuna yazılır ve `reports/import-raporu.md` dosyasında listelenir.
+
+## Test
+```bash
+uv run pytest
+```
+Fixture'lar gerçek kaynak dosyalardan kesit alınarak üretilir: `scripts/make_fixtures.py`.

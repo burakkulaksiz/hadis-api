@@ -1,0 +1,156 @@
+{
+ "metadata": {
+  "name": "Sunan an Nasai",
+  "sections": {
+   "1": "The Book of Purification"
+  },
+  "section_details": {
+   "1": {
+    "hadithnumber_first": 1,
+    "hadithnumber_last": 324,
+    "arabicnumber_first": 1,
+    "arabicnumber_last": 324
+   }
+  }
+ },
+ "hadiths": [
+  {
+   "hadithnumber": 1,
+   "arabicnumber": 1,
+   "text": "",
+   "grades": [
+    {
+     "name": "Abu Ghuddah",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Sahih Muslim"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 1
+   }
+  },
+  {
+   "hadithnumber": 2,
+   "arabicnumber": 2,
+   "text": "",
+   "grades": [
+    {
+     "name": "Abu Ghuddah",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Sahih - Agreed Upon"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 2
+   }
+  },
+  {
+   "hadithnumber": 3,
+   "arabicnumber": 3,
+   "text": "Ebû Mûsâ (radıyallahü anh)’den rivâyete göre, şöyle demiştir: sallallahü aleyhi ve sellem), misvak kullanırken yanına girmiştim; misvağın bir ucu dilinin üzerindeydi ve a a diye ses çıkarıyordu.) Vudu’: 78; Müslim, Tahara:",
+   "grades": [
+    {
+     "name": "Abu Ghuddah",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Sahih - Agreed Upon"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 3
+   }
+  },
+  {
+   "hadithnumber": 4,
+   "arabicnumber": 4,
+   "text": "Ebû Mûsâ (radıyallahü anh)’den rivâyete göre, şöyle demiştir: Eş’arilerden iki kişi ile birlikte Rasûlüllah (sallallahü aleyhi ve sellem)’in yanına gelmiştim biri sağımda diğeri de solumda idi; Rasûlüllah (sallallahü aleyhi ve sellem) ağzını misvaklıyordu. O iki kişi hemen Rasûlüllah (sallallahü aleyhi ve sellem)’den bir iş (memuriyet) isteyiverdiler. Ben de: Seni hak din ile peygamber olarak gönderen Allah’a yemin olsun ki, bunlar içlerindeki iş isteme durumlarını bana açmadılar. Bende iş isteyeceklerini fark edemedim. Şu anda Rasûlüllah (sallallahü aleyhi ve sellem)’in hareket ettirdiği dudağının altındaki misvağı görür gibi oluyorum.) Adamların bu istekleri üzerine Rasûlüllah (sallallahü aleyhi ve sellem) şöyle buyurdu: devlet işinde yetkili işler isteyene asla yardımcı olmayız, şimdi sen git) diyerek Ebû Mûsâ’yı Yemen’e gönderdi. Arkasından da Muaz b. Cebel’i yola çıkardı. İmara: 3; Ebû Dâvûd, Hudud:",
+   "grades": [
+    {
+     "name": "Abu Ghuddah",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Sahih - Agreed Upon"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 4
+   }
+  },
+  {
+   "hadithnumber": 5,
+   "arabicnumber": 5,
+   "text": "Abdurrahman b. ebî Atîk (radıyallahü anh), şöyle demiştir: Babam bana şunları aktardı: Âişe (radıyallahü anha)’dan duydum, Rasûlüllah (sallallahü aleyhi ve sellem)‘in şöyle buyurduğunu bize aktardı: ağız ve diş sağlığı için temizleyici bir malzemedir. Ayrıca misvak kullanma işi; Rabbimizin rızasını kazandıracak işlerdendir.) Cuma: 8; Dârimî, Tahara:",
+   "grades": [
+    {
+     "name": "Abu Ghuddah",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Sahih"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 5
+   }
+  },
+  {
+   "hadithnumber": 6,
+   "arabicnumber": 6,
+   "text": "Enes b. Mâlik (radıyallahü anh)’den rivâyete göre, Rasûlüllah (sallallahü aleyhi ve sellem) şöyle buyurmuştur: misvağı sık sık kullanmanızı hatırlatıyorum.) Cuma: 8; Dârimî, Tahara:",
+   "grades": [
+    {
+     "name": "Abu Ghuddah",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Al-Albani",
+     "grade": "Sahih"
+    },
+    {
+     "name": "Zubair Ali Zai",
+     "grade": "Sahih Bukhari"
+    }
+   ],
+   "reference": {
+    "book": 1,
+    "hadith": 6
+   }
+  }
+ ]
+}
