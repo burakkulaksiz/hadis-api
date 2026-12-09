@@ -83,3 +83,25 @@ def test_topic_pages(db_path, tmp_path, monkeypatch):
     from markupsafe import escape
     assert str(escape(entries()[1]["text"])) in r.text
     assert "2 / " in web.get("/konular").text
+
+
+def test_topic_search(db_path, tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    monkeypatch.setenv("HADIS_DB", str(db_path))
+    monkeypatch.setenv("HADIS_USER_DB", str(tmp_path / "u.db"))
+    monkeypatch.delenv("HADIS_WEB_PASSWORD", raising=False)
+    monkeypatch.delenv("HADIS_API_KEY", raising=False)
+    from hadis import topics
+    from hadis.api import app
+    from hadis.normalize import normalize
+    # başlıkta arama (Türkçe proje çevirisi)
+    r = topics.search("İman", "tr")
+    assert any("İman" in (t["name_tr"] or "") for t in r["titles"])
+    # Arapça madde metninde arama: kaynaktaki bir kelimeyle
+    e = entries()[0]
+    word = max(normalize(e["text"], "ar").split(), key=len)
+    r = topics.search(word, "ar")
+    assert r["total"] >= 1 and any(x["number"] == str(e["number"]) for x in r["entries"])
+    web = TestClient(app)
+    page = web.get("/konular", params={"q": word, "lang": "ar"})
+    assert page.status_code == 200 and "Maddeler (" in page.text

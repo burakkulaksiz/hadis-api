@@ -145,3 +145,64 @@ def read_zawaid(i):
             return 0, None
         i = min(max(1, i), len(ids))
         return len(ids), hadith_detail(conn, ids[i - 1])
+
+
+def _kitab_of(path_list):
+    return next((p for p in path_list if p["level"] == 2), None)
+
+
+def search(q, lang="tr", page=1, per_page=20):
+    """Konu başlıklarında ve Câmi' maddelerinde arama.
+
+    - tr: başlıkların Türkçesi + maddelerin eşleşen rivayetlerinin Türkçe metni
+    - ar: başlıkların Arapçası + Câmi' madde metni (harekesiz/normalize)
+    """
+    import re as _re
+
+    from hadis.normalize import normalize
+
+    nq = normalize(q, lang)
+    tokens = _re.findall(r"\w+", nq)
+    if not tokens:
+        return {"titles": [], "entries": [], "total": 0}
+    match = " ".join(f'"{t}"*' for t in tokens)
+    with db() as conn:
+        coll = _coll(conn)
+        if coll is None:
+            return {"titles": [], "entries": [], "total": 0}
+        counts = section_counts(conn, coll)
+        titles = []
+        for r in conn.execute("SELECT id, level, name_ar, name_tr FROM sections WHERE collection_id=? ORDER BY sort_key", (coll,)):
+            name = r["name_tr"] if lang == "tr" else r["name_ar"]
+            if name and counts.get(r["id"]) and all(t in normalize(name, lang) for t in tokens):
+                titles.append({**dict(r), "count": counts[r["id"]], "path": path(conn, r["id"])})
+        if lang == "ar":
+            rows = conn.execute(
+                """WITH m AS MATERIALIZED (SELECT t.hadith_id AS hid, bm25(texts_fts) AS r FROM texts_fts
+                              JOIN hadith_texts t ON t.id = texts_fts.rowid WHERE texts_fts MATCH ?)
+                   SELECT h.id, MIN(m.r) AS r FROM m JOIN hadiths h ON h.id = m.hid
+                   WHERE h.collection_id = ? GROUP BY h.id ORDER BY r""", (match, coll)).fetchall()
+        else:
+            rows = conn.execute(
+                """WITH m AS MATERIALIZED (SELECT t.hadith_id AS hid, bm25(texts_fts) AS r FROM texts_fts
+                              JOIN hadith_texts t ON t.id = texts_fts.rowid
+                              WHERE texts_fts MATCH ? AND t.language = 'tr')
+                   SELECT l.hadith_id_a AS id, MIN(m.r) AS r FROM m JOIN hadith_links l ON l.hadith_id_b = m.hid
+                   WHERE l.relation IN ('jamiusul_bukhari','jamiusul_muslim','jamiusul_abudawud',
+                                        'jamiusul_tirmidhi','jamiusul_nasai','jamiusul_malik')
+                   GROUP BY l.hadith_id_a ORDER BY r""", (match,)).fetchall()
+        ids = [r[0] for r in rows]
+        total = len(ids)
+        page_ids = ids[(page - 1) * per_page: page * per_page]
+        positions = {}
+        entries = []
+        for hid in page_ids:
+            e = entry(conn, hid)
+            kitab = _kitab_of(e["path"])
+            if kitab:
+                if kitab["id"] not in positions:
+                    positions[kitab["id"]] = {x: i + 1 for i, x in enumerate(entry_ids(conn, kitab["id"]))}
+                e["kitab"] = kitab
+                e["position"] = positions[kitab["id"]].get(hid)
+            entries.append(e)
+        return {"titles": titles[:30], "titles_total": len(titles), "entries": entries, "total": total}

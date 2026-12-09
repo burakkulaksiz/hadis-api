@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_entry.html" import entry_card %}
+{% block title %}Konularda ara · Hadis{% endblock %}
+{% block content %}
+<h1>Konu konu</h1>
+{% include "_topic_searchbox.html" %}
+{% if res.titles %}
+  <h2 class="harf">Başlıklar ({{ res.titles_total }})</h2>
+  <ul class="tree">
+    {% for t in res.titles %}
+    {% set k = t.path | selectattr("level", "equalto", 2) | first %}
+    <li><a href="/konu/{{ k.id if k else t.id }}">{{ label(t) }}</a>
+      <span class="muted small">{% if k and k.id != t.id %}{{ label(k) }} · {% endif %}{{ t.count }}</span></li>
+    {% endfor %}
+  </ul>
+{% endif %}
+<h2 class="harf">Maddeler ({{ res.total }})</h2>
+{% for e in res.entries %}
+  {% if e.kitab %}<p class="small"><a href="/konu/{{ e.kitab.id }}/oku?i={{ e.position }}">{{ label(e.kitab) }} · {{ e.position }}. madde →</a></p>{% endif %}
+  {{ entry_card(e) }}
+{% else %}
+  <p class="muted">Madde bulunamadı.</p>
+{% endfor %}
+<nav class="pager" style="position: static; border: 0;">
+  {% if page > 1 %}<a class="btn" href="/konular?q={{ q | urlencode }}&lang={{ lang }}&page={{ page - 1 }}">← Önceki</a>{% else %}<span></span>{% endif %}
+  {% if page * 20 < res.total %}<a class="btn" href="/konular?q={{ q | urlencode }}&lang={{ lang }}&page={{ page + 1 }}">Sonraki →</a>{% endif %}
+</nav>
+{% endblock %}

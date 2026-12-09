@@ -1,0 +1,11 @@
+<form method="get" action="/konular" class="searchform"
+      hx-get="/konular" hx-trigger="input delay:500ms, change" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true">
+  <input name="q" type="search" value="{{ q or '' }}" placeholder="Konularda ara…" autocomplete="off" enterkeyhint="search"
+         {% if lang == 'ar' %}dir="rtl" lang="ar"{% endif %}>
+  <div class="filters two">
+    <select name="lang" aria-label="Dil">
+      <option value="tr" {% if lang != 'ar' %}selected{% endif %}>Türkçe</option>
+      <option value="ar" {% if lang == 'ar' %}selected{% endif %}>Arapça</option>
+    </select>
+  </div>
+</form>

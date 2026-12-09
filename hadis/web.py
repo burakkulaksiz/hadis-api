@@ -128,7 +128,10 @@ templates.env.globals.update(label=_label)
 
 
 @pages.get("/konular", response_class=HTMLResponse)
-def topic_index(request: Request):
+def topic_index(request: Request, q: str = "", lang: str = "tr", page: int = 1):
+    if q.strip():
+        res = topics.search(q, lang if lang in ("tr", "ar") else "tr", page=max(1, page))
+        return render(request, "topics_search.html", q=q, lang=lang, page=max(1, page), res=res)
     progress = userdb.get_progress()
     groups = topics.kitabs()
     for g in groups:

@@ -85,3 +85,4 @@ ul.tree .lv3 { font-weight: 600; }
 ul.tree .lv4 { padding-left: 14px; }
 ul.tree .lv5 { padding-left: 28px; font-size: .92rem; }
 .badge.book { color: var(--accent); }
+.filters.two { grid-template-columns: 1fr; max-width: 160px; }

@@ -2,6 +2,7 @@
 {% block title %}Konular · Hadis{% endblock %}
 {% block content %}
 <h1>Konu konu</h1>
+{% set q = "" %}{% set lang = "tr" %}{% include "_topic_searchbox.html" %}
 <p class="muted small">Tasnif: İbnü'l-Esîr, <i>Câmiu'l-Usûl</i> (İbrahim Canan'ın Kütüb-i Sitte'sinin dayandığı sıra). Başlıkların Türkçesi proje çevirisidir.</p>
 {% for g in groups %}
   <h2 class="harf">{{ label(g) }}</h2>

@@ -126,6 +126,7 @@ CREATE TABLE IF NOT EXISTS hadith_links (
   note         TEXT,
   PRIMARY KEY (hadith_id_a, hadith_id_b, relation)
 );
+CREATE INDEX IF NOT EXISTS ix_links_b ON hadith_links(hadith_id_b, relation);
 
 -- Import sırasında bulunan eksik/eşleşmeyen kayıtlar.
 CREATE TABLE IF NOT EXISTS import_issues (
