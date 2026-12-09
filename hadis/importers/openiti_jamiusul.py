@@ -46,7 +46,7 @@ ORDINALS = ("الأول|الثاني|الثالث|الرابع|الخامس|ال
 PLAIN_HEADING = re.compile(rf"^# ((?:الكتاب|الباب|الفصل|الفرع) (?:{ORDINALS})(?:[ :]|$).*|حرف [^\s،]+،\s*وفيه.*)$")
 HEADING_TAIL = re.compile(r"[،,]?\s*وفيه\s.*$")
 
-METHOD = "idf-two-way-matn-v1"
+METHOD = "idf-two-way-matn-v2"
 MIN_SCORE = 0.4          # madde -> altı kitap
 IBNMAJAH_MIN_COVER = 0.4  # İbn Mâce hadisi -> Câmi' maddesi (altı: ilave)
 MIN_IDF = 3.0
@@ -104,9 +104,19 @@ def parse(text):
     return entries
 
 
+# Musannifin hadisten sonraki açıklaması (Tirmizî, Ebû Dâvûd, Nesâî): eşleştirmede kullanılmaz
+AUTHOR_NOTES = re.compile(r"قال ابو عيسي|قال ابو داود|قال ابو عبد الرحمن")
+ISNAD_MAX = 40  # Peygamber anılmıyorsa senet en fazla bu kadar kelime sayılır
+
+
 def matn_words(words):
-    """Senedi kabaca ayıklar: Peygamber'in anıldığı ilk yerden önceki son nakil kelimesinden sonrası."""
-    stop = next((i for i, w in enumerate(words) if w in ("رسول", "النبي", "نبي")), len(words))
+    """Senedi kabaca ayıklar: Peygamber'in anıldığı ilk yerden (yoksa ilk ISNAD_MAX kelimeden) önceki
+    son nakil kelimesinden sonrası. Musannif açıklaması atılır."""
+    text = " ".join(words)
+    m = AUTHOR_NOTES.search(text)
+    if m and m.start() > len(text) * 0.3:
+        words = text[:m.start()].split()
+    stop = next((i for i, w in enumerate(words) if w in ("رسول", "النبي", "نبي")), min(len(words), ISNAD_MAX))
     last = -1
     for i, w in enumerate(words[:stop]):
         if w in TRANSMISSION:
