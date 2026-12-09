@@ -1,32 +1,18 @@
 {% extends "base.html" %}
+{% from "_ui.html" import book_link %}
 {% block title %}Konular · Hadis{% endblock %}
 {% block content %}
-<h1>Konu konu</h1>
+<h1 class="text-xl font-bold mb-1">Konu konu</h1>
+<p class="text-xs text-base-content/60 mb-4">Tasnif: İbnü'l-Esîr, <i>Câmiu'l-Usûl</i> (İbrahim Canan'ın Kütüb-i Sitte'sinin dayandığı sıra). Başlıkların Türkçesi proje çevirisidir.</p>
 {% set q = "" %}{% set lang = "tr" %}{% include "_topic_searchbox.html" %}
-<p class="muted small">Tasnif: İbnü'l-Esîr, <i>Câmiu'l-Usûl</i> (İbrahim Canan'ın Kütüb-i Sitte'sinin dayandığı sıra). Başlıkların Türkçesi proje çevirisidir.</p>
 {% for g in groups %}
-  <h2 class="harf">{{ label(g) }}</h2>
-  <ul class="books">
-    {% for k in g.kitabs %}
-    <li>
-      <a href="/konu/{{ k.id }}" class="book">
-        <span class="name">{{ label(k) }}</span>
-        <span class="count">{{ k.position }} / {{ k.count }}</span>
-        <span class="ar-small" lang="ar" dir="rtl">{{ k.name_ar }}</span>
-        <span class="bar"><span style="width: {{ (100 * k.position / k.count) | round(1) }}%"></span></span>
-      </a>
-    </li>
-    {% endfor %}
-  </ul>
+  <h2 class="text-sm font-semibold text-base-content/60 mt-6 mb-2">{{ label(g) }}</h2>
+  <div class="grid gap-3">
+    {% for k in g.kitabs %}{{ book_link("/konu/" ~ k.id, label(k), k.position, k.count, ar=k.name_ar) }}{% endfor %}
+  </div>
 {% endfor %}
 {% if zawaid_total %}
-  <h2 class="harf">İlave</h2>
-  <ul class="books"><li>
-    <a href="/konular/ibn-mace" class="book">
-      <span class="name">İbn Mâce'nin Câmi'de olmayan hadisleri</span>
-      <span class="count">{{ zawaid_pos }} / {{ zawaid_total }}</span>
-      <span class="muted small" style="grid-column: 1 / -1">Hesaplanmış: metin benzerliğiyle Câmi' maddelerinde bulunamayanlar.</span>
-    </a>
-  </li></ul>
+  <h2 class="text-sm font-semibold text-base-content/60 mt-6 mb-2">İlave</h2>
+  {{ book_link("/konular/ibn-mace", "İbn Mâce'nin Câmi'de olmayan hadisleri", zawaid_pos, zawaid_total, sub="Hesaplanmış: metin benzerliğiyle Câmi' maddelerinde bulunamayanlar.") }}
 {% endif %}
 {% endblock %}

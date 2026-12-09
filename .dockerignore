@@ -5,3 +5,4 @@ tests
 reports
 docs
 **/__pycache__
+node_modules

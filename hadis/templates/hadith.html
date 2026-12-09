@@ -1,6 +1,4 @@
 {% extends "base.html" %}
 {% from "_hadith.html" import card %}
 {% block title %}{{ hadith.collection.name_tr }} {{ hadith.number }} · Hadis{% endblock %}
-{% block content %}
-{{ card(hadith, show_link=false) }}
-{% endblock %}
+{% block content %}{{ card(hadith, show_link=false) }}{% endblock %}

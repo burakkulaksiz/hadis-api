@@ -5,3 +5,4 @@ data/raw/
 data/*.db
 data/*.db-*
 .pytest_cache/
+node_modules/

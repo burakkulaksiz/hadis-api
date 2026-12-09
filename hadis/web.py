@@ -17,7 +17,9 @@ COLLECTION_NAMES = {
     "nasai": "Nesâî", "ibnmajah": "İbn Mâce", "malik": "Muvatta",
 }
 GRADE_LABELS = {"sahih": "Sahih", "hasen": "Hasen", "zayif": "Zayıf", "mevzu": "Mevzû", "diger": "Diğer"}
-templates.env.globals.update(COLLECTION_NAMES=COLLECTION_NAMES, GRADE_LABELS=GRADE_LABELS)
+GRADE_CLASS = {"sahih": "badge-success", "hasen": "badge-info", "zayif": "badge-warning", "mevzu": "badge-error",
+               "diger": "badge-neutral"}
+templates.env.globals.update(COLLECTION_NAMES=COLLECTION_NAMES, GRADE_LABELS=GRADE_LABELS, GRADE_CLASS=GRADE_CLASS)
 
 
 def web_password():

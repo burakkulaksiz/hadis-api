@@ -1,39 +1,26 @@
 {% extends "base.html" %}
 {% from "_hadith.html" import card %}
+{% from "_ui.html" import readbar, pager %}
 {% block title %}{{ name }} {{ i }} · Hadis{% endblock %}
 {% block content %}
-<div class="readbar">
-  <a href="/" aria-label="Geri">←</a>
-  <span><strong>{{ name }}</strong> {{ i }} / {{ total }}</span>
-  <form method="get" action="/oku/{{ collection }}" class="jump">
-    <input name="i" type="number" min="1" max="{{ total }}" value="{{ i }}" aria-label="Sıra">
-  </form>
-</div>
-<div class="bar thin"><span style="width: {{ (100 * i / total) | round(1) if total else 0 }}%"></span></div>
-
+{{ readbar("/", name, i, total, "/oku/" ~ collection) }}
 {% if hadith %}
   {{ card(hadith) }}
   {% if item.tajrid %}
-  <details class="extra">
-    <summary>Tecrîd-i Sarîh {{ item.tajrid.number }}</summary>
-    <p class="arabic" lang="ar" dir="rtl">{{ item.tajrid.text }}</p>
-    <p class="muted">{{ item.tajrid.edition }} · {{ item.tajrid.license }}</p>
+  <details class="collapse collapse-arrow bg-base-100 shadow-sm mb-4">
+    <summary class="collapse-title text-sm">Tecrîd-i Sarîh {{ item.tajrid.number }}</summary>
+    <div class="collapse-content"><p class="arabic" lang="ar" dir="rtl">{{ item.tajrid.text }}</p>
+      <p class="text-xs text-base-content/60">{{ item.tajrid.edition }} · {{ item.tajrid.license }}</p></div>
   </details>
   {% endif %}
-  {% if item.humaydi %}
-  <p class="muted small">Humeydî {% for h in item.humaydi %}{{ h.humaydi_number }} (eşleşme {{ h.score }}){% if not loop.last %}, {% endif %}{% endfor %}</p>
-  {% endif %}
+  {% if item.humaydi %}<p class="text-xs text-base-content/60">Humeydî {% for h in item.humaydi %}{{ h.humaydi_number }} (eşleşme {{ h.score }}){% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
 {% elif item and item.tajrid %}
-  <article class="hadith">
-    <p class="missing">Bu Tecrîd maddesi kaynakta Buhârî numarası vermiyor.</p>
+  <div class="card bg-base-100 shadow-sm"><div class="card-body">
+    <div role="alert" class="alert alert-soft text-sm">Bu Tecrîd maddesi kaynakta Buhârî numarası vermiyor.</div>
     <p class="arabic" lang="ar" dir="rtl">{{ item.tajrid.text }}</p>
-  </article>
+  </div></div>
 {% else %}
-  <p class="missing">Liste boş.</p>
+  <p class="text-base-content/60">Liste boş.</p>
 {% endif %}
-
-<nav class="pager">
-  {% if i > 1 %}<a class="btn" href="/oku/{{ collection }}?i={{ i - 1 }}">← Önceki</a>{% else %}<span></span>{% endif %}
-  {% if i < total %}<a class="btn primary" href="/oku/{{ collection }}?i={{ i + 1 }}">Sonraki →</a>{% endif %}
-</nav>
+{{ pager("/oku/" ~ collection ~ "?i=" ~ (i - 1) if i > 1 else None, "/oku/" ~ collection ~ "?i=" ~ (i + 1) if i < total else None) }}
 {% endblock %}

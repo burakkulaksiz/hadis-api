@@ -1,18 +1,9 @@
 {% extends "base.html" %}
 {% from "_hadith.html" import card %}
+{% from "_ui.html" import readbar, pager %}
 {% block title %}İbn Mâce ilavesi {{ i }} · Hadis{% endblock %}
 {% block content %}
-<div class="readbar">
-  <a href="/konular" aria-label="Geri">←</a>
-  <span><strong>İbn Mâce ilavesi</strong> {{ i }} / {{ total }}</span>
-  <form method="get" action="/konular/ibn-mace" class="jump">
-    <input name="i" type="number" min="1" max="{{ total }}" value="{{ i }}" aria-label="Sıra">
-  </form>
-</div>
-<div class="bar thin"><span style="width: {{ (100 * i / total) | round(1) }}%"></span></div>
+{{ readbar("/konular", "İbn Mâce ilavesi", i, total, "/konular/ibn-mace") }}
 {{ card(hadith) }}
-<nav class="pager">
-  {% if i > 1 %}<a class="btn" href="/konular/ibn-mace?i={{ i - 1 }}">← Önceki</a>{% else %}<span></span>{% endif %}
-  {% if i < total %}<a class="btn primary" href="/konular/ibn-mace?i={{ i + 1 }}">Sonraki →</a>{% endif %}
-</nav>
+{{ pager("/konular/ibn-mace?i=" ~ (i - 1) if i > 1 else None, "/konular/ibn-mace?i=" ~ (i + 1) if i < total else None) }}
 {% endblock %}

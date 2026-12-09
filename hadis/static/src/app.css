@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: emerald --default, dim --prefersdark;
+}
+@source "../../templates";
+
+@layer components {
+  .arabic {
+    font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif;
+    font-size: 1.45rem;
+    line-height: 2.1;
+    text-align: right;
+  }
+  .ar-small {
+    font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Geeza Pro", serif;
+    text-align: right;
+  }
+  .turkish { white-space: pre-line; }
+}

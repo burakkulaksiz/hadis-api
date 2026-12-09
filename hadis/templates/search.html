@@ -2,38 +2,36 @@
 {% from "_hadith.html" import card %}
 {% block title %}Ara · Hadis{% endblock %}
 {% block content %}
-<form method="get" action="/ara" class="searchform"
-      hx-get="/ara" hx-trigger="input delay:500ms, change" hx-target="#results"
-      hx-select="#results" hx-swap="outerHTML" hx-push-url="true">
-  <input name="q" type="search" value="{{ q }}" placeholder="Ara…" autocomplete="off" enterkeyhint="search"
-         {% if lang == 'ar' %}dir="rtl" lang="ar"{% endif %}>
-  <div class="filters">
-    <select name="lang" aria-label="Dil">
+<form method="get" action="/ara" class="flex flex-col gap-2 mb-4"
+      hx-get="/ara" hx-trigger="input delay:500ms, change" hx-target="#results" hx-select="#results" hx-swap="outerHTML" hx-push-url="true">
+  <label class="input w-full">
+    <span class="opacity-60">⌕</span>
+    <input name="q" type="search" value="{{ q }}" placeholder="Hadislerde ara…" autocomplete="off" enterkeyhint="search" class="grow" {% if lang == 'ar' %}dir="rtl" lang="ar"{% endif %}>
+  </label>
+  <div class="grid grid-cols-3 gap-2">
+    <select name="lang" class="select select-sm" aria-label="Dil">
       <option value="tr" {% if lang == 'tr' %}selected{% endif %}>Türkçe</option>
       <option value="ar" {% if lang == 'ar' %}selected{% endif %}>Arapça</option>
     </select>
-    <select name="collection" aria-label="Kitap">
+    <select name="collection" class="select select-sm" aria-label="Kitap">
       <option value="">Tüm kitaplar</option>
-      {% for slug, n in COLLECTION_NAMES.items() %}
-      <option value="{{ slug }}" {% if collection == slug %}selected{% endif %}>{{ n }}</option>
-      {% endfor %}
+      {% for slug, n in COLLECTION_NAMES.items() %}<option value="{{ slug }}" {% if collection == slug %}selected{% endif %}>{{ n }}</option>{% endfor %}
     </select>
-    <select name="grade" aria-label="Derece">
+    <select name="grade" class="select select-sm" aria-label="Derece">
       <option value="">Tüm dereceler</option>
       {% for g in grades %}<option value="{{ g }}" {% if grade == g %}selected{% endif %}>{{ GRADE_LABELS[g] }}</option>{% endfor %}
     </select>
   </div>
 </form>
-
 <section id="results">
-  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if error %}<div role="alert" class="alert alert-error alert-soft">{{ error }}</div>{% endif %}
   {% if results %}
-    <p class="muted">{{ results.total }} sonuç</p>
+    <p class="text-sm text-base-content/60 mb-2">{{ results.total }} sonuç</p>
     {% for h in results["items"] %}{{ card(h, compact=true, lang=lang) }}{% endfor %}
-    <nav class="pager">
-      {% if page > 1 %}<a class="btn" href="/ara?q={{ q | urlencode }}&lang={{ lang }}&collection={{ collection }}&grade={{ grade }}&page={{ page - 1 }}">← Önceki</a>{% else %}<span></span>{% endif %}
-      {% if page * 20 < results.total %}<a class="btn" href="/ara?q={{ q | urlencode }}&lang={{ lang }}&collection={{ collection }}&grade={{ grade }}&page={{ page + 1 }}">Sonraki →</a>{% endif %}
-    </nav>
-  {% elif q %}<p class="muted">Sonuç yok.</p>{% endif %}
+    <div class="join w-full">
+      {% if page > 1 %}<a class="btn join-item flex-1" href="/ara?q={{ q | urlencode }}&lang={{ lang }}&collection={{ collection }}&grade={{ grade }}&page={{ page - 1 }}">← Önceki</a>{% endif %}
+      {% if page * 20 < results.total %}<a class="btn join-item flex-1" href="/ara?q={{ q | urlencode }}&lang={{ lang }}&collection={{ collection }}&grade={{ grade }}&page={{ page + 1 }}">Sonraki →</a>{% endif %}
+    </div>
+  {% elif q %}<p class="text-base-content/60">Sonuç yok.</p>{% endif %}
 </section>
 {% endblock %}

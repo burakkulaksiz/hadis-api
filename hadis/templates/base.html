@@ -3,22 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
   <title>{% block title %}Hadis{% endblock %}</title>
   <link rel="stylesheet" href="/static/app.css">
   <script src="/static/htmx.min.js" defer></script>
 </head>
-<body hx-boost="true">
-  <header class="topbar">
-    <a href="/" class="brand">Hadis</a>
-    <nav>
-      <a href="/konular">Konular</a>
-      <a href="/">Oku</a>
-      <a href="/ara">Ara</a>
-      <a href="/isaretler" aria-label="Kaydedilenler">★</a>
-      <form method="post" action="/cikis" class="inline"><button type="submit" class="link">Çıkış</button></form>
+<body hx-boost="true" class="min-h-screen bg-base-200">
+  <header class="navbar sticky top-0 z-20 bg-base-100 border-b border-base-300 px-4">
+    <div class="flex-1"><a href="/" class="text-lg font-bold">Hadis</a></div>
+    <nav class="hidden sm:flex gap-1">
+      <a href="/konular" class="btn btn-ghost btn-sm">Konular</a>
+      <a href="/" class="btn btn-ghost btn-sm">Tekrarsız</a>
+      <a href="/ara" class="btn btn-ghost btn-sm">Ara</a>
+      <a href="/isaretler" class="btn btn-ghost btn-sm">Kaydedilenler</a>
     </nav>
+    <form method="post" action="/cikis"><button type="submit" class="btn btn-ghost btn-sm text-base-content/60">Çıkış</button></form>
   </header>
-  <main>{% block content %}{% endblock %}</main>
+  <main class="mx-auto max-w-3xl px-4 pt-4 pb-40">{% block content %}{% endblock %}</main>
+  <nav class="dock dock-md sm:hidden bg-base-100 border-t border-base-300 z-20">
+    <a href="/konular"><span class="text-xl">☰</span><span class="dock-label">Konular</span></a>
+    <a href="/"><span class="text-xl">↻</span><span class="dock-label">Tekrarsız</span></a>
+    <a href="/ara"><span class="text-xl">⌕</span><span class="dock-label">Ara</span></a>
+    <a href="/isaretler"><span class="text-xl">★</span><span class="dock-label">Kaydedilenler</span></a>
+  </nav>
 </body>
 </html>

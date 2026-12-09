@@ -1,0 +1,13 @@
+{
+  "name": "hadis-api-web",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i hadis/static/src/app.css -o hadis/static/app.css --minify",
+    "watch:css": "tailwindcss -i hadis/static/src/app.css -o hadis/static/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

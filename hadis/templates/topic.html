@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% block title %}{{ label(section) }} · Hadis{% endblock %}
 {% block content %}
-<nav class="crumbs"><a href="/konular">Konular</a>{% for p in path[:-1] %} › {{ label(p) }}{% endfor %}</nav>
-<h1>{{ label(section) }}</h1>
-<p class="ar-title" lang="ar" dir="rtl">{{ section.name_ar }}</p>
-<p><a class="btn primary" href="/konu/{{ section.id }}/oku">{% if position %}Devam et ({{ position }} / {{ count }}){% else %}Okumaya başla ({{ count }} madde){% endif %}</a></p>
-<ul class="tree">
+<div class="breadcrumbs text-sm"><ul><li><a href="/konular">Konular</a></li>{% for p in path[:-1] %}<li>{{ label(p) }}</li>{% endfor %}</ul></div>
+<h1 class="text-2xl font-bold">{{ label(section) }}</h1>
+<p class="ar-small text-lg text-base-content/60 mb-4" lang="ar" dir="rtl">{{ section.name_ar }}</p>
+<a class="btn btn-primary w-full sm:w-auto mb-6" href="/konu/{{ section.id }}/oku">{% if position %}Devam et ({{ position }} / {{ count }}){% else %}Okumaya başla · {{ count }} madde{% endif %}</a>
+<ul class="list bg-base-100 rounded-box shadow-sm">
   {% for c in children %}
-  <li class="lv{{ c.level }}">
-    <a href="/konu/{{ section.id }}/oku?i={{ c.start }}">{{ label(c) }}</a>
-    <span class="muted small">{{ c.count }}</span>
+  <li class="list-row py-3 {% if c.level == 3 %}font-semibold{% elif c.level == 4 %}pl-8{% else %}pl-12 text-sm{% endif %}">
+    <a href="/konu/{{ section.id }}/oku?i={{ c.start }}" class="list-col-grow link link-hover">{{ label(c) }}</a>
+    <span class="badge badge-ghost badge-sm">{{ c.count }}</span>
   </li>
   {% endfor %}
 </ul>

@@ -1,0 +1,26 @@
+{% macro readbar(back, title, i, total, action) %}
+<div class="flex items-center gap-3 mb-2">
+  <a href="{{ back }}" class="btn btn-ghost btn-sm btn-square" aria-label="Geri">←</a>
+  <div class="flex-1 min-w-0"><div class="font-semibold truncate">{{ title }}</div><div class="text-xs text-base-content/60">{{ i }} / {{ total }}</div></div>
+  <form method="get" action="{{ action }}"><input name="i" type="number" min="1" max="{{ total }}" value="{{ i }}" class="input input-sm w-24 text-center" aria-label="Sıra"></form>
+</div>
+<progress class="progress progress-primary w-full mb-4" value="{{ i }}" max="{{ total }}"></progress>
+{% endmacro %}
+{% macro pager(prev_url, next_url, fixed=true) %}
+<nav class="{% if fixed %}fixed inset-x-0 bottom-16 sm:bottom-0 z-10 bg-base-100/95 backdrop-blur border-t border-base-300{% endif %} px-4 py-3">
+  <div class="mx-auto max-w-3xl join w-full">
+    {% if prev_url %}<a class="btn join-item flex-1" href="{{ prev_url }}">← Önceki</a>{% else %}<button class="btn join-item flex-1" disabled>← Önceki</button>{% endif %}
+    {% if next_url %}<a class="btn btn-primary join-item flex-1" href="{{ next_url }}">Sonraki →</a>{% else %}<button class="btn join-item flex-1" disabled>Sonraki →</button>{% endif %}
+  </div>
+</nav>
+{% endmacro %}
+{% macro book_link(href, name, position, total, sub=None, ar=None) %}
+<a href="{{ href }}" class="card bg-base-100 shadow-sm hover:shadow-md transition-shadow">
+  <div class="card-body p-4 gap-2">
+    <div class="flex items-baseline justify-between gap-3"><span class="font-semibold">{{ name }}</span><span class="text-sm text-base-content/60 tabular-nums">{{ position }} / {{ total }}</span></div>
+    {% if ar %}<div class="ar-small text-base-content/60" lang="ar" dir="rtl">{{ ar }}</div>{% endif %}
+    {% if sub %}<div class="text-xs text-base-content/60">{{ sub }}</div>{% endif %}
+    <progress class="progress progress-primary w-full h-1.5" value="{{ position }}" max="{{ total or 1 }}"></progress>
+  </div>
+</a>
+{% endmacro %}

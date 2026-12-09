@@ -1,18 +1,9 @@
 {% extends "base.html" %}
 {% from "_entry.html" import entry_card %}
+{% from "_ui.html" import readbar, pager %}
 {% block title %}{{ label(kitab[-1]) }} {{ i }} · Hadis{% endblock %}
 {% block content %}
-<div class="readbar">
-  <a href="/konu/{{ section_id }}" aria-label="Geri">←</a>
-  <span><strong>{{ label(kitab[-1]) }}</strong> {{ i }} / {{ total }}</span>
-  <form method="get" action="/konu/{{ section_id }}/oku" class="jump">
-    <input name="i" type="number" min="1" max="{{ total }}" value="{{ i }}" aria-label="Sıra">
-  </form>
-</div>
-<div class="bar thin"><span style="width: {{ (100 * i / total) | round(1) }}%"></span></div>
+{{ readbar("/konu/" ~ section_id, label(kitab[-1]), i, total, "/konu/" ~ section_id ~ "/oku") }}
 {{ entry_card(item) }}
-<nav class="pager">
-  {% if i > 1 %}<a class="btn" href="/konu/{{ section_id }}/oku?i={{ i - 1 }}">← Önceki</a>{% else %}<span></span>{% endif %}
-  {% if i < total %}<a class="btn primary" href="/konu/{{ section_id }}/oku?i={{ i + 1 }}">Sonraki →</a>{% endif %}
-</nav>
+{{ pager("/konu/" ~ section_id ~ "/oku?i=" ~ (i - 1) if i > 1 else None, "/konu/" ~ section_id ~ "/oku?i=" ~ (i + 1) if i < total else None) }}
 {% endblock %}

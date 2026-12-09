@@ -1,4 +1,4 @@
-<form class="note-form" hx-post="/not/{{ collection }}/{{ number }}" hx-swap="outerHTML">
-  <textarea name="note" rows="3" placeholder="Notun…">{{ bm.note if bm and bm.note else '' }}</textarea>
-  <button type="submit" class="btn small">Notu kaydet</button>{% if saved %}<span class="muted small"> Kaydedildi ✓</span>{% endif %}
+<form class="flex flex-col gap-2 pt-2" hx-post="/not/{{ collection }}/{{ number }}" hx-swap="outerHTML">
+  <textarea name="note" rows="3" class="textarea w-full" placeholder="Notun…">{{ bm.note if bm and bm.note else '' }}</textarea>
+  <div class="flex items-center gap-2"><button type="submit" class="btn btn-sm">Notu kaydet</button>{% if saved %}<span class="text-sm text-success">Kaydedildi ✓</span>{% endif %}</div>
 </form>

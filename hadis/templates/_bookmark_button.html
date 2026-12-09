@@ -1,2 +1,2 @@
-<button type="button" class="bm-btn{% if bm %} on{% endif %}" hx-post="/isaret/{{ collection }}/{{ number }}"
+<button type="button" class="btn btn-sm {% if bm %}btn-primary btn-soft{% else %}btn-ghost{% endif %}" hx-post="/isaret/{{ collection }}/{{ number }}"
         hx-swap="outerHTML" aria-pressed="{{ 'true' if bm else 'false' }}">{% if bm %}★ Kaydedildi{% else %}☆ Kaydet{% endif %}</button>

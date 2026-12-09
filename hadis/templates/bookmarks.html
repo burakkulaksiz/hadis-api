@@ -3,13 +3,12 @@
 {% from "_entry.html" import entry_card %}
 {% block title %}Kaydedilenler · Hadis{% endblock %}
 {% block content %}
-<h1>Kaydedilenler</h1>
-<p class="muted small"><a href="/yedek">Verilerimi indir (JSON)</a></p>
+<div class="flex items-center justify-between mb-4"><h1 class="text-xl font-bold">Kaydedilenler</h1><a href="/yedek" class="btn btn-sm btn-ghost" hx-boost="false">Verilerimi indir</a></div>
 {% for it in items %}
   {% if it.entry %}{{ entry_card(it.entry) }}
   {% elif it.hadith %}{{ card(it.hadith) }}
-  {% else %}<p class="missing">{{ it.bm.collection }} {{ it.bm.number }} bulunamadı.</p>{% endif %}
+  {% else %}<p class="italic text-base-content/60">{{ it.bm.collection }} {{ it.bm.number }} bulunamadı.</p>{% endif %}
 {% else %}
-  <p class="muted">Henüz kaydedilen yok. Okurken "☆ Kaydet"e dokun.</p>
+  <div class="card bg-base-100 shadow-sm"><div class="card-body text-base-content/60">Henüz kaydedilen yok. Okurken "☆ Kaydet"e dokun.</div></div>
 {% endfor %}
 {% endblock %}

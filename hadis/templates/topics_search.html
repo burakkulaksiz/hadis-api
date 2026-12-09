@@ -2,27 +2,27 @@
 {% from "_entry.html" import entry_card %}
 {% block title %}Konularda ara · Hadis{% endblock %}
 {% block content %}
-<h1>Konu konu</h1>
+<h1 class="text-xl font-bold mb-3">Konu konu</h1>
 {% include "_topic_searchbox.html" %}
 {% if res.titles %}
-  <h2 class="harf">Başlıklar ({{ res.titles_total }})</h2>
-  <ul class="tree">
+  <h2 class="text-sm font-semibold text-base-content/60 mb-2">Başlıklar ({{ res.titles_total }})</h2>
+  <ul class="list bg-base-100 rounded-box shadow-sm mb-6">
     {% for t in res.titles %}
     {% set k = t.path | selectattr("level", "equalto", 2) | first %}
-    <li><a href="/konu/{{ k.id if k else t.id }}">{{ label(t) }}</a>
-      <span class="muted small">{% if k and k.id != t.id %}{{ label(k) }} · {% endif %}{{ t.count }}</span></li>
+    <li class="list-row py-3"><a class="list-col-grow link link-hover" href="/konu/{{ k.id if k else t.id }}">{{ label(t) }}</a>
+      <span class="text-xs text-base-content/60">{% if k and k.id != t.id %}{{ label(k) }} · {% endif %}{{ t.count }}</span></li>
     {% endfor %}
   </ul>
 {% endif %}
-<h2 class="harf">Maddeler ({{ res.total }})</h2>
+<h2 class="text-sm font-semibold text-base-content/60 mb-2">Maddeler ({{ res.total }})</h2>
 {% for e in res.entries %}
-  {% if e.kitab %}<p class="small"><a href="/konu/{{ e.kitab.id }}/oku?i={{ e.position }}">{{ label(e.kitab) }} · {{ e.position }}. madde →</a></p>{% endif %}
+  {% if e.kitab %}<a class="link link-primary text-sm" href="/konu/{{ e.kitab.id }}/oku?i={{ e.position }}">{{ label(e.kitab) }} · {{ e.position }}. madde →</a>{% endif %}
   {{ entry_card(e) }}
 {% else %}
-  <p class="muted">Madde bulunamadı.</p>
+  <p class="text-base-content/60">Madde bulunamadı.</p>
 {% endfor %}
-<nav class="pager" style="position: static; border: 0;">
-  {% if page > 1 %}<a class="btn" href="/konular?q={{ q | urlencode }}&lang={{ lang }}&page={{ page - 1 }}">← Önceki</a>{% else %}<span></span>{% endif %}
-  {% if page * 20 < res.total %}<a class="btn" href="/konular?q={{ q | urlencode }}&lang={{ lang }}&page={{ page + 1 }}">Sonraki →</a>{% endif %}
-</nav>
+<div class="join w-full">
+  {% if page > 1 %}<a class="btn join-item flex-1" href="/konular?q={{ q | urlencode }}&lang={{ lang }}&page={{ page - 1 }}">← Önceki</a>{% endif %}
+  {% if page * 20 < res.total %}<a class="btn join-item flex-1" href="/konular?q={{ q | urlencode }}&lang={{ lang }}&page={{ page + 1 }}">Sonraki →</a>{% endif %}
+</div>
 {% endblock %}

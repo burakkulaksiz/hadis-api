@@ -1,21 +1,19 @@
 {% extends "base.html" %}
+{% from "_ui.html" import book_link %}
 {% block content %}
-<a href="/konular" class="book feature">
-  <span class="name">Konu konu oku</span>
-  <span class="count">Câmiu'l-Usûl tasnifi</span>
-  <span class="muted small" style="grid-column: 1 / -1">Altı kitabın hadisleri konulara göre, her mesele bir kez.</span>
+<a href="/konular" class="card bg-primary text-primary-content shadow-sm mb-6">
+  <div class="card-body p-5">
+    <h2 class="card-title">Konu konu oku</h2>
+    <p class="text-sm opacity-90">Altı kitabın hadisleri konulara göre, her mesele bir kez (Câmiu'l-Usûl tasnifi).</p>
+  </div>
 </a>
-<h1>Tekrarsız okuma</h1>
-<ul class="books">
+<h1 class="text-xl font-bold mb-3">Tekrarsız okuma</h1>
+<div class="grid gap-3">
   {% for r in rows %}
-  <li>
-    <a href="/oku/{{ r.slug }}" class="book">
-      <span class="name">{{ r.name }}</span>
-      <span class="count">{{ r.position }} / {{ r.total }}</span>
-      <span class="bar"><span style="width: {{ r.percent }}%"></span></span>
-    </a>
-    <details class="basis"><summary>Nasıl?</summary><p>{{ r.basis }}</p></details>
-  </li>
+    <div>
+      {{ book_link("/oku/" ~ r.slug, r.name, r.position, r.total) }}
+      <details class="text-xs text-base-content/60 px-4 pt-1"><summary class="cursor-pointer">Nasıl?</summary><p class="pt-1">{{ r.basis }}</p></details>
+    </div>
   {% endfor %}
-</ul>
+</div>
 {% endblock %}
