@@ -38,7 +38,7 @@ CODE_BOOKS = {"خ": "bukhari", "م": "muslim", "د": "abudawud", "ت": "tirmidhi
 LEVELS = {"حرف": 1, "الكتاب": 2, "كتاب": 2, "الباب": 3, "الفصل": 4, "القسم": 4, "[القسم]": 4, "سورة": 4}
 LEVEL_NAMES = {1: "harf", 2: "kitap", 3: "bab", 4: "fasil", 5: "alt"}
 NUMBERED = re.compile(r"^(\d+)(?: ms\d+)? *-")
-FRAGMENT = re.compile(r"^(\.{3,}|\[\]|-\[.*\]-|\[ص:.*\])$")
+FRAGMENT = re.compile(r"^(\.{3,}|\[\]|-\[.*|\[ص:.*\])$")
 CODES = re.compile(r"\(([خمدتسط ]*)\)")
 ORDINALS = ("الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|"
             "الحادي عشر|الثاني عشر|الثالث عشر|الرابع عشر|الخامس عشر")
@@ -69,7 +69,7 @@ def parse(text):
                 continue
             if FRAGMENT.match(h):
                 if cur is not None and not skip and h.startswith("-["):
-                    cur["lines"].append(h.strip("-"))
+                    cur["lines"].append(h.lstrip("-").rstrip("-").strip())
                 continue
             if h.startswith("[شرح"):
                 skip = True

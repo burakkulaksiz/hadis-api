@@ -8,8 +8,8 @@ Kaynak: OpenITI `0606IbnAthirMajdDin.JamicUsul.Shamela0025800-ara1` (commit `b34
 - Başlıkların Türkçesi proje çevirisidir (hadis/data/jamiusul_basliklar.json).
 
 - Bağlantılar (ilişki, adet, ortalama skor): [('jamiusul_abudawud', 2639, 0.57), ('jamiusul_bukhari', 2204, 0.63), ('jamiusul_malik', 867, 0.58), ('jamiusul_muslim', 2297, 0.59), ('jamiusul_nasai', 1632, 0.55), ('jamiusul_tirmidhi', 1673, 0.54)]
-- İbn Mâce ilavesi: 1245 hadis
-- Başlıklar (seviye, adet, çevrilen): [(1, 28, 28), (2, 130, 130), (3, 121, 121), (4, 604, 0), (5, 991, 0)]
+- İbn Mâce ilavesi: 1243 hadis
+- Başlıklar (seviye, adet, çevrilen): [(1, 28, 28), (2, 130, 130), (3, 121, 121), (4, 604, 604), (5, 990, 990)]
 - Sorunlar: {'appendix_excluded': 1, 'duplicate_number': 1, 'no_codes': 18, 'no_match': 1843}
 
 ## appendix_excluded (1)
