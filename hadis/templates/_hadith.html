@@ -1,4 +1,5 @@
 {# Tek hadis kartı. hadith: api.hadith_detail çıktısı #}
+{% from "_bookmark.html" import controls %}
 {% macro card(hadith, show_link=true, compact=false, lang="tr") %}
 {% set ar = hadith.texts | selectattr("kind", "equalto", "original") | selectattr("language", "equalto", "ar") | list %}
 {% set tr = hadith.texts | selectattr("language", "equalto", "tr") | list %}
@@ -26,6 +27,7 @@
     {% endfor %}
   </div>
 
+  {{ controls(hadith.collection.slug, hadith.number) }}
   <details class="source">
     <summary>Kaynak</summary>
     <ul>

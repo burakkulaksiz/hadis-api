@@ -1,4 +1,5 @@
 {% from "_hadith.html" import card %}
+{% from "_bookmark.html" import controls %}
 {% macro entry_card(item) %}
 <article class="hadith">
   <header class="meta">
@@ -29,6 +30,7 @@
     <p class="arabic" lang="ar" dir="rtl">{{ item.text.text }}</p>
   </details>
 
+  {{ controls("jamiusul", item.number) }}
   {% if item.matches | length > 1 %}
   <details class="source"><summary>Diğer eşleşmeler</summary>
     <ul>{% for m in item.matches %}<li><a href="/hadis/{{ m.book }}/{{ m.number }}">{{ m.book_name }} {{ m.number }}</a> · {{ "%.2f" | format(m.score) }}</li>{% endfor %}</ul>

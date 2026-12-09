@@ -1,0 +1,7 @@
+{% macro controls(collection, number) %}
+{% set bm = bookmark(collection, number) %}
+<div class="bm-row">
+  {% include "_bookmark_button.html" %}
+  <details class="note"{% if bm and bm.note %} open{% endif %}><summary>Not</summary>{% include "_note_form.html" %}</details>
+</div>
+{% endmacro %}

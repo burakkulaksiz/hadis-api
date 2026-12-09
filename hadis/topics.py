@@ -35,14 +35,14 @@ def kitabs():
             return []
         counts = section_counts(conn, coll)
         out, current = [], None
-        for r in conn.execute("""SELECT id, level, name_ar, name_tr, parent_id FROM sections
+        for r in conn.execute("""SELECT id, number, level, name_ar, name_tr, parent_id FROM sections
                                  WHERE collection_id=? AND level IN (1, 2) ORDER BY sort_key""", (coll,)):
             if r["level"] == 1:
                 current = {"id": r["id"], "name_ar": r["name_ar"], "name_tr": r["name_tr"], "kitabs": []}
                 out.append(current)
             elif counts.get(r["id"]) and current is not None:
-                current["kitabs"].append({"id": r["id"], "name_ar": r["name_ar"], "name_tr": r["name_tr"],
-                                          "count": counts[r["id"]]})
+                current["kitabs"].append({"id": r["id"], "number": r["number"], "name_ar": r["name_ar"],
+                                          "name_tr": r["name_tr"], "count": counts[r["id"]]})
         return [h for h in out if h["kitabs"]]
 
 
@@ -207,3 +207,22 @@ def search(q, lang="tr", page=1, per_page=20):
                 e["position"] = positions[kitab["id"]].get(hid)
             entries.append(e)
         return {"titles": titles[:30], "titles_total": len(titles), "entries": entries, "total": total}
+
+
+def progress_key(section_number):
+    """İlerleme anahtarı: bölümün kaynak sırasına dayalı numarası (DB ID'si her deploy'da değişebilir)."""
+    return f"jamiusul:k{section_number}"
+
+
+def section_number(section_id):
+    with db() as conn:
+        r = conn.execute("SELECT number FROM sections WHERE id=?", (section_id,)).fetchone()
+        return r[0] if r else None
+
+
+def entry_by_number(number):
+    with db() as conn:
+        r = conn.execute("""SELECT n.hadith_id FROM hadith_numbers n JOIN collections c ON c.id = n.collection_id
+                            WHERE c.slug = ? AND n.scheme = 'openiti.jamiusul' AND n.value = ?""",
+                         (COLLECTION, number)).fetchone()
+        return entry(conn, r[0]) if r else None

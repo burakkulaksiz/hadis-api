@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_hadith.html" import card %}
+{% from "_entry.html" import entry_card %}
+{% block title %}Kaydedilenler · Hadis{% endblock %}
+{% block content %}
+<h1>Kaydedilenler</h1>
+<p class="muted small"><a href="/yedek">Verilerimi indir (JSON)</a></p>
+{% for it in items %}
+  {% if it.entry %}{{ entry_card(it.entry) }}
+  {% elif it.hadith %}{{ card(it.hadith) }}
+  {% else %}<p class="missing">{{ it.bm.collection }} {{ it.bm.number }} bulunamadı.</p>{% endif %}
+{% else %}
+  <p class="muted">Henüz kaydedilen yok. Okurken "☆ Kaydet"e dokun.</p>
+{% endfor %}
+{% endblock %}

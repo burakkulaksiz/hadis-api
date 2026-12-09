@@ -359,6 +359,13 @@ def read_unique_summary():
         return out
 
 
+@router.get("/export/userdata", include_in_schema=False)
+def export_userdata():
+    """Kullanıcı verisi yedeği (okuma ilerlemesi, yer imleri, notlar). API anahtarı gerekir."""
+    from hadis import userdb
+    return userdb.export_all()
+
+
 @app.get("/health")
 def health():
     with db() as conn:

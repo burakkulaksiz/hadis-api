@@ -10,11 +10,25 @@ from hadis.db import ROOT
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS reading_progress (
-  collection  TEXT PRIMARY KEY,
-  position    INTEGER NOT NULL,      -- tekrarsız listedeki sıra (1'den başlar)
+  collection  TEXT PRIMARY KEY,      -- okuma listesi anahtarı (ör. bukhari, jamiusul:k12)
+  position    INTEGER NOT NULL,      -- listedeki sıra (1'den başlar)
   updated_at  TEXT NOT NULL
 );
+-- Yer imleri ve notlar. Kalıcı anahtar: koleksiyon + numara (veritabanı ID'si değil; her deploy'da DB yeniden üretilir)
+CREATE TABLE IF NOT EXISTS bookmarks (
+  id          INTEGER PRIMARY KEY,
+  collection  TEXT NOT NULL,         -- bukhari, muslim, ..., jamiusul
+  number      TEXT NOT NULL,         -- fawaz.hadithnumber / openiti.jamiusul
+  note        TEXT,
+  created_at  TEXT NOT NULL,
+  updated_at  TEXT NOT NULL,
+  UNIQUE (collection, number)
+);
 """
+
+
+def _now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
 def path():
@@ -40,4 +54,46 @@ def set_progress(collection, position):
         c.execute(
             """INSERT INTO reading_progress(collection, position, updated_at) VALUES (?,?,?)
                ON CONFLICT(collection) DO UPDATE SET position=excluded.position, updated_at=excluded.updated_at""",
-            (collection, position, datetime.now(timezone.utc).isoformat(timespec="seconds")))
+            (collection, position, _now()))
+
+
+def get_bookmark(collection, number):
+    with connect() as c:
+        r = c.execute("SELECT * FROM bookmarks WHERE collection=? AND number=?", (collection, number)).fetchone()
+        return dict(r) if r else None
+
+
+def toggle_bookmark(collection, number):
+    """Yer imi varsa siler (notuyla birlikte), yoksa ekler. Yeni durumu döner."""
+    with connect() as c:
+        r = c.execute("SELECT id, note FROM bookmarks WHERE collection=? AND number=?", (collection, number)).fetchone()
+        if r:
+            c.execute("DELETE FROM bookmarks WHERE id=?", (r["id"],))
+            return None
+        now = _now()
+        c.execute("INSERT INTO bookmarks(collection, number, created_at, updated_at) VALUES (?,?,?,?)",
+                  (collection, number, now, now))
+    return get_bookmark(collection, number)
+
+
+def save_note(collection, number, note):
+    note = (note or "").strip() or None
+    now = _now()
+    with connect() as c:
+        c.execute("""INSERT INTO bookmarks(collection, number, note, created_at, updated_at) VALUES (?,?,?,?,?)
+                     ON CONFLICT(collection, number) DO UPDATE SET note=excluded.note, updated_at=excluded.updated_at""",
+                  (collection, number, note, now, now))
+    return get_bookmark(collection, number)
+
+
+def list_bookmarks():
+    with connect() as c:
+        return [dict(r) for r in c.execute("SELECT * FROM bookmarks ORDER BY updated_at DESC")]
+
+
+def export_all():
+    """Yedek için tüm kullanıcı verisi."""
+    with connect() as c:
+        return {"exported_at": _now(),
+                "reading_progress": [dict(r) for r in c.execute("SELECT * FROM reading_progress")],
+                "bookmarks": [dict(r) for r in c.execute("SELECT * FROM bookmarks")]}
