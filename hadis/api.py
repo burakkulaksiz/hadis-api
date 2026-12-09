@@ -251,7 +251,7 @@ def random_hadith(collection: str | None = None, grade: str | None = GradeParam,
         return hadith_detail(conn, row[0])
 
 
-READ_ORDER = ("bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik")
+READ_ORDER = ("bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "nawawi")
 READ_BASIS = {
     "bukhari": "Zebîdî, et-Tecrîdü's-Sarîh (OpenITI): kaynaktaki Buhârî numarasıyla.",
     "muslim": "Humeydî, el-Cem' beyne's-Sahîhayn (OpenITI): yalnızca Müslim'in ferdi olan hadisler. "
@@ -261,6 +261,7 @@ READ_BASIS = {
 }
 READ_MIN_SCORE = 0.5   # Humeydî -> Müslim hesaplanmış eşleşmede okuma listesi için alt sınır
 OTHER_BASIS = "Kaynağa dayalı tekrar verisi yok: tüm hadisler gösterilir."
+READ_BASIS["nawawi"] = "Nevevî'nin seçtiği 42 hadis: kendi içinde tekrarsız."
 
 
 def _unique_ids(conn, collection, include_zawaid=False):

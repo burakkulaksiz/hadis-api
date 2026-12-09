@@ -1,0 +1,37 @@
+{% from "_bookmark.html" import controls %}
+{% macro he_card(item) %}
+<article class="card bg-base-100 shadow-sm mb-4">
+  <div class="card-body gap-3 p-5">
+    <div class="breadcrumbs text-xs text-base-content/60 py-0"><ul>{% for p in item.path %}<li>{{ p.name_tr }}</li>{% endfor %}</ul></div>
+    {% if item.title %}<h2 class="font-semibold leading-snug">{{ item.title }}</h2>{% endif %}
+    {% if item.turkish %}<p class="turkish">{{ item.turkish }}</p>{% else %}<p class="italic text-base-content/60">Türkçe tercüme kaynakta yok.</p>{% endif %}
+    <div class="flex flex-wrap gap-1.5 text-xs">
+      {% if item.grade %}<span class="badge badge-sm badge-soft badge-success h-auto py-0.5">{{ item.grade }}</span>{% endif %}
+      {% if item.attribution %}<span class="badge badge-sm badge-outline badge-primary h-auto py-0.5">{{ item.attribution }}</span>{% endif %}
+    </div>
+    {% if item.arabic %}
+    <details class="collapse collapse-arrow bg-base-200">
+      <summary class="collapse-title text-sm">Arapça</summary>
+      <div class="collapse-content"><p class="arabic" lang="ar" dir="rtl">{{ item.arabic }}</p></div>
+    </details>
+    {% endif %}
+    {% if item.explanation or item.hints %}
+    <details class="collapse collapse-arrow bg-base-200">
+      <summary class="collapse-title text-sm">Şerh ve faydalar (HadeethEnc)</summary>
+      <div class="collapse-content text-sm">
+        {% if item.explanation %}<p class="turkish">{{ item.explanation }}</p>{% endif %}
+        {% if item.hints %}<p class="font-semibold mt-3">Faydalar</p><ul class="list-disc pl-5">{% for h in item.hints %}<li>{{ h }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    </details>
+    {% endif %}
+    {{ controls("hadeethenc", item.number) }}
+    <details class="collapse collapse-arrow bg-base-200 text-xs">
+      <summary class="collapse-title text-xs text-base-content/60">Kaynak</summary>
+      <div class="collapse-content text-base-content/60">
+        <a class="link" href="{{ item.url }}" target="_blank" rel="noopener">HadeethEnc.com</a> · Türkçe sürüm v{{ item.version }} · hadis no {{ item.number }}<br>
+        {{ item.license }}
+      </div>
+    </details>
+  </div>
+</article>
+{% endmacro %}

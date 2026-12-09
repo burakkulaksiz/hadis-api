@@ -1,0 +1,5 @@
+<div role="tablist" class="tabs tabs-box mb-3">
+  {% for key, t in taxonomies.items() %}
+  <a role="tab" href="/konular?tasnif={{ key }}" class="tab{% if tasnif == key %} tab-active{% endif %}">{{ t.title }}</a>
+  {% endfor %}
+</div>

@@ -14,7 +14,7 @@ from hadis.normalize import GRADE_CATEGORIES
 templates = Jinja2Templates(directory=str(Path(__file__).with_name("templates")))
 COLLECTION_NAMES = {
     "bukhari": "Buhârî", "muslim": "Müslim", "abudawud": "Ebû Dâvûd", "tirmidhi": "Tirmizî",
-    "nasai": "Nesâî", "ibnmajah": "İbn Mâce", "malik": "Muvatta",
+    "nasai": "Nesâî", "ibnmajah": "İbn Mâce", "malik": "Muvatta", "nawawi": "Nevevî'nin 40 Hadisi",
 }
 GRADE_LABELS = {"sahih": "Sahih", "hasen": "Hasen", "zayif": "Zayıf", "mevzu": "Mevzû", "diger": "Diğer"}
 GRADE_CLASS = {"sahih": "badge-success", "hasen": "badge-info", "zayif": "badge-warning", "mevzu": "badge-error",
@@ -130,20 +130,24 @@ templates.env.globals.update(label=_label)
 
 
 @pages.get("/konular", response_class=HTMLResponse)
-def topic_index(request: Request, q: str = "", lang: str = "tr", page: int = 1):
+def topic_index(request: Request, q: str = "", lang: str = "tr", page: int = 1, tasnif: str = "jamiusul"):
+    if tasnif not in topics.TAXONOMIES:
+        tasnif = "jamiusul"
     if q.strip():
-        res = topics.search(q, lang if lang in ("tr", "ar") else "tr", page=max(1, page))
-        return render(request, "topics_search.html", q=q, lang=lang, page=max(1, page), res=res)
+        res = topics.search(q, lang if lang in ("tr", "ar") else "tr", page=max(1, page), collection=tasnif)
+        return render(request, "topics_search.html", q=q, lang=lang, page=max(1, page), res=res, tasnif=tasnif,
+                      taxonomies=topics.TAXONOMIES)
     progress = userdb.get_progress()
-    groups = topics.kitabs()
+    groups = topics.kitabs(tasnif)
     for g in groups:
         for k in g["kitabs"]:
-            k["position"] = progress.get(topics.progress_key(k["number"]), {}).get("position", 0)
+            k["position"] = progress.get(topics.progress_key(k["number"], tasnif), {}).get("position", 0)
     with api.db() as conn:
         zawaid_total = len(topics.ibnmajah_zawaid_ids(conn)) if conn.execute(
             "SELECT 1 FROM hadith_links WHERE relation='ibnmajah_in_jamiusul' LIMIT 1").fetchone() else 0
-    return render(request, "topics.html", groups=groups, zawaid_total=zawaid_total,
-                  zawaid_pos=progress.get("jamiusul:ibnmajah", {}).get("position", 0))
+    return render(request, "topics.html", groups=groups, zawaid_total=zawaid_total if tasnif == "jamiusul" else 0,
+                  zawaid_pos=progress.get("jamiusul:ibnmajah", {}).get("position", 0), tasnif=tasnif,
+                  taxonomies=topics.TAXONOMIES)
 
 
 @pages.get("/konu/{section_id}", response_class=HTMLResponse)
@@ -151,7 +155,7 @@ def topic_page(request: Request, section_id: int):
     data = topics.section(section_id)
     if data is None:
         raise HTTPException(404)
-    pos = userdb.get_progress().get(topics.progress_key(data["section"]["number"]), {}).get("position", 0)
+    pos = userdb.get_progress().get(topics.progress_key(data["section"]["number"], data["slug"]), {}).get("position", 0)
     return render(request, "topic.html", **data, position=pos)
 
 
@@ -160,7 +164,9 @@ def topic_read(request: Request, section_id: int, i: int | None = None):
     number = topics.section_number(section_id)
     if number is None:
         raise HTTPException(404)
-    key = topics.progress_key(number)
+    with api.db() as conn:
+        slug = topics.section_slug(conn, section_id)
+    key = topics.progress_key(number, slug)
     if i is None:
         i = max(1, userdb.get_progress().get(key, {}).get("position", 1))
     total, item = topics.read(section_id, i)
@@ -170,7 +176,7 @@ def topic_read(request: Request, section_id: int, i: int | None = None):
     userdb.set_progress(key, i)
     with api.db() as conn:
         kitab = topics.path(conn, section_id)
-    return render(request, "topic_read.html", section_id=section_id, kitab=kitab, i=i, total=total, item=item)
+    return render(request, "topic_read.html", section_id=section_id, kitab=kitab, i=i, total=total, item=item, slug=slug)
 
 
 @pages.get("/konular/ibn-mace", response_class=HTMLResponse)
@@ -186,7 +192,7 @@ def zawaid_read(request: Request, i: int | None = None):
     return render(request, "zawaid_read.html", i=i, total=total, hadith=hadith)
 
 
-BOOKMARK_COLLECTIONS = set(COLLECTION_NAMES) | {"jamiusul"}
+BOOKMARK_COLLECTIONS = set(COLLECTION_NAMES) | {"jamiusul", "hadeethenc"}
 templates.env.globals.update(bookmark=userdb.get_bookmark)
 
 
@@ -215,8 +221,8 @@ def note_save(request: Request, collection: str, number: str, note: str = Form("
 def bookmarks_page(request: Request):
     items = []
     for b in userdb.list_bookmarks():
-        if b["collection"] == "jamiusul":
-            items.append({"bm": b, "entry": topics.entry_by_number(b["number"])})
+        if b["collection"] in topics.TAXONOMIES:
+            items.append({"bm": b, "entry": topics.entry_by_number(b["number"], b["collection"])})
         else:
             try:
                 items.append({"bm": b, "hadith": api.get_hadith(b["collection"], b["number"], scheme=api.DEFAULT_SCHEME)})

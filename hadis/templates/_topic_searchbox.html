@@ -4,6 +4,7 @@
     <span class="opacity-60">⌕</span>
     <input name="q" type="search" value="{{ q or '' }}" placeholder="Konularda ara…" autocomplete="off" enterkeyhint="search" class="grow" {% if lang == 'ar' %}dir="rtl" lang="ar"{% endif %}>
   </label>
+  <input type="hidden" name="tasnif" value="{{ tasnif or 'jamiusul' }}">
   <select name="lang" class="select w-28" aria-label="Dil">
     <option value="tr" {% if lang != 'ar' %}selected{% endif %}>Türkçe</option>
     <option value="ar" {% if lang == 'ar' %}selected{% endif %}>Arapça</option>

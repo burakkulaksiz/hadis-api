@@ -1,8 +1,9 @@
 {% extends "base.html" %}
-{% from "_entry.html" import entry_card %}
+{% from "_entry.html" import entry_card, any_entry %}
 {% block title %}Konularda ara · Hadis{% endblock %}
 {% block content %}
 <h1 class="text-xl font-bold mb-3">Konu konu</h1>
+{% include "_taxonomy_tabs.html" %}
 {% include "_topic_searchbox.html" %}
 {% if res.titles %}
   <h2 class="text-sm font-semibold text-base-content/60 mb-2">Başlıklar ({{ res.titles_total }})</h2>
@@ -16,13 +17,13 @@
 {% endif %}
 <h2 class="text-sm font-semibold text-base-content/60 mb-2">Maddeler ({{ res.total }})</h2>
 {% for e in res.entries %}
-  {% if e.kitab %}<a class="link link-primary text-sm" href="/konu/{{ e.kitab.id }}/oku?i={{ e.position }}">{{ label(e.kitab) }} · {{ e.position }}. madde →</a>{% endif %}
-  {{ entry_card(e) }}
+  {% if e.kitab and e.position %}<a class="link link-primary text-sm" href="/konu/{{ e.kitab.id }}/oku?i={{ e.position }}">{{ label(e.kitab) }} · {{ e.position }}. madde →</a>{% endif %}
+  {{ any_entry(e) }}
 {% else %}
   <p class="text-base-content/60">Madde bulunamadı.</p>
 {% endfor %}
 <div class="join w-full">
-  {% if page > 1 %}<a class="btn join-item flex-1" href="/konular?q={{ q | urlencode }}&lang={{ lang }}&page={{ page - 1 }}">← Önceki</a>{% endif %}
-  {% if page * 20 < res.total %}<a class="btn join-item flex-1" href="/konular?q={{ q | urlencode }}&lang={{ lang }}&page={{ page + 1 }}">Sonraki →</a>{% endif %}
+  {% if page > 1 %}<a class="btn join-item flex-1" href="/konular?q={{ q | urlencode }}&lang={{ lang }}&tasnif={{ tasnif }}&page={{ page - 1 }}">← Önceki</a>{% endif %}
+  {% if page * 20 < res.total %}<a class="btn join-item flex-1" href="/konular?q={{ q | urlencode }}&lang={{ lang }}&tasnif={{ tasnif }}&page={{ page + 1 }}">Sonraki →</a>{% endif %}
 </div>
 {% endblock %}

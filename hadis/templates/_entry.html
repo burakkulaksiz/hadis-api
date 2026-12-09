@@ -37,3 +37,6 @@
   </div>
 </article>
 {% endmacro %}
+
+{% from "_hadeethenc.html" import he_card %}
+{% macro any_entry(item) %}{% if item.kind == "hadeethenc" %}{{ he_card(item) }}{% else %}{{ entry_card(item) }}{% endif %}{% endmacro %}

@@ -33,6 +33,7 @@ BOOKS = {
     "nasai": "Sünen-i Nesâî",
     "ibnmajah": "Sünen-i İbn Mâce",
     "malik": "Muvatta (İmam Mâlik)",
+    "nawawi": "Nevevî'nin Kırk Hadisi",
 }
 
 

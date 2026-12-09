@@ -64,6 +64,7 @@ CREATE TABLE IF NOT EXISTS sections (
   UNIQUE (collection_id, source_id, number)
 );
 
+-- (hadiths tablosundan sonra tanımlanır; bkz. section_members)
 -- Bir koleksiyondaki tek bir rivayet (metinden bağımsız soyut kayıt).
 CREATE TABLE IF NOT EXISTS hadiths (
   id             INTEGER PRIMARY KEY,
@@ -74,6 +75,14 @@ CREATE TABLE IF NOT EXISTS hadiths (
 );
 CREATE INDEX IF NOT EXISTS ix_hadiths_coll ON hadiths(collection_id, sort_key);
 CREATE INDEX IF NOT EXISTS ix_hadiths_section ON hadiths(section_id, sort_key);
+
+-- Konu üyeliği (bir hadis birden çok konuda olabilir; ör. HadeethEnc kategorileri)
+CREATE TABLE IF NOT EXISTS section_members (
+  section_id  INTEGER NOT NULL REFERENCES sections(id) ON DELETE CASCADE,
+  hadith_id   INTEGER NOT NULL REFERENCES hadiths(id) ON DELETE CASCADE,
+  PRIMARY KEY (section_id, hadith_id)
+);
+CREATE INDEX IF NOT EXISTS ix_members_hadith ON section_members(hadith_id);
 
 -- Birden çok numara sistemi: fawaz.hadithnumber, fawaz.arabicnumber,
 -- fawaz.reference, ileride sunnah.com, Abdülbâkî, HadeethEnc id ...

@@ -320,6 +320,9 @@ def run(db_path=None, refresh=False, log=print):
             if value not in seen:
                 conn.execute("DELETE FROM hadiths WHERE id=?", (hid,))
 
+        conn.execute("""INSERT OR IGNORE INTO section_members(section_id, hadith_id)
+                        SELECT section_id, id FROM hadiths WHERE collection_id=? AND section_id IS NOT NULL""", (coll,))
+
         # İbn Mâce ilavesi: hiçbir maddeyle örtüşmeyen İbn Mâce hadisleri
         ent_words = {e_value: set(normalize_arabic(t).split()) for e_value, t in conn.execute(
             """SELECT n.hadith_id, t.text FROM hadith_numbers n JOIN hadith_texts t ON t.hadith_id = n.hadith_id

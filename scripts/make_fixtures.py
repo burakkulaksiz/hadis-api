@@ -44,6 +44,52 @@ def main():
     tajrid_fixture()
     humaydi_fixture()
     jamiusul_fixture()
+    hadeethenc_fixture()
+
+
+def hadeethenc_fixture():
+    """HadeethEnc SQLite'tan kesit: bir kök kategori ağacı ve ilk 15 hadisi (gerçek veri)."""
+    import io
+    import sqlite3
+    import zipfile
+    from hadis.importers import hadeethenc as he
+    version, db_bytes, _ = he.fetch()
+    src_path = he.RAW / version / "hadeethenc-tr.sqlite"
+    src_path.write_bytes(db_bytes)
+    src = sqlite3.connect(src_path)
+    out_dir = ROOT / "tests" / "fixtures" / "hadeethenc" / version
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp = out_dir / "hadeethenc-tr.sqlite"
+    tmp.unlink(missing_ok=True)
+    dst = sqlite3.connect(tmp)
+    for (sql,) in src.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name != 'sqlite_sequence'"):
+        dst.execute(sql)
+    root = src.execute("SELECT id FROM categories WHERE parent_id = 0 ORDER BY id LIMIT 1").fetchone()[0]
+    cats = [root]
+    while True:
+        more = [r[0] for r in src.execute(
+            f"SELECT id FROM categories WHERE parent_id IN ({','.join('?' * len(cats))}) AND id NOT IN ({','.join('?' * len(cats))})",
+            (*cats, *cats))]
+        if not more:
+            break
+        cats += more
+    dst.executemany("INSERT INTO categories VALUES (?,?,?,?)",
+                    src.execute(f"SELECT * FROM categories WHERE id IN ({','.join('?' * len(cats))})", cats).fetchall())
+    hids = [r[0] for r in src.execute(
+        f"SELECT DISTINCT hadeeth_id FROM category_hadeeth WHERE category_id IN ({','.join('?' * len(cats))}) ORDER BY hadeeth_id LIMIT 15", cats)]
+    dst.executemany(f"INSERT INTO hadeeths VALUES ({','.join('?' * 10)})",
+                    src.execute(f"SELECT * FROM hadeeths WHERE id IN ({','.join('?' * len(hids))})", hids).fetchall())
+    dst.executemany("INSERT INTO category_hadeeth(category_id, hadeeth_id) VALUES (?,?)", src.execute(
+        f"SELECT category_id, hadeeth_id FROM category_hadeeth WHERE hadeeth_id IN ({','.join('?' * len(hids))}) "
+        f"AND category_id IN ({','.join('?' * len(cats))})", (*hids, *cats)).fetchall())
+    dst.commit()
+    dst.close()
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.write(tmp, "tr.sqlite")
+    (out_dir / "hadeethenc-tr.zip").write_bytes(buf.getvalue())
+    tmp.unlink()
+    print("hadeethenc fixture:", len(cats), "kategori,", len(hids), "hadis")
 
 
 def jamiusul_fixture():

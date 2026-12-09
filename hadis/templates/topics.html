@@ -2,11 +2,12 @@
 {% from "_ui.html" import book_link %}
 {% block title %}Konular · Hadis{% endblock %}
 {% block content %}
-<h1 class="text-xl font-bold mb-1">Konu konu</h1>
-<p class="text-xs text-base-content/60 mb-4">Tasnif: İbnü'l-Esîr, <i>Câmiu'l-Usûl</i> (İbrahim Canan'ın Kütüb-i Sitte'sinin dayandığı sıra). Başlıkların Türkçesi proje çevirisidir.</p>
+<h1 class="text-xl font-bold mb-3">Konu konu</h1>
+{% include "_taxonomy_tabs.html" %}
+<p class="text-xs text-base-content/60 mb-4">{{ taxonomies[tasnif].note }}</p>
 {% set q = "" %}{% set lang = "tr" %}{% include "_topic_searchbox.html" %}
 {% for g in groups %}
-  <h2 class="text-sm font-semibold text-base-content/60 mt-6 mb-2">{{ label(g) }}</h2>
+  <h2 class="text-sm font-semibold text-base-content/60 mt-6 mb-2">{{ label(g) }}{% if tasnif != "jamiusul" %} · {{ g.count }}{% endif %}</h2>
   <div class="grid gap-3">
     {% for k in g.kitabs %}{{ book_link("/konu/" ~ k.id, label(k), k.position, k.count, ar=k.name_ar) }}{% endfor %}
   </div>

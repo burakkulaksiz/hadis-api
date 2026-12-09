@@ -5,6 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import hadis.importers.fawaz as fawaz
+import hadis.importers.hadeethenc as hadeethenc
 import hadis.importers.openiti_common as ocommon
 import hadis.importers.openiti_humaydi as humaydi
 import hadis.importers.openiti_jamiusul as jamiusul
@@ -46,6 +47,8 @@ def db_path(tmp_path_factory):
     takhrij.run(path, log=lambda *a: None).close()
     mp.setattr(jamiusul, "fetch", fake_openiti_fetch)
     jamiusul.run(path, log=lambda *a: None)[0].close()
+    mp.setattr(hadeethenc, "RAW", Path(__file__).parent / "fixtures" / "hadeethenc")
+    hadeethenc.run(path, log=lambda *a: None)[0].close()
     yield path
     mp.undo()
 
