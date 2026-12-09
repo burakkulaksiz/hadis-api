@@ -1,0 +1,31 @@
+name: Haftalık kullanıcı verisi yedeği
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Pazartesi 03:17 UTC
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      FLY_APP: ${{ vars.FLY_APP || secrets.FLY_APP }}
+      HADIS_API_KEY: ${{ secrets.HADIS_API_KEY }}
+    steps:
+      - name: Kullanıcı verisini indir
+        run: |
+          test -n "$FLY_APP" && test -n "$HADIS_API_KEY" || { echo "::error::FLY_APP veya HADIS_API_KEY eksik"; exit 1; }
+          # Makine boştayken durduğu için ilk istek uyandırır; birkaç kez dene
+          for i in 1 2 3 4 5; do
+            if curl -fsS --max-time 60 -H "X-API-Key: $HADIS_API_KEY" \
+                 "https://$FLY_APP.fly.dev/export/userdata" -o userdata.json; then break; fi
+            sleep 15
+          done
+          jq -e '.reading_progress and .bookmarks' userdata.json > /dev/null
+          echo "İlerleme: $(jq '.reading_progress | length' userdata.json), yer imi: $(jq '.bookmarks | length' userdata.json)"
+          mv userdata.json "hadis-kullanici-verisi-$(date -u +%Y-%m-%d).json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kullanici-verisi-${{ github.run_id }}
+          path: hadis-kullanici-verisi-*.json
+          retention-days: 90

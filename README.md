@@ -21,6 +21,7 @@ Telefon öncelikli sayfalar: `/` (tekrarsız okuma ve ilerleme), `/oku/{kitap}`,
   derlenmiş `hadis/static/app.css` depoda tutulur ve Docker build'inde yeniden üretilir. Yerelde: `npm ci && npm run build:css`.
 - Yer imleri ve notlar: kartlardaki "☆ Kaydet" / "✎ Not"; liste `/isaretler`. Kalıcı anahtar koleksiyon + numaradır.
 - Kullanıcı verisi dışa aktarma: `/yedek` (giriş gerekir) ve `/export/userdata` (API anahtarı gerekir).
+- Haftalık yedek: `.github/workflows/backup.yml` her pazartesi `/export/userdata`'yı indirir, Actions artifact olarak 90 gün saklar (elle de çalıştırılabilir).
 
 ## Endpoint'ler
 | Yol | Açıklama |
