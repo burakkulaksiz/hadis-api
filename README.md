@@ -17,6 +17,10 @@ Telefon öncelikli sayfalar: `/` (tekrarsız okuma ve ilerleme), `/oku/{kitap}`,
 - Giriş şifresi: `HADIS_WEB_PASSWORD`, tanımlı değilse `HADIS_API_KEY`. İkisi de yoksa giriş kapalıdır (yerel geliştirme).
 - Okuma ilerlemesi ayrı, yazılabilir bir SQLite dosyasında tutulur: `HADIS_USER_DB` (canlıda Fly volume `/data/user.db`).
 - Jinja şablonları + htmx (`hadis/static/htmx.min.js`, sürüm 2.0.4, projeye gömülü).
+- Tasarım: Tailwind CSS v4 + DaisyUI v5 (temalar: emerald / dim, sistem temasına göre). Kaynak `hadis/static/src/app.css`;
+  derlenmiş `hadis/static/app.css` depoda tutulur ve Docker build'inde yeniden üretilir. Yerelde: `npm ci && npm run build:css`.
+- Yer imleri ve notlar: kartlardaki "☆ Kaydet" / "✎ Not"; liste `/isaretler`. Kalıcı anahtar koleksiyon + numaradır.
+- Kullanıcı verisi dışa aktarma: `/yedek` (giriş gerekir) ve `/export/userdata` (API anahtarı gerekir).
 
 ## Endpoint'ler
 | Yol | Açıklama |
