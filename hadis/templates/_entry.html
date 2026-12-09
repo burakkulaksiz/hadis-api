@@ -16,8 +16,17 @@
         <a class="link" href="/hadis/{{ item.turkish.collection.slug }}/{{ item.turkish.number }}">{{ item.turkish_match.book_name }} {{ item.turkish_match.number }}</a>
         · eşleşme {{ "%.2f" | format(item.turkish_match.score) }} (hesaplanmış{% if item.turkish_match.outside_codes %}, Câmi' kodlarında olmayan kitaptan{% endif %})</p>
       {{ grade_badges(item.turkish) }}
+    {% elif item.he_turkish %}
+      <p class="turkish">{{ item.he_turkish.turkish }}</p>
+      <p class="text-xs text-base-content/60">Türkçe: <a class="link" href="/hadeethenc/{{ item.he_turkish.number }}">HadeethEnc tercümesi</a>
+        (v{{ item.he_turkish.version }}) · eşleşme {{ "%.2f" | format(item.he_turkish.score) }} (hesaplanmış)</p>
     {% else %}
       <div role="alert" class="alert alert-soft text-sm">Türkçe karşılık bulunamadı (eşleşme yok). Arapça aslı aşağıda.</div>
+    {% endif %}
+    {% if item.hadeethenc %}
+      <div class="flex flex-wrap gap-1.5">{% for h in item.hadeethenc %}
+        <a href="/hadeethenc/{{ h.number }}" class="badge badge-sm badge-soft badge-info h-auto py-0.5" title="{{ h.title }}">HadeethEnc'te de var{% if item.hadeethenc|length > 1 %} ({{ loop.index }}){% endif %}</a>
+      {% endfor %}</div>
     {% endif %}
     <details class="collapse collapse-arrow bg-base-200" {% if not item.turkish %}open{% endif %}>
       <summary class="collapse-title text-sm">Arapça (Câmiu'l-Usûl)</summary>

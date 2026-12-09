@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% from "_hadeethenc.html" import he_card %}
+{% block title %}{{ item.title or "HadeethEnc" }} · Hadis{% endblock %}
+{% block content %}{{ he_card(item) }}{% endblock %}

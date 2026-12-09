@@ -49,6 +49,8 @@ def db_path(tmp_path_factory):
     jamiusul.run(path, log=lambda *a: None)[0].close()
     mp.setattr(hadeethenc, "RAW", Path(__file__).parent / "fixtures" / "hadeethenc")
     hadeethenc.run(path, log=lambda *a: None)[0].close()
+    import hadis.importers.link_hadeethenc as link_he
+    link_he.run(path, log=lambda *a: None).close()
     yield path
     mp.undo()
 

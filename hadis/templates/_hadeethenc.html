@@ -9,6 +9,9 @@
       {% if item.grade %}<span class="badge badge-sm badge-soft badge-success h-auto py-0.5">{{ item.grade }}</span>{% endif %}
       {% if item.attribution %}<span class="badge badge-sm badge-outline badge-primary h-auto py-0.5">{{ item.attribution }}</span>{% endif %}
     </div>
+    {% if item.jamiusul and item.jamiusul.kitab %}
+      <a class="link link-primary text-xs" href="/konu/{{ item.jamiusul.kitab.id }}/oku?i={{ item.jamiusul.position }}">Câmiu'l-Usûl'de: {{ label(item.jamiusul.kitab) }} · {{ item.jamiusul.position }}. madde (hesaplanmış eşleşme) →</a>
+    {% endif %}
     {% if item.arabic %}
     <details class="collapse collapse-arrow bg-base-200">
       <summary class="collapse-title text-sm">Arapça</summary>

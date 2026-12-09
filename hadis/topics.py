@@ -144,8 +144,17 @@ def _jamiusul_entry(conn, hid):
                         "score": r["score"], "has_tr": has_tr, "hadith_id": r["hadith_id_b"],
                         "outside_codes": bool(r["outside"])})
     best = next((m for m in matches if m["has_tr"]), None)
+    he = [dict(r) for r in conn.execute(
+        """SELECT n.value AS number, json_extract(h.attributes_json, '$.title') AS title,
+                  json_extract(l.note, '$.score') AS score, t.text AS turkish, e.version
+           FROM hadith_links l JOIN hadiths h ON h.id = l.hadith_id_a
+           JOIN hadith_numbers n ON n.hadith_id = h.id AND n.scheme = 'hadeethenc.id'
+           LEFT JOIN hadith_texts t ON t.hadith_id = h.id AND t.edition_id = (SELECT id FROM editions WHERE code = 'hadeethenc-tr')
+           LEFT JOIN editions e ON e.id = t.edition_id
+           WHERE l.hadith_id_b = ? AND l.relation = 'hadeethenc_jamiusul' ORDER BY score DESC""", (hid,))]
     return {
-        "kind": "jamiusul", "collection": "jamiusul",
+        "kind": "jamiusul", "collection": "jamiusul", "hadeethenc": he,
+        "he_turkish": next((x for x in he if x["turkish"]), None) if best is None else None,
         "id": hid, "number": h["number"], "books": [BOOK_NAMES[b] for b in attrs.get("books", [])],
         "razin": attrs.get("razin", False), "text": dict(t) if t else None,
         "path": path(conn, h["section_id"]), "matches": matches,
@@ -169,6 +178,15 @@ def _hadeethenc_entry(conn, hid, section_id=None):
         except ValueError:
             hints = [raw]
     cats = [path(conn, r[0]) for r in conn.execute("SELECT section_id FROM section_members WHERE hadith_id=?", (hid,))]
+    jam = conn.execute("""SELECT l.hadith_id_b, n.value FROM hadith_links l
+                          JOIN hadith_numbers n ON n.hadith_id = l.hadith_id_b AND n.scheme = 'openiti.jamiusul'
+                          WHERE l.hadith_id_a = ? AND l.relation = 'hadeethenc_jamiusul'""", (hid,)).fetchone()
+    jamiusul = None
+    if jam:
+        jpath = path(conn, conn.execute("SELECT section_id FROM hadiths WHERE id=?", (jam[0],)).fetchone()[0])
+        kitab = _kitab_of(jpath)
+        position = entry_ids(conn, kitab["id"]).index(jam[0]) + 1 if kitab else None
+        jamiusul = {"number": jam[1], "kitab": kitab, "position": position}
     version = next((v["version"] for v in layers.values()), None)
     return {
         "kind": "hadeethenc", "collection": "hadeethenc", "id": hid, "number": h["number"],
@@ -177,7 +195,7 @@ def _hadeethenc_entry(conn, hid, section_id=None):
         "explanation": (layers.get("hadeethenc-tr-serh") or {}).get("text"), "hints": hints,
         "version": version, "license": next((v["license"] for v in layers.values()), None),
         "path": path(conn, section_id or h["section_id"]), "categories": cats,
-        "url": f"https://hadeethenc.com/tr/browse/hadith/{h['number']}",
+        "url": f"https://hadeethenc.com/tr/browse/hadith/{h['number']}", "jamiusul": jamiusul,
     }
 
 

@@ -55,3 +55,31 @@ def test_hadeethenc_pages(db_path, tmp_path, monkeypatch):
     num = re.search(r'/isaret/hadeethenc/(\d+)', r.text).group(1)
     assert web.post(f"/isaret/hadeethenc/{num}").status_code == 200
     assert "HadeethEnc" in web.get("/isaretler").text
+
+
+def test_link_attribution_parsing():
+    from hadis.importers.link_hadeethenc import attribution_books
+    assert attribution_books("Muttefekun Aleyh") == {"bukhari", "muslim"}
+    assert attribution_books("Ebû Dâvûd ve Tirmizî rivayet etmiştir") == {"abudawud", "tirmidhi"}
+    assert attribution_books("Ahmed rivayet etmiştir") == set()
+
+
+def test_links_are_computed_and_unique_per_hadith(db_path):
+    import json as _json
+    db = sqlite3.connect(db_path)
+    rows = db.execute("SELECT hadith_id_a, note FROM hadith_links WHERE relation='hadeethenc_jamiusul'").fetchall()
+    assert len({a for a, _ in rows}) == len(rows)  # her HadeethEnc hadisi en fazla bir maddeye
+    assert all(_json.loads(n)["computed"] for _, n in rows)
+
+
+def test_hadeethenc_single_page(db_path, tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    monkeypatch.setenv("HADIS_DB", str(db_path))
+    monkeypatch.setenv("HADIS_USER_DB", str(tmp_path / "u.db"))
+    monkeypatch.delenv("HADIS_WEB_PASSWORD", raising=False)
+    monkeypatch.delenv("HADIS_API_KEY", raising=False)
+    from hadis.api import app
+    web = TestClient(app)
+    num = source().execute("SELECT id FROM hadeeths LIMIT 1").fetchone()[0]
+    assert web.get(f"/hadeethenc/{num}").status_code == 200
+    assert web.get("/hadeethenc/999999999").status_code == 404

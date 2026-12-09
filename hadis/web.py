@@ -235,3 +235,11 @@ def bookmarks_page(request: Request):
 def backup_download(request: Request):
     from fastapi.responses import JSONResponse
     return JSONResponse(userdb.export_all(), headers={"Content-Disposition": 'attachment; filename="hadis-kullanici-verisi.json"'})
+
+
+@pages.get("/hadeethenc/{number}", response_class=HTMLResponse)
+def hadeethenc_page(request: Request, number: str):
+    item = topics.entry_by_number(number, "hadeethenc")
+    if item is None:
+        raise HTTPException(404)
+    return render(request, "he_page.html", item=item)

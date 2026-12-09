@@ -49,7 +49,9 @@ Telefon öncelikli sayfalar: `/` (tekrarsız okuma ve ilerleme), `/oku/{kitap}`,
 ## HadeethEnc (Türkçe)
 - Kaynak: [HadeethEnc.com](https://hadeethenc.com/tr) Türkçe veri seti (SQLite indirmesi); sürüm numarası CSV başlığından okunur ve her kayıtla saklanır.
 - Şart: içerik değiştirilmeden, kaynak ve sürüm belirtilerek yayınlanır. Şerh ve faydalar ayrı katmanlarda tutulur, kartlarda kapalı kutuda gösterilir.
-- Konular (kategori ağacı) ve hadislerin konu üyelikleri kaynaktan; `/konular?tasnif=hadeethenc`.
+- Konular (kategori ağacı) ve hadislerin konu üyelikleri kaynaktan; `/konular?tasnif=hadeethenc`, tek hadis `/hadeethenc/{no}`.
+- Câmiu'l-Usûl bağlantısı (`hadis.importers.link_hadeethenc`, hesaplanmış): Câmi' maddelerinde "HadeethEnc'te de var" işareti;
+  altı kitapta Türkçesi bulunamayan maddelerde HadeethEnc tercümesi gösterilir. HadeethEnc kartından Câmi' maddesine geçilir.
 
 ## Tekrarsız okuma
 Önerilen sıra: Buhârî → Müslim → Ebû Dâvûd → Tirmizî → Nesâî → İbn Mâce → Muvatta.
@@ -68,7 +70,7 @@ Raporlar: `reports/tajrid-raporu.md`, `reports/humaydi-raporu.md`.
 - Her madde kaynakta "(بخاري: N)" ile Buhârî numarasını verir. Bağlantı bu numarayla kurulur ve Türkçe metin `tur-bukhari`'den gelir.
 - `include_zawaid=true` ile editör ed-Dağıstânî'nin eklediği 88 zevâid hadis de gelir. Bunlar Zebîdî'nin aslında yoktur.
 - Numarasız ya da metni düşük örtüşen maddeler `reports/tajrid-raporu.md` dosyasında listelenir.
-- Import sırası: `hadis.importers.fawaz` → `openiti_tajrid` → `openiti_humaydi` → `takhrij_links` → `openiti_jamiusul` → `hadeethenc`.
+- Import sırası: `hadis.importers.fawaz` → `openiti_tajrid` → `openiti_humaydi` → `takhrij_links` → `openiti_jamiusul` → `hadeethenc` → `link_hadeethenc`.
 
 ## Notlar
 - Kaynak metinler değiştirilmeden saklanır. Arama, ayrı tutulan `text_normalized` alanında yapılır.
