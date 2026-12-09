@@ -72,3 +72,16 @@ summary { cursor: pointer; }
 
 .searchform { display: grid; gap: 8px; margin-bottom: 14px; }
 .filters { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.book.feature { border-color: var(--accent); margin-bottom: 18px; }
+h2.harf { font-size: 1rem; color: var(--muted); margin: 22px 0 8px; }
+.ar-small { grid-column: 1 / -1; font-family: var(--ar-font); color: var(--muted); font-size: .95rem; text-align: right; }
+.ar-title { font-family: var(--ar-font); color: var(--muted); font-size: 1.1rem; margin-top: -8px; }
+.crumbs { font-size: .85rem; color: var(--muted); }
+.crumbs a { text-decoration: none; }
+ul.tree { list-style: none; padding: 0; margin: 16px 0; }
+ul.tree li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+ul.tree li a { text-decoration: none; color: var(--fg); }
+ul.tree .lv3 { font-weight: 600; }
+ul.tree .lv4 { padding-left: 14px; }
+ul.tree .lv5 { padding-left: 28px; font-size: .92rem; }
+.badge.book { color: var(--accent); }

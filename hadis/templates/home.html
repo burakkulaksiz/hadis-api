@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
+<a href="/konular" class="book feature">
+  <span class="name">Konu konu oku</span>
+  <span class="count">Câmiu'l-Usûl tasnifi</span>
+  <span class="muted small" style="grid-column: 1 / -1">Altı kitabın hadisleri konulara göre, her mesele bir kez.</span>
+</a>
 <h1>Tekrarsız okuma</h1>
 <ul class="books">
   {% for r in rows %}

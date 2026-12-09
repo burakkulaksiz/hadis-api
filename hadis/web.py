@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from hadis import api, userdb
+from hadis import api, topics, userdb
 from hadis.normalize import GRADE_CATEGORIES
 
 templates = Jinja2Templates(directory=str(Path(__file__).with_name("templates")))
@@ -118,3 +118,61 @@ def search_page(request: Request, q: str = "", lang: str = "tr", collection: str
             error = e.detail
     return render(request, "search.html", q=q, lang=lang, collection=collection, grade=grade,
                   results=results, error=error, page=page, grades=GRADE_CATEGORIES)
+
+
+def _label(sec):
+    return sec.get("name_tr") or sec.get("name_ar")
+
+
+templates.env.globals.update(label=_label)
+
+
+@pages.get("/konular", response_class=HTMLResponse)
+def topic_index(request: Request):
+    progress = userdb.get_progress()
+    groups = topics.kitabs()
+    for g in groups:
+        for k in g["kitabs"]:
+            k["position"] = progress.get(f"jamiusul:{k['id']}", {}).get("position", 0)
+    with api.db() as conn:
+        zawaid_total = len(topics.ibnmajah_zawaid_ids(conn)) if conn.execute(
+            "SELECT 1 FROM hadith_links WHERE relation='ibnmajah_in_jamiusul' LIMIT 1").fetchone() else 0
+    return render(request, "topics.html", groups=groups, zawaid_total=zawaid_total,
+                  zawaid_pos=progress.get("jamiusul:ibnmajah", {}).get("position", 0))
+
+
+@pages.get("/konu/{section_id}", response_class=HTMLResponse)
+def topic_page(request: Request, section_id: int):
+    data = topics.section(section_id)
+    if data is None:
+        raise HTTPException(404)
+    pos = userdb.get_progress().get(f"jamiusul:{section_id}", {}).get("position", 0)
+    return render(request, "topic.html", **data, position=pos)
+
+
+@pages.get("/konu/{section_id}/oku", response_class=HTMLResponse)
+def topic_read(request: Request, section_id: int, i: int | None = None):
+    key = f"jamiusul:{section_id}"
+    if i is None:
+        i = max(1, userdb.get_progress().get(key, {}).get("position", 1))
+    total, item = topics.read(section_id, i)
+    if not total:
+        raise HTTPException(404)
+    i = min(max(1, i), total)
+    userdb.set_progress(key, i)
+    with api.db() as conn:
+        kitab = topics.path(conn, section_id)
+    return render(request, "topic_read.html", section_id=section_id, kitab=kitab, i=i, total=total, item=item)
+
+
+@pages.get("/konular/ibn-mace", response_class=HTMLResponse)
+def zawaid_read(request: Request, i: int | None = None):
+    key = "jamiusul:ibnmajah"
+    if i is None:
+        i = max(1, userdb.get_progress().get(key, {}).get("position", 1))
+    total, hadith = topics.read_zawaid(i)
+    if not total:
+        raise HTTPException(404)
+    i = min(max(1, i), total)
+    userdb.set_progress(key, i)
+    return render(request, "zawaid_read.html", i=i, total=total, hadith=hadith)

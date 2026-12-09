@@ -58,6 +58,9 @@ CREATE TABLE IF NOT EXISTS sections (
   first_number   REAL,
   last_number    REAL,
   details_json   TEXT,
+  parent_id      INTEGER REFERENCES sections(id),   -- konu ağacı (Câmiu'l-Usûl: harf > kitap > bâb > fasıl ...)
+  level          INTEGER,
+  name_tr_source TEXT,                              -- name_tr nereden: kaynak | proje çevirisi
   UNIQUE (collection_id, source_id, number)
 );
 

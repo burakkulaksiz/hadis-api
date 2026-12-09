@@ -1,0 +1,41 @@
+{% from "_hadith.html" import card %}
+{% macro entry_card(item) %}
+<article class="hadith">
+  <header class="meta">
+    <span class="crumbs small">{% for p in item.path[2:] %}{{ label(p) }}{% if not loop.last %} › {% endif %}{% endfor %}</span>
+  </header>
+  <div class="grades">
+    {% for b in item.books %}<span class="badge book">{{ b }}</span>{% endfor %}
+    {% if item.razin %}<span class="badge zayif" title="Kitap kodu yok: Rezîn'in ilavesi, altı kitapta bulunmayabilir">Rezîn ilavesi</span>{% endif %}
+    <span class="muted small">Câmi' {{ item.number }}</span>
+  </div>
+
+  {% if item.turkish %}
+    {% set tr = item.turkish.texts | selectattr("language", "equalto", "tr") | list %}
+    <p class="turkish">{{ tr[0].text }}</p>
+    <p class="muted small">Türkçe: en yakın rivayet
+      <a href="/hadis/{{ item.turkish.collection.slug }}/{{ item.turkish.number }}">{{ item.turkish_match.book_name }} {{ item.turkish_match.number }}</a>
+      · eşleşme {{ "%.2f" | format(item.turkish_match.score) }} (hesaplanmış)</p>
+    <div class="grades">
+      {% if item.turkish.collection_grade %}<span class="badge {{ item.turkish.collection_grade.category }}">{{ GRADE_LABELS[item.turkish.collection_grade.category] }} (koleksiyon)</span>{% endif %}
+      {% for g in item.turkish.grades %}<span class="badge {{ g.category }}" title="{{ g.grade }}">{{ g.scholar }}: {{ g.grade }}</span>{% endfor %}
+    </div>
+  {% else %}
+    <p class="missing">Türkçe karşılık bulunamadı (kodlu kitaplarda eşleşme yok).</p>
+  {% endif %}
+
+  <details class="extra" {% if not item.turkish %}open{% endif %}>
+    <summary>Arapça (Câmiu'l-Usûl)</summary>
+    <p class="arabic" lang="ar" dir="rtl">{{ item.text.text }}</p>
+  </details>
+
+  {% if item.matches | length > 1 %}
+  <details class="source"><summary>Diğer eşleşmeler</summary>
+    <ul>{% for m in item.matches %}<li><a href="/hadis/{{ m.book }}/{{ m.number }}">{{ m.book_name }} {{ m.number }}</a> · {{ "%.2f" | format(m.score) }}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+  <details class="source"><summary>Kaynak</summary>
+    <ul><li>{{ item.text.edition }} · {{ item.text.source }} · {{ item.text.license }} · sürüm {{ item.text.version[:10] }}</li></ul>
+  </details>
+</article>
+{% endmacro %}

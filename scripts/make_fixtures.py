@@ -43,6 +43,19 @@ def main():
     (OUT / "editions.json").write_text(json.dumps(subset, ensure_ascii=False, indent=1), encoding="utf-8")
     tajrid_fixture()
     humaydi_fixture()
+    jamiusul_fixture()
+
+
+def jamiusul_fixture():
+    """Câmiu'l-Usûl'ün başı (başlık hiyerarşisi, ilk maddeler, garîb bölümleri): gerçek dosyadan kesit."""
+    from hadis.importers import openiti_jamiusul as j
+    from hadis.importers.openiti_common import fetch as ofetch
+    raw, cache = ofetch(j.REPO, j.COMMIT, j.PATH)
+    lines = raw.decode("utf-8").splitlines(keepends=True)
+    end = next(i for i, l in enumerate(lines) if l.startswith("### | 9 -"))
+    out = ROOT / "tests" / "fixtures" / "openiti" / cache.name
+    out.write_text("".join(lines[:end]), encoding="utf-8")
+    print("jamiusul fixture:", out.name, end, "satır")
 
 
 def humaydi_fixture():

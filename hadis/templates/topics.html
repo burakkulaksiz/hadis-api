@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Konular · Hadis{% endblock %}
+{% block content %}
+<h1>Konu konu</h1>
+<p class="muted small">Tasnif: İbnü'l-Esîr, <i>Câmiu'l-Usûl</i> (İbrahim Canan'ın Kütüb-i Sitte'sinin dayandığı sıra). Başlıkların Türkçesi proje çevirisidir.</p>
+{% for g in groups %}
+  <h2 class="harf">{{ label(g) }}</h2>
+  <ul class="books">
+    {% for k in g.kitabs %}
+    <li>
+      <a href="/konu/{{ k.id }}" class="book">
+        <span class="name">{{ label(k) }}</span>
+        <span class="count">{{ k.position }} / {{ k.count }}</span>
+        <span class="ar-small" lang="ar" dir="rtl">{{ k.name_ar }}</span>
+        <span class="bar"><span style="width: {{ (100 * k.position / k.count) | round(1) }}%"></span></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+{% endfor %}
+{% if zawaid_total %}
+  <h2 class="harf">İlave</h2>
+  <ul class="books"><li>
+    <a href="/konular/ibn-mace" class="book">
+      <span class="name">İbn Mâce'nin Câmi'de olmayan hadisleri</span>
+      <span class="count">{{ zawaid_pos }} / {{ zawaid_total }}</span>
+      <span class="muted small" style="grid-column: 1 / -1">Hesaplanmış: metin benzerliğiyle Câmi' maddelerinde bulunamayanlar.</span>
+    </a>
+  </li></ul>
+{% endif %}
+{% endblock %}

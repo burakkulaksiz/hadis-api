@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ label(section) }} · Hadis{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="/konular">Konular</a>{% for p in path[:-1] %} › {{ label(p) }}{% endfor %}</nav>
+<h1>{{ label(section) }}</h1>
+<p class="ar-title" lang="ar" dir="rtl">{{ section.name_ar }}</p>
+<p><a class="btn primary" href="/konu/{{ section.id }}/oku">{% if position %}Devam et ({{ position }} / {{ count }}){% else %}Okumaya başla ({{ count }} madde){% endif %}</a></p>
+<ul class="tree">
+  {% for c in children %}
+  <li class="lv{{ c.level }}">
+    <a href="/konu/{{ section.id }}/oku?i={{ c.start }}">{{ label(c) }}</a>
+    <span class="muted small">{{ c.count }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

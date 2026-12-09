@@ -32,6 +32,15 @@ Telefon öncelikli sayfalar: `/` (tekrarsız okuma ve ilerleme), `/oku/{kitap}`,
 
 `grade` şu değerlerden biri olur: `sahih`, `hasen`, `zayif`, `mevzu`, `diger`. Bu değer derece metninden türetilir; orijinal derece metni de yanıtta gelir. Kurallar: `hadis/normalize.py`.
 
+## Konu konu okuma (Câmiu'l-Usûl)
+- Kaynak: İbnü'l-Esîr, *Câmiu'l-Usûl* (OpenITI `0606IbnAthirMajdDin.JamicUsul`, sabit commit). İbrahim Canan'ın *Kütüb-i Sitte* tercümesinin dayandığı Teysîru'l-Vüsûl bu eserin kısaltmasıdır, sıralama aynıdır.
+- Konu ağacı (harf > kitap > bâb > fasıl > alt başlık), madde metni ve kitap kodları (خ م د ت س ط) kaynaktan gelir. Garîb (kelime) açıklamaları ve kitap sonundaki ekler alınmaz.
+- Türkçe metin: her madde, kodlarındaki kitaplarda metin benzerliğiyle eşleştirilir; en yakın rivayetin Türkçesi gösterilir (hesaplanmış, skorla birlikte).
+- Kitap kodu olmayan maddeler "Rezîn ilavesi" olarak işaretlenir.
+- İbn Mâce ilavesi: Câmi' maddeleriyle eşleşmeyen İbn Mâce hadisleri (hesaplanmış).
+- Başlıkların Türkçesi proje çevirisidir: `hadis/data/jamiusul_basliklar.json` (şimdilik harf, kitap ve bâb seviyeleri).
+- Sayfalar: `/konular`, `/konu/{id}`, `/konu/{id}/oku`, `/konular/ibn-mace`. Rapor: `reports/jamiusul-raporu.md`.
+
 ## Tekrarsız okuma
 Önerilen sıra: Buhârî → Müslim → Ebû Dâvûd → Tirmizî → Nesâî → İbn Mâce → Muvatta.
 
@@ -49,7 +58,7 @@ Raporlar: `reports/tajrid-raporu.md`, `reports/humaydi-raporu.md`.
 - Her madde kaynakta "(بخاري: N)" ile Buhârî numarasını verir. Bağlantı bu numarayla kurulur ve Türkçe metin `tur-bukhari`'den gelir.
 - `include_zawaid=true` ile editör ed-Dağıstânî'nin eklediği 88 zevâid hadis de gelir. Bunlar Zebîdî'nin aslında yoktur.
 - Numarasız ya da metni düşük örtüşen maddeler `reports/tajrid-raporu.md` dosyasında listelenir.
-- Import sırası: `hadis.importers.fawaz` → `openiti_tajrid` → `openiti_humaydi` → `takhrij_links`.
+- Import sırası: `hadis.importers.fawaz` → `openiti_tajrid` → `openiti_humaydi` → `takhrij_links` → `openiti_jamiusul`.
 
 ## Notlar
 - Kaynak metinler değiştirilmeden saklanır. Arama, ayrı tutulan `text_normalized` alanında yapılır.
