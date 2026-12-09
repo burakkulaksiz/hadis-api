@@ -103,14 +103,15 @@ def entry(conn, hid):
                         WHERE t.hadith_id = ?""", (hid,)).fetchone()
     matches = []
     for r in conn.execute("""SELECT l.hadith_id_b, l.relation, json_extract(l.note, '$.score') AS score,
-                                    json_extract(l.note, '$.ref') AS ref
+                                    json_extract(l.note, '$.ref') AS ref, json_extract(l.note, '$.outside_codes') AS outside
                              FROM hadith_links l WHERE l.hadith_id_a = ? AND l.relation LIKE 'jamiusul_%'
                              ORDER BY score DESC""", (hid,)):
         book = r["relation"].split("_", 1)[1]
         has_tr = conn.execute("""SELECT 1 FROM hadith_texts WHERE hadith_id=? AND language='tr'""",
                               (r["hadith_id_b"],)).fetchone() is not None
         matches.append({"book": book, "book_name": BOOK_NAMES.get(book, book), "number": r["ref"],
-                        "score": r["score"], "has_tr": has_tr, "hadith_id": r["hadith_id_b"]})
+                        "score": r["score"], "has_tr": has_tr, "hadith_id": r["hadith_id_b"],
+                        "outside_codes": bool(r["outside"])})
     best = next((m for m in matches if m["has_tr"]), None)
     return {
         "id": hid, "number": h["number"], "books": [BOOK_NAMES[b] for b in attrs.get("books", [])],

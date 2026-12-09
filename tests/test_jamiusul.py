@@ -48,8 +48,9 @@ def test_db_tree_links_and_titles(db_path):
                                      JOIN hadith_numbers n ON n.hadith_id=l.hadith_id_a AND n.scheme='openiti.jamiusul'"""):
         e = next(x for x in es if str(x["number"]) == a)
         book = rel.split("_", 1)[1]
-        assert book in [jamiusul.CODE_BOOKS[x] for x in e["codes"]]
-        assert json.loads(note)["computed"] is True
+        n = json.loads(note)
+        assert n["computed"] is True
+        assert n.get("outside_codes") or book in [jamiusul.CODE_BOOKS[x] for x in e["codes"]]
     # başlık çevirisi işaretli
     rows = c.execute("""SELECT s.name_tr, s.name_tr_source FROM sections s JOIN collections k ON k.id=s.collection_id
                         WHERE k.slug='jamiusul' AND s.level=2""").fetchall()

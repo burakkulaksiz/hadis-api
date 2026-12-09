@@ -49,6 +49,7 @@ HEADING_TAIL = re.compile(r"[،,]?\s*وفيه\s.*$")
 METHOD = "idf-two-way-matn-v2"
 MIN_SCORE = 0.4          # madde -> altı kitap
 IBNMAJAH_MIN_COVER = 0.4  # İbn Mâce hadisi -> Câmi' maddesi (altı: ilave)
+FALLBACK_MIN_SCORE = 0.5  # Türkçesi olmayan maddeler için kodlu olmayan kitaplarda (İbn Mâce dahil) yedek arama
 MIN_IDF = 3.0
 TRANSMISSION = {"حدثنا", "اخبرنا", "حدثني", "اخبرني", "انبانا", "عن", "سمعت", "حدثه", "اخبره", "ان"}
 VARIANT_SPLIT = re.compile(r"وفي رواية|وفي أخرى|وفي اخرى|أخرجه|اخرجه")
@@ -190,7 +191,8 @@ def run(db_path=None, refresh=False, log=print):
     titles = load_titles()
     conn = connect(db_path)
     init_schema(conn)
-    index = Index(load_docs(conn, list(CODE_BOOKS.values())), MIN_IDF)
+    index = Index(load_docs(conn, list(CODE_BOOKS.values()) + ["ibnmajah"]), MIN_IDF)
+    has_tr = {r[0] for r in conn.execute("SELECT hadith_id FROM hadith_texts WHERE language = 'tr'")}
     with conn:
         conn.execute("""INSERT INTO sources(code, name, url, license) VALUES (:code,:name,:url,:license)
                         ON CONFLICT(code) DO UPDATE SET name=excluded.name, url=excluded.url, license=excluded.license""",
@@ -276,7 +278,7 @@ def run(db_path=None, refresh=False, log=print):
                             VALUES (?,?,?,?,?,?) ON CONFLICT(hadith_id, edition_id) DO UPDATE SET
                             text=excluded.text, text_normalized=excluded.text_normalized""",
                          (hid, ed, "ar", "original", e["text"], normalize_arabic(e["text"])))
-            matched = False
+            matched, matched_refs = False, []
             for book in books:
                 m = best_match(index, e["text"], book)
                 if not m or m[1] < MIN_SCORE:
@@ -289,7 +291,28 @@ def run(db_path=None, refresh=False, log=print):
                                 VALUES (?,?,?,?,?)""", (hid, index.docs[book][num][0], f"jamiusul_{book}", src,
                                                         json.dumps(note)))
                 stats[f"matched_{book}"] += 1
+                matched_refs.append((book, num))
                 matched = True
+            turkish = any(index.docs[b][n][0] in has_tr for b, n in matched_refs)
+            if not turkish:
+                # Yedek: kodlu kitaplarda Türkçeli karşılık yoksa diğer kitaplarda (daha yüksek eşikle)
+                best = None
+                for book in list(CODE_BOOKS.values()) + ["ibnmajah"]:
+                    if any(b == book for b, _ in matched_refs):
+                        continue
+                    m = best_match(index, e["text"], book)
+                    if m and m[1] >= FALLBACK_MIN_SCORE and index.docs[book][m[0]][0] in has_tr:
+                        if best is None or m[1] > best[1][1]:
+                            best = (book, m)
+                if best:
+                    book, (num, score, cov, rev) = best
+                    note = {"method": METHOD, "computed": True, "ref": num, "score": round(score, 3),
+                            "cov": round(cov, 3), "rev": round(rev, 3), "outside_codes": book not in books}
+                    conn.execute("""INSERT OR REPLACE INTO hadith_links(hadith_id_a, hadith_id_b, relation, source_id, note)
+                                    VALUES (?,?,?,?,?)""", (hid, index.docs[book][num][0], f"jamiusul_{book}", src,
+                                                            json.dumps(note)))
+                    stats["fallback_matched"] += 1
+                    matched = True
             if books and not matched:
                 issue(value, "no_match", "kodlu kitaplarda eşleşme bulunamadı (Türkçe metin yok)")
             stats["entries_matched" if matched else "entries_unmatched"] += 1

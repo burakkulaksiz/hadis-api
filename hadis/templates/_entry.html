@@ -15,7 +15,7 @@
     <p class="turkish">{{ tr[0].text }}</p>
     <p class="muted small">Türkçe: en yakın rivayet
       <a href="/hadis/{{ item.turkish.collection.slug }}/{{ item.turkish.number }}">{{ item.turkish_match.book_name }} {{ item.turkish_match.number }}</a>
-      · eşleşme {{ "%.2f" | format(item.turkish_match.score) }} (hesaplanmış)</p>
+      · eşleşme {{ "%.2f" | format(item.turkish_match.score) }} (hesaplanmış{% if item.turkish_match.outside_codes %}, Câmi' kodlarında olmayan kitaptan{% endif %})</p>
     <div class="grades">
       {% if item.turkish.collection_grade %}<span class="badge {{ item.turkish.collection_grade.category }}">{{ GRADE_LABELS[item.turkish.collection_grade.category] }} (koleksiyon)</span>{% endif %}
       {% for g in item.turkish.grades %}<span class="badge {{ g.category }}" title="{{ g.grade }}">{{ g.scholar }}: {{ g.grade }}</span>{% endfor %}
