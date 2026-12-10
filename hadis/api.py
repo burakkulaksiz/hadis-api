@@ -81,6 +81,8 @@ def filter_sql(collection_id=None, grade=None, scholar=None):
     if collection_id is not None:
         where.append("h.collection_id = ?")
         params.append(collection_id)
+    else:  # usul metinleri (Beykûniyye) hadis değildir: genel arama/rastgeleye karışmaz
+        where.append("h.collection_id NOT IN (SELECT id FROM collections WHERE kind = 'usul')")
     if grade or scholar:
         sub = "SELECT 1 FROM grades g JOIN scholars s ON s.id = g.scholar_id WHERE g.hadith_id = h.id"
         if grade:
@@ -150,7 +152,7 @@ def paginate(page, per_page, total, items):
 def list_collections():
     with db() as conn:
         out = []
-        for c in conn.execute("SELECT * FROM collections ORDER BY id"):
+        for c in conn.execute("SELECT * FROM collections WHERE kind != 'usul' ORDER BY id"):
             count = conn.execute("SELECT COUNT(*) FROM hadiths WHERE collection_id=?", (c["id"],)).fetchone()[0]
             editions = [dict(r) for r in conn.execute(
                 """SELECT e.code, e.language, e.kind, e.version, src.code AS source, src.license,

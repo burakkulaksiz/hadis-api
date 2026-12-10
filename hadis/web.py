@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from hadis import api, topics, userdb
+from hadis import api, glossary, topics, userdb
 from hadis.normalize import GRADE_CATEGORIES
 
 templates = Jinja2Templates(directory=str(Path(__file__).with_name("templates")))
@@ -243,3 +243,37 @@ def hadeethenc_page(request: Request, number: str):
     if item is None:
         raise HTTPException(404)
     return render(request, "he_page.html", item=item)
+
+
+templates.env.globals.update(term=glossary.get)
+
+
+@pages.get("/terim", response_class=HTMLResponse)
+def term_sheet(request: Request, q: str = "", id: str = ""):
+    terms = [glossary.get(id)] if id and glossary.get(id) else glossary.find(q)
+    return templates.TemplateResponse(request, "_term_sheet.html", {"terms": terms})
+
+
+@pages.get("/terimler", response_class=HTMLResponse)
+def terms_page(request: Request):
+    return render(request, "terms.html", terms=glossary.all_terms(), categories=glossary.categories())
+
+
+@pages.get("/terimler/{term_id}", response_class=HTMLResponse)
+def term_page(request: Request, term_id: str):
+    t = glossary.get(term_id)
+    if t is None:
+        raise HTTPException(404)
+    from hadis.importers.openiti_bayquniyya import poem
+    with api.db() as conn:
+        beyits = [b["number"] for b in poem(conn) if term_id in b["terms"]]
+    return render(request, "term.html", t=t, see=[glossary.get(s) for s in t["see"] if glossary.get(s)],
+                  categories=glossary.categories(), beyits=beyits)
+
+
+@pages.get("/usul", response_class=HTMLResponse)
+def usul_page(request: Request):
+    from hadis.importers.openiti_bayquniyya import VERSION_URI, poem
+    with api.db() as conn:
+        p = poem(conn)
+    return render(request, "usul.html", poem=p, term_count=len(glossary.all_terms()), source_uri=VERSION_URI)

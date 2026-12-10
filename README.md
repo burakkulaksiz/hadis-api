@@ -53,6 +53,15 @@ Telefon öncelikli sayfalar: `/` (tekrarsız okuma ve ilerleme), `/oku/{kitap}`,
 - Câmiu'l-Usûl bağlantısı (`hadis.importers.link_hadeethenc`, hesaplanmış): Câmi' maddelerinde "HadeethEnc'te de var" işareti;
   altı kitapta Türkçesi bulunamayan maddelerde HadeethEnc tercümesi gösterilir. HadeethEnc kartından Câmi' maddesine geçilir.
 
+## Usul ve sözlük
+
+- **Rozetler dokunulabilir:** derece, âlim, kitap, "Rezîn ilavesi", "hesaplanmış" gibi etiketlere dokununca açıklama paneli açılır (`/terim?q=…`).
+- **Sözlük** (`/terimler`): ~100 usul terimi, kitap ve âlim; `hadis/data/terimler.json` (üretici: `scripts/build_terimler.py`). Metinler proje açıklamasıdır, hadis alıntılamaz.
+- **Beykûniyye** (`/usul`): 34 beyit. Arapça OpenITI'den (CC BY-NC-SA 4.0, commit sabit); Türkçesi yapay zekâ tercümesi
+  ("bir âlim tarafından kontrol edilmedi"), ayrı baskı `beykuniyye-yz-tr`; açıklamalar `beykuniyye-aciklama`
+  (`hadis/data/beykuniyye_tr.json`). İçe aktarma: `python -m hadis.importers.openiti_bayquniyya`.
+  Usul koleksiyonu arama, rastgele ve koleksiyon listesine karışmaz.
+
 ## Tekrarsız okuma
 Önerilen sıra: Buhârî → Müslim → Ebû Dâvûd → Tirmizî → Nesâî → İbn Mâce → Muvatta.
 

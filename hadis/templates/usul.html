@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_ui.html" import term_link %}
+{% block title %}Hadis usulü · Hadis{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-2"><h1 class="text-xl font-bold">Hadis usulü</h1><a href="/terimler" class="btn btn-sm btn-primary btn-soft">Sözlük ({{ term_count }})</a></div>
+<div class="card bg-base-100 shadow-sm mb-4"><div class="card-body p-5 gap-2 text-sm">
+  <h2 class="font-semibold text-base">Beykûniyye Manzumesi</h2>
+  <p>Dımaşklı âlim {{ term_link("beykuni", "Beykûnî'nin") }} hadis usulünü 34 beyitte özetlediği, asırlardır ezberletilen giriş metni. Her beyitte bir veya birkaç kavram tanımlanır; altındaki açıklamalar ve terimler sözlüğe bağlıdır.</p>
+  <div role="alert" class="alert alert-soft alert-warning text-xs py-2">Beyitlerin Türkçesi yapay zekâ tercümesidir (Claude) · bir âlim tarafından kontrol edilmedi. Arapça asıl OpenITI'den, değiştirilmeden.</div>
+</div></div>
+{% for b in poem %}
+<article id="b{{ b.number }}" class="card bg-base-100 shadow-sm mb-3 scroll-mt-20"><div class="card-body p-5 gap-2">
+  <div class="text-xs text-base-content/50">{{ b.number }}. beyit</div>
+  <p class="arabic text-[1.3rem]" lang="ar" dir="rtl">{{ b.ar }}</p>
+  <p class="font-medium">{{ b.tr }}</p>
+  {% if b.aciklama %}<p class="text-sm text-base-content/70">{{ b.aciklama }}</p>{% endif %}
+  {% if b.terms %}<div class="flex flex-wrap gap-1.5">{% for tid in b.terms %}{% set t = term(tid) %}
+    <button type="button" class="badge badge-sm badge-soft badge-primary cursor-pointer" hx-get="/terim?id={{ tid }}" hx-target="#term-box"
+            hx-on::after-request="document.getElementById('term-modal').showModal()">{{ t.term }}</button>{% endfor %}</div>{% endif %}
+</div></article>
+{% endfor %}
+<p class="text-xs text-base-content/50">Kaynak: OpenITI {{ source_uri }} · CC BY-NC-SA 4.0</p>
+{% endblock %}

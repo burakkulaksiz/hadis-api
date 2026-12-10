@@ -1,0 +1,1723 @@
+{
+ "categories": {
+  "temel": "Temel kavramlar",
+  "derece": "Sıhhat dereceleri",
+  "kaynak": "Sözün kime ait olduğu",
+  "senet": "Senedin bağlılığı",
+  "sayi": "Râvi sayısı",
+  "ifade": "Kaynak ve kitap ifadeleri",
+  "cerh": "Râvi değerlendirmesi",
+  "kitap": "Kitaplar",
+  "alim": "Âlimler",
+  "proje": "Bu uygulamadaki terimler"
+ },
+ "terms": [
+  {
+   "id": "hadis",
+   "term": "Hadis",
+   "category": "temel",
+   "ar": "حديث",
+   "short": "Hz. Peygamber'in (s.a.v.) sözleri, fiilleri, onayları ve vasıflarıyla ilgili rivayetlerin genel adı.",
+   "long": "Dar anlamda Peygamber'e nispet edilen söz, fiil ve takrirleri; geniş anlamda sahabe ve tâbiûndan gelen haberleri de kapsar. Her hadis iki kısımdan oluşur: haberi nakledenlerin zinciri (senet) ve nakledilen söz (metin).",
+   "aliases": [
+    "hadith",
+    "hadis"
+   ],
+   "see": [
+    "senet",
+    "metin",
+    "sunnet"
+   ]
+  },
+  {
+   "id": "sunnet",
+   "term": "Sünnet",
+   "category": "temel",
+   "ar": "سنة",
+   "short": "Hz. Peygamber'in örnek alınan yolu, uygulaması; hadisler bu yolun yazılı kaydıdır.",
+   "long": "Usulcüler çoğu zaman sünneti hadisle eş anlamlı kullanır. Fıkıhta ise farz ve vacip dışında kalan, Peygamber'in devamlı ya da çoğunlukla yaptığı davranışları anlatır.",
+   "aliases": [
+    "sunnah",
+    "sünnet"
+   ],
+   "see": [
+    "hadis"
+   ]
+  },
+  {
+   "id": "haber",
+   "term": "Haber ve eser",
+   "category": "temel",
+   "ar": "خبر / أثر",
+   "short": "'Haber' çoğunlukla hadisle eş anlamlıdır; 'eser' (çoğulu âsâr) daha çok sahabe ve tâbiûndan gelen sözler için kullanılır.",
+   "long": "",
+   "aliases": [
+    "eser",
+    "athar",
+    "asar"
+   ],
+   "see": [
+    "mevkuf",
+    "maktu"
+   ]
+  },
+  {
+   "id": "senet",
+   "term": "Senet (isnad)",
+   "category": "temel",
+   "ar": "سند / إسناد",
+   "short": "Hadisi Peygamber'e kadar ulaştıran râviler zinciri: 'Bize falan anlattı, o filandan…'",
+   "long": "Bir hadisin güvenilirliği önce senedine bakılarak ölçülür: zincirde kopukluk var mı, râviler güvenilir ve hafızası sağlam mı? 'İsnad dindendir; isnad olmasaydı dileyen dilediğini söylerdi' sözü bu yüzden meşhurdur.",
+   "aliases": [
+    "isnad",
+    "isnaad",
+    "sanad",
+    "sened",
+    "isnat"
+   ],
+   "see": [
+    "metin",
+    "ravi",
+    "muttasil"
+   ]
+  },
+  {
+   "id": "metin",
+   "term": "Metin",
+   "category": "temel",
+   "ar": "متن",
+   "short": "Senedin sonunda gelen, Peygamber'e ya da başka birine ait asıl söz veya olay.",
+   "long": "Bir hadis için 'senedi sahih' denmesi metninin de kusursuz olduğunu her zaman göstermez; âlimler metnin başka sağlam rivayetlere ve Kur'an'a uygunluğuna da bakar.",
+   "aliases": [
+    "matn",
+    "metn"
+   ],
+   "see": [
+    "senet",
+    "sahih-metin"
+   ]
+  },
+  {
+   "id": "ravi",
+   "term": "Râvi",
+   "category": "temel",
+   "ar": "راوي",
+   "short": "Hadisi duyup başkasına nakleden kişi. Senet, râvilerin peş peşe sıralanmasından oluşur.",
+   "long": "",
+   "aliases": [
+    "ravi",
+    "narrator",
+    "rawi"
+   ],
+   "see": [
+    "senet",
+    "sika",
+    "cerh-tadil"
+   ]
+  },
+  {
+   "id": "sahabi",
+   "term": "Sahâbî",
+   "category": "temel",
+   "ar": "صحابي",
+   "short": "Hz. Peygamber'i Müslüman olarak görüp Müslüman olarak vefat eden kişi.",
+   "long": "Hadis usulünde sahabenin tamamı 'âdil' (dürüst, güvenilir) kabul edilir; bu yüzden senette sahabînin kim olduğunun bilinmemesi sorun sayılmaz.",
+   "aliases": [
+    "sahabe",
+    "sahabi",
+    "companion"
+   ],
+   "see": [
+    "tabii"
+   ]
+  },
+  {
+   "id": "tabii",
+   "term": "Tâbiî",
+   "category": "temel",
+   "ar": "تابعي",
+   "short": "Sahabeyi görüp onlardan ilim alan kuşak. Onlardan sonrakilere 'tebeu't-tâbiîn' denir.",
+   "long": "",
+   "aliases": [
+    "tabiun",
+    "tabii",
+    "tabiin",
+    "tabi'"
+   ],
+   "see": [
+    "sahabi",
+    "maktu"
+   ]
+  },
+  {
+   "id": "muhaddis",
+   "term": "Muhaddis",
+   "category": "temel",
+   "ar": "محدث",
+   "short": "Hadisleri senet ve metin yönünden inceleyen, rivayet eden hadis âlimi.",
+   "long": "",
+   "aliases": [
+    "muhaddis",
+    "muhaddith"
+   ],
+   "see": []
+  },
+  {
+   "id": "rivayet",
+   "term": "Rivayet",
+   "category": "temel",
+   "ar": "رواية",
+   "short": "Bir hadisi senediyle birlikte nakletmek; ayrıca aynı hadisin farklı yollardan gelen her bir nüshası.",
+   "long": "Câmiu'l-Usûl maddelerinde 'Bir rivayette…' diye başlayan kısımlar, aynı hadisin başka bir yoldan gelen ve lafzı biraz farklı olan şeklini verir.",
+   "aliases": [
+    "rivayet",
+    "riwaya",
+    "tarik",
+    "turuk"
+   ],
+   "see": [
+    "mutabaa"
+   ]
+  },
+  {
+   "id": "mutabaa",
+   "term": "Mütâbaa ve şâhid",
+   "category": "temel",
+   "ar": "متابعة / شاهد",
+   "short": "Bir hadisin başka râvilerden de aynı şekilde gelmesi (mütâbaa) veya aynı manada başka bir sahabîden gelmesi (şâhid). İkisi de hadisi güçlendirir.",
+   "long": "Zayıf bir senet, mütâbaa ve şâhitlerle desteklenince 'hasen li-gayrihî' derecesine yükselebilir.",
+   "aliases": [
+    "mutabaa",
+    "mütabaa",
+    "şahid",
+    "sahid",
+    "şahitleriyle",
+    "sahitleriyle"
+   ],
+   "see": [
+    "hasen-ligayrihi",
+    "sahih-ligayrihi"
+   ]
+  },
+  {
+   "id": "sahih",
+   "term": "Sahih",
+   "category": "derece",
+   "ar": "صحيح",
+   "short": "En yüksek derece: senedi kesintisiz, râvileri güvenilir ve hafızası sağlam olan, aykırılık (şâz) ve gizli kusur (illet) taşımayan hadis.",
+   "long": "Beykûniyye'nin 3. ve 4. beyitleri bu tanımı verir. Sahih hadisle amel edilir. Buhârî ve Müslim'in kitapları ümmetin büyük çoğunluğunca sahih kabul edilir; bu uygulamada iki kitaba 'koleksiyon düzeyinde sahih' etiketi bu yüzden verilir.",
+   "aliases": [
+    "sahih",
+    "saheeh",
+    "sahih hadith",
+    "sahih hadis",
+    "sahihtir",
+    "صحيح"
+   ],
+   "see": [
+    "hasen",
+    "zayif",
+    "sahih-ligayrihi",
+    "isnadi-sahih",
+    "koleksiyon-sahih"
+   ]
+  },
+  {
+   "id": "sahih-ligayrihi",
+   "term": "Sahih li-gayrihî",
+   "category": "derece",
+   "ar": "صحيح لغيره",
+   "short": "Kendi senedi hasen derecesinde olan, ama başka yollarla desteklendiği için sahih seviyesine yükselen hadis.",
+   "long": "'Li-gayrihî' 'başkası sayesinde' demektir. Yani hadis tek başına değil, diğer rivayetlerle birlikte sahih sayılır.",
+   "aliases": [
+    "sahih lighairihi",
+    "sahih li-gayrihi",
+    "sahih ligayrihi",
+    "sahih li gayrihi",
+    "rivayet yollarinin toplami ile sahih"
+   ],
+   "see": [
+    "sahih",
+    "hasen",
+    "mutabaa"
+   ]
+  },
+  {
+   "id": "hasen",
+   "term": "Hasen",
+   "category": "derece",
+   "ar": "حسن",
+   "short": "Sahih şartlarını taşıyan ama râvilerinden birinin hafızası sahih râvisi kadar güçlü olmayan hadis. Delil olarak kullanılır.",
+   "long": "Hasen, makbul (kabul edilen) hadislerdendir; derecesi sahihin biraz altındadır. Beykûniyye'nin 5. beytinde anlatılır.",
+   "aliases": [
+    "hasan",
+    "hasen",
+    "hasendir",
+    "حسن"
+   ],
+   "see": [
+    "sahih",
+    "hasen-ligayrihi",
+    "hasen-sahih"
+   ]
+  },
+  {
+   "id": "hasen-ligayrihi",
+   "term": "Hasen li-gayrihî",
+   "category": "derece",
+   "ar": "حسن لغيره",
+   "short": "Tek başına zayıf olan, ama aynı hadisin başka yollardan da gelmesiyle güçlenip hasen derecesine yükselen hadis.",
+   "long": "Buradaki zayıflığın hafif olması gerekir (ör. râvinin hafızasının zayıflığı). Yalancılıkla itham edilen râvilerin rivayetleri bu yolla güçlenmez.",
+   "aliases": [
+    "hasan lighairihi",
+    "hasen li-gayrihi",
+    "hasen ligayrihi",
+    "hasen li gayrihi"
+   ],
+   "see": [
+    "hasen",
+    "zayif",
+    "mutabaa"
+   ]
+  },
+  {
+   "id": "hasen-sahih",
+   "term": "Hasen sahih",
+   "category": "derece",
+   "ar": "حسن صحيح",
+   "short": "Daha çok Tirmizî'nin kullandığı bir ifade. Genellikle hadisin hem sahih hem hasen yollardan geldiğini ya da âlimlerin onu hasen ve sahih arasında değerlendirdiğini anlatır.",
+   "long": "Tam olarak neyi kastettiği âlimler arasında tartışmalıdır. Pratikte makbul (kabul edilen) bir derece olarak anlaşılır; bu uygulamada 'sahih' kategorisinde sayılır.",
+   "aliases": [
+    "hasan sahih",
+    "hasen sahih"
+   ],
+   "see": [
+    "hasen",
+    "sahih",
+    "tirmizi"
+   ]
+  },
+  {
+   "id": "zayif",
+   "term": "Zayıf",
+   "category": "derece",
+   "ar": "ضعيف",
+   "short": "Sahih ve hasenin şartlarından birini veya birkaçını taşımayan hadis. Senette kopukluk ya da güvenilirliği zayıf bir râvi bulunabilir.",
+   "long": "Zayıf hadislerin pek çok türü vardır (mürsel, munkatı', münker vb.). Âlimlerin çoğu, ahkâmda (helal-haram) zayıf hadisle amel etmez; bazıları şartlarıyla faziletlerle ilgili konularda kullanılmasına izin verir.",
+   "aliases": [
+    "daif",
+    "da'if",
+    "dhaif",
+    "weak",
+    "zayif",
+    "zayıf",
+    "ضعيف"
+   ],
+   "see": [
+    "zayif-ceddan",
+    "mevzu",
+    "munker",
+    "sahih"
+   ]
+  },
+  {
+   "id": "zayif-ceddan",
+   "term": "Çok zayıf (zayıf ceddan)",
+   "category": "derece",
+   "ar": "ضعيف جدا",
+   "short": "Zayıflığı ağır olan hadis; ör. râvisi itham edilmiş ya da hadisi terk edilmiş (metrûk) olan.",
+   "long": "Bu tür hadisler başka rivayetlerle de güçlenmez.",
+   "aliases": [
+    "very daif",
+    "very da'if",
+    "zayif ceddan",
+    "daif jiddan",
+    "very daif isnaad"
+   ],
+   "see": [
+    "zayif",
+    "metruk"
+   ]
+  },
+  {
+   "id": "mevzu",
+   "term": "Mevzû (uydurma)",
+   "category": "derece",
+   "ar": "موضوع",
+   "short": "Peygamber'e yalan yere nispet edilmiş, uydurma söz. Hadis değildir; bilerek rivayet etmek haramdır.",
+   "long": "Beykûniyye'nin 32. beyti mevzûu 'Peygamber'e karşı uydurulmuş yalan' diye tanımlar. Uydurma olduğu bilinen bir sözü, uydurma olduğunu belirtmeden nakletmek caiz değildir.",
+   "aliases": [
+    "mawdu",
+    "maudu",
+    "mawdoo",
+    "fabricated",
+    "mevzu",
+    "mevzû",
+    "موضوع"
+   ],
+   "see": [
+    "batil",
+    "zayif"
+   ]
+  },
+  {
+   "id": "batil",
+   "term": "Bâtıl",
+   "category": "derece",
+   "ar": "باطل",
+   "short": "Aslı olmayan, uydurma sayılan rivayetler için kullanılan ağır bir hüküm.",
+   "long": "Uygulamada 'mevzû' kategorisinde gösterilir.",
+   "aliases": [
+    "batil",
+    "baatil",
+    "bâtıl"
+   ],
+   "see": [
+    "mevzu"
+   ]
+  },
+  {
+   "id": "munker",
+   "term": "Münker",
+   "category": "derece",
+   "ar": "منكر",
+   "short": "Zayıf bir râvinin, güvenilir râvilere aykırı olarak tek başına rivayet ettiği hadis. Zayıf hadis türüdür.",
+   "long": "Beykûniyye'nin 30. beytinde 'güvenilirliği teferrüdü kaldırmayan râvinin tek başına naklettiği' diye anlatılır.",
+   "aliases": [
+    "munkar",
+    "münker",
+    "munker"
+   ],
+   "see": [
+    "saz",
+    "zayif"
+   ]
+  },
+  {
+   "id": "saz",
+   "term": "Şâz",
+   "category": "derece",
+   "ar": "شاذ",
+   "short": "Güvenilir bir râvinin, kendisinden daha güvenilir râvilere veya çoğunluğa aykırı rivayeti.",
+   "long": "Sahih hadisin şartlarından biri şâz olmamaktır. Şâz rivayet, aykırı olduğu daha sağlam rivayete tercih edilmez.",
+   "aliases": [
+    "shadh",
+    "shaadh",
+    "şaz",
+    "saz"
+   ],
+   "see": [
+    "munker",
+    "sahih"
+   ]
+  },
+  {
+   "id": "metruk",
+   "term": "Metrûk",
+   "category": "derece",
+   "ar": "متروك",
+   "short": "Yalancılıkla itham edilen veya hadisleri âlimlerce terk edilen bir râvinin tek başına naklettiği hadis.",
+   "long": "Çok zayıf hadis türlerindendir.",
+   "aliases": [
+    "matruk",
+    "matrook",
+    "metruk"
+   ],
+   "see": [
+    "zayif-ceddan"
+   ]
+  },
+  {
+   "id": "muallel",
+   "term": "Muallel (illetli)",
+   "category": "derece",
+   "ar": "معلل",
+   "short": "Görünüşte sahih olan ama dikkatli incelemede gizli bir kusur (illet) bulunan hadis.",
+   "long": "İlleti fark etmek ancak çok sayıda rivayeti karşılaştıran usta muhaddislerin işidir. Beykûniyye'nin 24. beytinde geçer.",
+   "aliases": [
+    "malool",
+    "maalool",
+    "maloul",
+    "muallel",
+    "mu'allal",
+    "illet",
+    "isnaad malool"
+   ],
+   "see": [
+    "sahih"
+   ]
+  },
+  {
+   "id": "muztarib",
+   "term": "Muzdarib",
+   "category": "derece",
+   "ar": "مضطرب",
+   "short": "Senedi veya metni birbirini tutmayan farklı şekillerde nakledilen, hiçbirinin diğerine tercih edilemediği hadis. Zayıf sayılır.",
+   "long": "",
+   "aliases": [
+    "mudtarib",
+    "muzdarib",
+    "muztarib"
+   ],
+   "see": []
+  },
+  {
+   "id": "mudrec",
+   "term": "Müdrec",
+   "category": "derece",
+   "ar": "مدرج",
+   "short": "Metnine veya senedine bir râvinin kendi sözü karışmış hadis.",
+   "long": "Râvinin açıklaması hadisin parçası sanılabilir; muhaddisler bunu ayırt eder.",
+   "aliases": [
+    "mudraj",
+    "müdrec",
+    "mudrec"
+   ],
+   "see": []
+  },
+  {
+   "id": "maklub",
+   "term": "Maklûb",
+   "category": "derece",
+   "ar": "مقلوب",
+   "short": "Senette bir râvinin adı başkasıyla değiştirilmiş, ya da bir senet başka bir metne bağlanmış hadis.",
+   "long": "",
+   "aliases": [
+    "maqlub",
+    "maklub",
+    "maklûb"
+   ],
+   "see": []
+  },
+  {
+   "id": "makbul",
+   "term": "Makbul ve merdûd",
+   "category": "derece",
+   "ar": "مقبول / مردود",
+   "short": "Delil olarak kabul edilen hadisler 'makbul' (sahih ve hasen), kabul edilmeyenler 'merdûd' (zayıf, mevzû vb.) diye ikiye ayrılır.",
+   "long": "",
+   "aliases": [
+    "makbul",
+    "merdud",
+    "maqbul",
+    "mardud"
+   ],
+   "see": [
+    "sahih",
+    "hasen",
+    "zayif"
+   ]
+  },
+  {
+   "id": "isnadi-sahih",
+   "term": "İsnadı sahih / hasen / zayıf",
+   "category": "derece",
+   "ar": "إسناده صحيح",
+   "short": "Âlimin sadece senet hakkında hüküm verdiği ifade. Metin hakkında ayrıca bir hüküm içermez.",
+   "long": "'İsnadı sahih' demek, metnin şâz veya illetli olmadığını tam olarak garanti etmez. Bu yüzden âlimler bazen hadisin tamamı için değil sadece senedi için hüküm verir.",
+   "aliases": [
+    "sahih isnaad",
+    "isnaad sahih",
+    "isnadi sahih",
+    "isnadi sahihtir",
+    "hasan isnaad",
+    "isnaad hasan",
+    "isnadi hasen",
+    "isnadi hasendir",
+    "daif isnaad",
+    "isnaad daif",
+    "sanad daif",
+    "sanad sahih"
+   ],
+   "see": [
+    "senet",
+    "sahih",
+    "metin"
+   ]
+  },
+  {
+   "id": "sahih-metin",
+   "term": "Metni sahih (Sahih Matn)",
+   "category": "derece",
+   "ar": "",
+   "short": "Senedi zayıf olsa bile metninin (sözün) başka sağlam rivayetlerle doğrulandığını anlatan ifade.",
+   "long": "",
+   "aliases": [
+    "sahih matn",
+    "matn sahih"
+   ],
+   "see": [
+    "metin",
+    "mutabaa"
+   ]
+  },
+  {
+   "id": "koleksiyon-sahih",
+   "term": "Koleksiyon düzeyinde sahih",
+   "category": "proje",
+   "ar": "",
+   "short": "Bu uygulamada Buhârî ve Müslim'in bütün hadislerine verilen etiket.",
+   "long": "Kaynak veride bu iki kitap için hadis bazında derece yok. Âlimlerin büyük çoğunluğunun bu iki kitabı sahih kabul etmesine dayanarak, senin kararınla iki kitabın tamamı sahih sayılır. Bu bir âlimin tek tek verdiği hüküm değildir.",
+   "aliases": [
+    "koleksiyon",
+    "koleksiyon duzeyinde"
+   ],
+   "see": [
+    "sahihayn",
+    "sahih"
+   ]
+  },
+  {
+   "id": "merfu",
+   "term": "Merfû",
+   "category": "kaynak",
+   "ar": "مرفوع",
+   "short": "Doğrudan Hz. Peygamber'e nispet edilen söz, fiil veya onay.",
+   "long": "Beykûniyye'nin 7. beytinde 'Peygamber'e izafe edilen' diye tanımlanır.",
+   "aliases": [
+    "marfu",
+    "merfu",
+    "merfû"
+   ],
+   "see": [
+    "mevkuf",
+    "maktu"
+   ]
+  },
+  {
+   "id": "mevkuf",
+   "term": "Mevkûf",
+   "category": "kaynak",
+   "ar": "موقوف",
+   "short": "Bir sahabîye ait olan söz veya fiil; Peygamber'e kadar ulaşmaz.",
+   "long": "Derece rozetlerinde 'Mauquf Sahih' gibi görürsen: bu söz sahabîye aittir ve ona sahih bir senetle ulaşır, demektir. Peygamber'in sözü olduğu iddia edilmez.",
+   "aliases": [
+    "mauquf",
+    "mawquf",
+    "muquf",
+    "mevkuf",
+    "mevkûf"
+   ],
+   "see": [
+    "merfu",
+    "maktu",
+    "sahabi"
+   ]
+  },
+  {
+   "id": "maktu",
+   "term": "Maktû",
+   "category": "kaynak",
+   "ar": "مقطوع",
+   "short": "Bir tâbiîye ait olan söz veya fiil.",
+   "long": "Rozetlerde 'Maqtu Sahih': söz tâbiîye aittir ve ona sahih senetle ulaşır. Hadis-i şerif değil, bir âlimin sözüdür.",
+   "aliases": [
+    "maqtu",
+    "maqtoo",
+    "maktu",
+    "maktû"
+   ],
+   "see": [
+    "merfu",
+    "mevkuf",
+    "tabii"
+   ]
+  },
+  {
+   "id": "kudsi",
+   "term": "Kudsî hadis",
+   "category": "kaynak",
+   "ar": "حديث قدسي",
+   "short": "Manası Allah'a, lafzı Peygamber'e ait olan; Peygamber'in 'Allah Teâlâ buyurdu ki…' diye naklettiği hadis.",
+   "long": "Kur'an'dan farklıdır: lafzı mucize değildir, namazda okunmaz.",
+   "aliases": [
+    "kudsi",
+    "qudsi"
+   ],
+   "see": [
+    "merfu"
+   ]
+  },
+  {
+   "id": "muttasil",
+   "term": "Muttasıl",
+   "category": "senet",
+   "ar": "متصل",
+   "short": "Her râvinin bir öncekinden bizzat duyduğu, kesintisiz senet.",
+   "long": "",
+   "aliases": [
+    "muttasil",
+    "mutasil",
+    "muttasıl",
+    "connected"
+   ],
+   "see": [
+    "senet",
+    "munkati"
+   ]
+  },
+  {
+   "id": "musned",
+   "term": "Müsned",
+   "category": "senet",
+   "ar": "مسند",
+   "short": "Senedi kesintisiz olarak Peygamber'e kadar ulaşan hadis. Ayrıca hadisleri sahabe adlarına göre dizen kitap türü (ör. Ahmed b. Hanbel'in Müsned'i).",
+   "long": "",
+   "aliases": [
+    "musnad",
+    "müsned",
+    "musned"
+   ],
+   "see": [
+    "muttasil",
+    "merfu"
+   ]
+  },
+  {
+   "id": "munkati",
+   "term": "Munkatı'",
+   "category": "senet",
+   "ar": "منقطع",
+   "short": "Senedinin bir yerinde râvi düşmüş, kesintili hadis. Zayıf sayılır.",
+   "long": "",
+   "aliases": [
+    "munqati",
+    "munkati",
+    "munkatı"
+   ],
+   "see": [
+    "muttasil",
+    "mursel",
+    "muazzal"
+   ]
+  },
+  {
+   "id": "mursel",
+   "term": "Mürsel",
+   "category": "senet",
+   "ar": "مرسل",
+   "short": "Bir tâbiînin, aradaki sahabîyi anmadan doğrudan 'Peygamber şöyle dedi' diye naklettiği hadis.",
+   "long": "Âlimler mürselin delil olup olmadığında ihtilaf etmiştir. Hanefî ve Mâlikîler belirli şartlarla kabul eder; muhaddislerin çoğu zayıf sayar.",
+   "aliases": [
+    "mursal",
+    "mursel",
+    "mürsel"
+   ],
+   "see": [
+    "tabii",
+    "munkati"
+   ]
+  },
+  {
+   "id": "muazzal",
+   "term": "Mu'dal",
+   "category": "senet",
+   "ar": "معضل",
+   "short": "Senedinden peş peşe iki veya daha fazla râvi düşmüş hadis. Zayıf sayılır.",
+   "long": "",
+   "aliases": [
+    "mu'dal",
+    "mudal",
+    "muazzal",
+    "mu'zal"
+   ],
+   "see": [
+    "munkati"
+   ]
+  },
+  {
+   "id": "muallak",
+   "term": "Muallak",
+   "category": "senet",
+   "ar": "معلق",
+   "short": "Senedinin baş tarafı (musannifin hocası ve sonrası) atılmış hadis.",
+   "long": "Buhârî'nin bâb başlıklarında senetsiz andığı rivayetler bu türdendir; Tecrîd-i Sarîh bunları almaz.",
+   "aliases": [
+    "mu'allaq",
+    "muallaq",
+    "muallak",
+    "ta'liq",
+    "talik"
+   ],
+   "see": [
+    "tecrid"
+   ]
+  },
+  {
+   "id": "tedlis",
+   "term": "Tedlîs (müdelles)",
+   "category": "senet",
+   "ar": "تدليس",
+   "short": "Râvinin, aradaki birini gizleyerek hadisi duymadığı birinden duymuş gibi göstermesi.",
+   "long": "Beykûniyye'nin 18-20. beyitlerinde iki türü anlatılır. Müdellis bir râvinin 'an' (…den) diye naklettiği rivayet, açıkça 'bana anlattı' demedikçe şüpheli sayılır.",
+   "aliases": [
+    "tedlis",
+    "tadlis",
+    "mudallis",
+    "mudelles",
+    "müdellis"
+   ],
+   "see": [
+    "muanan"
+   ]
+  },
+  {
+   "id": "muanan",
+   "term": "Muan'an",
+   "category": "senet",
+   "ar": "معنعن",
+   "short": "Senette râvinin 'falandan' (an) diyerek naklettiği, duyup duymadığını açıkça belirtmediği hadis.",
+   "long": "",
+   "aliases": [
+    "mu'an'an",
+    "muanan",
+    "muan'an"
+   ],
+   "see": [
+    "tedlis"
+   ]
+  },
+  {
+   "id": "mutevatir",
+   "term": "Mütevâtir",
+   "category": "sayi",
+   "ar": "متواتر",
+   "short": "Her kuşakta yalan üzerinde birleşmeleri düşünülemeyecek kadar çok kişinin naklettiği haber. Kesin bilgi ifade eder.",
+   "long": "",
+   "aliases": [
+    "mutawatir",
+    "mutevatir",
+    "mütevatir"
+   ],
+   "see": [
+    "ahad"
+   ]
+  },
+  {
+   "id": "ahad",
+   "term": "Âhâd",
+   "category": "sayi",
+   "ar": "آحاد",
+   "short": "Mütevâtir derecesine ulaşmayan haber. Meşhur, azîz ve garîb diye kısımlara ayrılır.",
+   "long": "",
+   "aliases": [
+    "ahad",
+    "âhâd"
+   ],
+   "see": [
+    "mutevatir",
+    "meshur",
+    "aziz",
+    "garib"
+   ]
+  },
+  {
+   "id": "meshur",
+   "term": "Meşhur",
+   "category": "sayi",
+   "ar": "مشهور",
+   "short": "Her kuşakta en az üç râvinin naklettiği hadis.",
+   "long": "Beykûniyye'nin 12. beytinde geçer.",
+   "aliases": [
+    "mashhur",
+    "meşhur",
+    "meshur"
+   ],
+   "see": [
+    "ahad",
+    "aziz"
+   ]
+  },
+  {
+   "id": "aziz",
+   "term": "Azîz",
+   "category": "sayi",
+   "ar": "عزيز",
+   "short": "Her kuşakta en az iki râvinin naklettiği hadis.",
+   "long": "",
+   "aliases": [
+    "aziz",
+    "azîz"
+   ],
+   "see": [
+    "meshur",
+    "garib"
+   ]
+  },
+  {
+   "id": "garib",
+   "term": "Garîb (ferd)",
+   "category": "sayi",
+   "ar": "غريب",
+   "short": "Senedinin bir yerinde tek bir râvinin naklettiği hadis. Garîb olmak tek başına zayıflık değildir.",
+   "long": "Tirmizî 'hasen garîb', 'sahih garîb' gibi ifadeler kullanır. Humeydî'nin 'Buhârî'nin / Müslim'in ferdi' dediği ise başka bir anlamdadır: hadisi iki kitaptan yalnız birinin rivayet etmesi.",
+   "aliases": [
+    "gharib",
+    "garib",
+    "garîb",
+    "fard",
+    "ferd",
+    "efrad"
+   ],
+   "see": [
+    "afrad",
+    "aziz"
+   ]
+  },
+  {
+   "id": "muttefekun-aleyh",
+   "term": "Müttefekun aleyh",
+   "category": "ifade",
+   "ar": "متفق عليه",
+   "short": "'Üzerinde ittifak edilmiş' demektir: hadisi hem Buhârî hem Müslim rivayet etmiştir. Hadis için en güçlü kaynak ifadelerinden biridir.",
+   "long": "Bazı müellifler (ör. Mecdüddin İbn Teymiyye) bu ifadeye Ahmed b. Hanbel'i de katar; çoğunluk ise sadece Buhârî ve Müslim için kullanır. HadeethEnc ve Riyâzü's-Sâlihîn de bu ikincisini kasteder.",
+   "aliases": [
+    "muttefekun aleyh",
+    "muttefekun",
+    "muttefakun aleyh",
+    "muttafaq alayh",
+    "muttafaqun alaih",
+    "متفق عليه"
+   ],
+   "see": [
+    "sahihayn",
+    "buhari",
+    "muslim"
+   ]
+  },
+  {
+   "id": "sahihayn",
+   "term": "Sahîhayn",
+   "category": "ifade",
+   "ar": "الصحيحان",
+   "short": "'İki Sahîh': Buhârî'nin el-Câmiu's-sahîh'i ile Müslim'in Sahîh'i.",
+   "long": "",
+   "aliases": [
+    "sahihayn",
+    "sahihain"
+   ],
+   "see": [
+    "buhari",
+    "muslim",
+    "muttefekun-aleyh"
+   ]
+  },
+  {
+   "id": "kutubu-sitte",
+   "term": "Kütüb-i Sitte",
+   "category": "ifade",
+   "ar": "الكتب الستة",
+   "short": "'Altı kitap': Buhârî, Müslim, Ebû Dâvûd, Tirmizî, Nesâî ve İbn Mâce. Bazı âlimler İbn Mâce yerine Muvatta'ı sayar.",
+   "long": "Câmiu'l-Usûl (ve ona dayanan İbrahim Canan'ın eseri) İbn Mâce yerine Muvatta'ı esas alır; Canan, İbn Mâce'deki fazlaları sona eklemiştir. Bu uygulamadaki 'İbn Mâce ilavesi' de bundan gelir.",
+   "aliases": [
+    "kutubu sitte",
+    "kütüb-i sitte",
+    "kutub-i sitte",
+    "six books"
+   ],
+   "see": [
+    "camiul-usul",
+    "ibn-mace"
+   ]
+  },
+  {
+   "id": "sunen",
+   "term": "Sünen ve 'erbaa'",
+   "category": "ifade",
+   "ar": "السنن",
+   "short": "Fıkıh konularına göre düzenlenmiş hadis kitabı (Ebû Dâvûd, Tirmizî, Nesâî, İbn Mâce). Bu dördüne 'Sünen-i Erbaa' (dört sünen) veya kısaca 'erbaa' denir.",
+   "long": "",
+   "aliases": [
+    "sunen",
+    "erbaa",
+    "ashab-i sunen",
+    "ehl-i sunen"
+   ],
+   "see": []
+  },
+  {
+   "id": "tahric",
+   "term": "Tahrîc ('… rivayet etmiştir')",
+   "category": "ifade",
+   "ar": "تخريج",
+   "short": "Bir hadisin hangi kitaplarda, hangi senetlerle geçtiğini göstermek. 'Ebû Dâvûd rivayet etmiştir' gibi ifadeler tahrîc bilgisidir.",
+   "long": "Bir kitapta geçmek tek başına sahih olmak demek değildir; derece ayrıca belirtilir. Zübeyr Ali Zai'nin derece notlarındaki 'Sahih Bukhari (1602)' gibi atıflar da tahrîc bilgisidir.",
+   "aliases": [
+    "tahric",
+    "tahrij",
+    "takhrij",
+    "rivayet etmistir",
+    "ahracahu",
+    "rivayet etti"
+   ],
+   "see": []
+  },
+  {
+   "id": "afrad",
+   "term": "Buhârî'nin / Müslim'in ferdi",
+   "category": "ifade",
+   "ar": "أفراد",
+   "short": "Humeydî'nin terimi: hadisi Sahîhayn'dan yalnızca biri rivayet etmiş, diğeri etmemiştir.",
+   "long": "Humeydî bunu senede göre ayırır: aynı manadaki bir hadis farklı bir senetle diğer kitapta geçse bile, o senetle yalnız birinde geçiyorsa 'ferd' sayılır.",
+   "aliases": [
+    "efrad",
+    "afrad",
+    "ferdi",
+    "infirad"
+   ],
+   "see": [
+    "humeydi",
+    "garib"
+   ]
+  },
+  {
+   "id": "zevaid",
+   "term": "Zevâid",
+   "category": "ifade",
+   "ar": "زوائد",
+   "short": "Bir kitabın, başka bir grup kitapta bulunmayan fazla hadisleri (ör. İbn Mâce'nin Kütüb-i Sitte'nin diğer beşinde olmayanları). Ayrıca bir eserin editörünün sonradan eklediği kısımlar.",
+   "long": "Bu uygulamada iki yerde geçer: 'İbn Mâce ilavesi' (Câmi'de olmayan İbn Mâce hadisleri) ve Tecrîd-i Sarîh'te editör ed-Dağıstânî'nin eklediği 'zevâid' hadisler.",
+   "aliases": [
+    "zevaid",
+    "zawaid",
+    "zawa'id",
+    "ilave"
+   ],
+   "see": [
+    "ibn-mace-ilavesi",
+    "tecrid"
+   ]
+  },
+  {
+   "id": "serh",
+   "term": "Şerh",
+   "category": "ifade",
+   "ar": "شرح",
+   "short": "Bir hadis kitabının açıklaması: kelimeler, hükümler, farklı rivayetler ve âlimlerin görüşleri.",
+   "long": "Meşhur şerhler: Fethu'l-Bârî (Buhârî, İbn Hacer), el-Minhâc (Müslim, Nevevî).",
+   "aliases": [
+    "serh",
+    "sharh",
+    "şerh"
+   ],
+   "see": [
+    "ibn-hacer",
+    "nevevi"
+   ]
+  },
+  {
+   "id": "garibul-hadis",
+   "term": "Garîbü'l-hadîs",
+   "category": "ifade",
+   "ar": "غريب الحديث",
+   "short": "Hadislerde geçen az bilinen kelimelerin açıklaması. Câmiu'l-Usûl'de 'şerhü'l-garîb' başlığıyla verilir; bu uygulamada gösterilmez.",
+   "long": "",
+   "aliases": [
+    "sharh al-gharib",
+    "serhul-garib",
+    "garibul hadis"
+   ],
+   "see": [
+    "camiul-usul"
+   ]
+  },
+  {
+   "id": "cerh-tadil",
+   "term": "Cerh ve ta'dîl",
+   "category": "cerh",
+   "ar": "الجرح والتعديل",
+   "short": "Râvilerin güvenilirliğini inceleyen ilim. 'Cerh' râvinin kusurunu, 'ta'dîl' güvenilir olduğunu belirtmektir.",
+   "long": "Bir hadisin derecesi büyük ölçüde senetteki râviler hakkındaki cerh-ta'dîl hükümlerine dayanır.",
+   "aliases": [
+    "cerh",
+    "tadil",
+    "jarh",
+    "ta'dil"
+   ],
+   "see": [
+    "sika",
+    "adalet-zabt"
+   ]
+  },
+  {
+   "id": "sika",
+   "term": "Sika",
+   "category": "cerh",
+   "ar": "ثقة",
+   "short": "Hem dürüst (âdil) hem de hafızası ve kaydı sağlam (zâbit) olan güvenilir râvi.",
+   "long": "",
+   "aliases": [
+    "thiqah",
+    "thiqa",
+    "sika",
+    "sikadir",
+    "sika ravi"
+   ],
+   "see": [
+    "adalet-zabt",
+    "cerh-tadil"
+   ]
+  },
+  {
+   "id": "adalet-zabt",
+   "term": "Adâlet ve zabt",
+   "category": "cerh",
+   "ar": "العدالة والضبط",
+   "short": "Sahih hadis râvisinin iki şartı: adâlet (dindar, dürüst olmak) ve zabt (duyduğunu doğru ezberlemek veya yazıp korumak).",
+   "long": "Beykûniyye'nin 4. beytinde 'âdil ve zâbit' diye geçer.",
+   "aliases": [
+    "adalet",
+    "zabt",
+    "adl",
+    "dabt"
+   ],
+   "see": [
+    "sika",
+    "sahih"
+   ]
+  },
+  {
+   "id": "mechul",
+   "term": "Mechûl",
+   "category": "cerh",
+   "ar": "مجهول",
+   "short": "Kimliği ya da güvenilirliği bilinmeyen râvi. Rivayeti genellikle zayıf sayılır.",
+   "long": "",
+   "aliases": [
+    "majhul",
+    "mechul",
+    "mechûl"
+   ],
+   "see": [
+    "zayif"
+   ]
+  },
+  {
+   "id": "buhari",
+   "term": "Buhârî (Sahîh-i Buhârî)",
+   "category": "kitap",
+   "ar": "صحيح البخاري",
+   "short": "İmam Buhârî'nin (ö. 256/870) el-Câmiu's-sahîh'i. İslam âleminde en güvenilir hadis kitabı kabul edilir.",
+   "long": "Tekrarlarıyla 7.000'i aşkın rivayet içerir; tekrarsız sayısı yaklaşık 2.600 civarındadır. Bu uygulamada tekrarsız okuma, Zebîdî'nin Tecrîd-i Sarîh'i ile yapılır.",
+   "aliases": [
+    "buhari",
+    "buhârî",
+    "bukhari",
+    "sahih bukhari",
+    "sahih al bukhari",
+    "sahih-i buhari",
+    "(خ)"
+   ],
+   "see": [
+    "muslim",
+    "sahihayn",
+    "tecrid"
+   ]
+  },
+  {
+   "id": "muslim",
+   "term": "Müslim (Sahîh-i Müslim)",
+   "category": "kitap",
+   "ar": "صحيح مسلم",
+   "short": "İmam Müslim'in (ö. 261/875) Sahîh'i. Buhârî'den sonra en güvenilir kitap sayılır; rivayetleri bir arada ve düzenli verir.",
+   "long": "Aynı hadisin farklı senetlerini bir yerde toplar. Kitabın başında hadis ilmine dair bir mukaddime vardır.",
+   "aliases": [
+    "muslim",
+    "müslim",
+    "sahih muslim",
+    "sahih-i muslim"
+   ],
+   "see": [
+    "buhari",
+    "sahihayn"
+   ]
+  },
+  {
+   "id": "ebu-davud",
+   "term": "Ebû Dâvûd (Sünen)",
+   "category": "kitap",
+   "ar": "سنن أبي داود",
+   "short": "Ebû Dâvûd es-Sicistânî'nin (ö. 275/889) fıkıh konularına göre düzenlediği Sünen'i. Özellikle ahkâm hadisleri için temel kaynaktır.",
+   "long": "",
+   "aliases": [
+    "ebu davud",
+    "ebû dâvûd",
+    "ebu davut",
+    "abu dawud",
+    "abudawud",
+    "sunan abu dawud"
+   ],
+   "see": [
+    "sunen"
+   ]
+  },
+  {
+   "id": "tirmizi",
+   "term": "Tirmizî (Câmi')",
+   "category": "kitap",
+   "ar": "جامع الترمذي",
+   "short": "İmam Tirmizî'nin (ö. 279/892) el-Câmi'i. Her hadisten sonra derecesini ve âlimlerin görüşlerini belirtmesiyle tanınır.",
+   "long": "'Hasen sahih', 'hasen garîb' gibi ifadeler ondan yaygınlaşmıştır.",
+   "aliases": [
+    "tirmizi",
+    "tirmizî",
+    "tirmidhi",
+    "jami at tirmidhi"
+   ],
+   "see": [
+    "hasen-sahih",
+    "sunen"
+   ]
+  },
+  {
+   "id": "nesai",
+   "term": "Nesâî (Sünen)",
+   "category": "kitap",
+   "ar": "سنن النسائي",
+   "short": "İmam Nesâî'nin (ö. 303/915) Sünen'i (el-Müctebâ). Sünenler içinde râvi seçimindeki titizliğiyle bilinir.",
+   "long": "",
+   "aliases": [
+    "nesai",
+    "nesâî",
+    "nasai",
+    "sunan an nasai"
+   ],
+   "see": [
+    "sunen"
+   ]
+  },
+  {
+   "id": "ibn-mace",
+   "term": "İbn Mâce (Sünen)",
+   "category": "kitap",
+   "ar": "سنن ابن ماجه",
+   "short": "İbn Mâce'nin (ö. 273/887) Sünen'i. Kütüb-i Sitte'nin altıncısı sayılır; diğer beşinde olmayan pek çok hadis içerir.",
+   "long": "Bu hadislerin bir kısmı zayıftır; dereceleri kartlarda ayrıca gösterilir.",
+   "aliases": [
+    "ibn mace",
+    "ibn mâce",
+    "ibnmajah",
+    "ibn majah",
+    "sunan ibn majah"
+   ],
+   "see": [
+    "kutubu-sitte",
+    "zevaid"
+   ]
+  },
+  {
+   "id": "muvatta",
+   "term": "Muvatta (İmam Mâlik)",
+   "category": "kitap",
+   "ar": "الموطأ",
+   "short": "İmam Mâlik'in (ö. 179/795) Muvatta'ı. Günümüze ulaşan en eski hadis ve fıkıh kitaplarındandır; Medine ehlinin uygulamasını da içerir.",
+   "long": "İçinde merfû hadislerin yanında sahabe ve tâbiûn sözleri (mevkûf ve maktû) de çoktur.",
+   "aliases": [
+    "muvatta",
+    "muwatta",
+    "malik",
+    "mâlik",
+    "muwatta malik"
+   ],
+   "see": [
+    "mevkuf",
+    "maktu"
+   ]
+  },
+  {
+   "id": "camiul-usul",
+   "term": "Câmiu'l-Usûl",
+   "category": "kitap",
+   "ar": "جامع الأصول",
+   "short": "İbnü'l-Esîr'in (ö. 606/1210) Kütüb-i Sitte'yi (İbn Mâce yerine Muvatta ile) tekrarsız ve konulara göre birleştirdiği eser.",
+   "long": "Her maddenin başında hadisi hangi kitapların rivayet ettiği harflerle gösterilir: خ Buhârî, م Müslim, د Ebû Dâvûd, ت Tirmizî, س Nesâî, ط Muvatta. İbrahim Canan'ın Kütüb-i Sitte tercümesi bu eserin kısaltması olan Teysîru'l-Vüsûl'e dayanır.",
+   "aliases": [
+    "camiul usul",
+    "câmiu'l-usûl",
+    "jami al-usul",
+    "cami"
+   ],
+   "see": [
+    "kutubu-sitte",
+    "rezin",
+    "ibnul-esir"
+   ]
+  },
+  {
+   "id": "tecrid",
+   "term": "Tecrîd-i Sarîh",
+   "category": "kitap",
+   "ar": "التجريد الصريح",
+   "short": "Zebîdî'nin (ö. 893/1488) Buhârî'yi tekrarsız ve senetsiz olarak özetlediği eser (~2.250 madde).",
+   "long": "Muallak rivayetleri ve sahabe kıssalarını almaz. Bu uygulamada Buhârî'nin tekrarsız okuması buna göre yapılır.",
+   "aliases": [
+    "tecrid",
+    "tajrid",
+    "tecrid-i sarih",
+    "tajrid sarih"
+   ],
+   "see": [
+    "buhari",
+    "zebidi",
+    "muallak"
+   ]
+  },
+  {
+   "id": "cem-sahihayn",
+   "term": "el-Cem' beyne's-Sahîhayn",
+   "category": "kitap",
+   "ar": "الجمع بين الصحيحين",
+   "short": "Humeydî'nin (ö. 488/1095) Buhârî ve Müslim'i sahabe adlarına göre tekrarsız birleştirdiği eser.",
+   "long": "Her hadisi 'müttefekun aleyh', 'Buhârî'nin ferdi' veya 'Müslim'in ferdi' başlıkları altında verir.",
+   "aliases": [
+    "cem beynes sahihayn",
+    "jam' bayna al-sahihayn",
+    "humeydi"
+   ],
+   "see": [
+    "humeydi",
+    "afrad"
+   ]
+  },
+  {
+   "id": "hadeethenc",
+   "term": "HadeethEnc",
+   "category": "kitap",
+   "ar": "موسوعة الأحاديث النبوية المترجمة",
+   "short": "HadeethEnc.com: seçilmiş sahih ve hasen hadislerin birçok dile tercümesi ve kısa şerhi (Tercüme Edilmiş Nebevî Hadisler Ansiklopedisi).",
+   "long": "İçerik değiştirilmeden, kaynak ve sürüm numarası belirtilerek yayınlanabilir. Bu uygulamadaki Türkçe metinler, sürüm numarasıyla birlikte olduğu gibi gösterilir.",
+   "aliases": [
+    "hadeethenc"
+   ],
+   "see": []
+  },
+  {
+   "id": "nevevi-kirk",
+   "term": "Nevevî'nin Kırk Hadisi",
+   "category": "kitap",
+   "ar": "الأربعون النووية",
+   "short": "İmam Nevevî'nin dinin temel esaslarını topladığı 42 hadislik meşhur derlemesi (el-Erbaûn).",
+   "long": "",
+   "aliases": [
+    "nawawi",
+    "erbain",
+    "kirk hadis",
+    "forty hadith"
+   ],
+   "see": [
+    "nevevi"
+   ]
+  },
+  {
+   "id": "rezin",
+   "term": "Rezîn ilavesi",
+   "category": "kitap",
+   "ar": "رزين",
+   "short": "Câmiu'l-Usûl'de başında hiçbir kitap kodu (خ م د ت س ط) olmayan maddeler. Bunlar İbnü'l-Esîr'in Rezîn b. Muâviye'nin (6./12. yüzyıl) eserinden aldığı, altı kitapta bulunmayabilen rivayetlerdir.",
+   "long": "Âlimler Rezîn'in bu ilavelerinin bir kısmının kaynağının bulunamadığını belirtmiştir. Bu yüzden ayrı işaretlenir ve dikkatle okunmalıdır.",
+   "aliases": [
+    "rezin",
+    "razin",
+    "rezin ilavesi"
+   ],
+   "see": [
+    "camiul-usul"
+   ]
+  },
+  {
+   "id": "albani",
+   "term": "Elbânî (Al-Albani)",
+   "category": "alim",
+   "ar": "الألباني",
+   "short": "Muhammed Nâsırüddîn el-Elbânî (1914–1999). Arnavut asıllı, Şam'da yaşamış muhaddis. Sünenlerin hadislerini tek tek 'sahih' ve 'zayıf' olarak sınıflandırmasıyla tanınır.",
+   "long": "Hükümleri çok yaygındır ama bazı hükümleri başka muhaddislerce tenkit edilmiştir. Kartlarda farklı âlimlerin dereceleri yan yana gösterilir.",
+   "aliases": [
+    "al-albani",
+    "albani",
+    "elbani",
+    "elbânî"
+   ],
+   "see": [
+    "arnaut",
+    "zubair"
+   ]
+  },
+  {
+   "id": "arnaut",
+   "term": "Şuayb el-Arnaût (Shuaib Al Arnaut)",
+   "category": "alim",
+   "ar": "شعيب الأرناؤوط",
+   "short": "Şuayb el-Arnaût (1928–2016). Şam'da yaşamış, pek çok hadis kitabının tahkikli neşrini hazırlamış muhaddis.",
+   "long": "Ebû Dâvûd, İbn Mâce ve Müsned gibi eserlerin neşirlerindeki hadis hükümleri ondan alınmıştır.",
+   "aliases": [
+    "shuaib al arnaut",
+    "arnaut",
+    "arnaût",
+    "şuayb"
+   ],
+   "see": [
+    "albani"
+   ]
+  },
+  {
+   "id": "zubair",
+   "term": "Zübeyr Ali Zai (Zubair Ali Zai)",
+   "category": "alim",
+   "ar": "زبير علي زئي",
+   "short": "Pakistanlı hadis âlimi (20. yüzyıl). Kütüb-i Sitte'nin Urduca neşirlerinde hadislere derece vermiştir.",
+   "long": "Derece notlarında sık sık 'Sahih Bukhari (1602) Sahih Muslim (1266)' gibi tahrîc atıfları bulunur. Bu uygulama bu atıfları kullanarak Ebû Dâvûd'daki Buhârî/Müslim tekrarlarını ayıklar.",
+   "aliases": [
+    "zubair ali zai",
+    "zubair",
+    "zübeyr ali zai"
+   ],
+   "see": [
+    "tahric"
+   ]
+  },
+  {
+   "id": "muhyiddin",
+   "term": "Muhammed Muhyiddin Abdülhamîd",
+   "category": "alim",
+   "ar": "محمد محيي الدين عبد الحميد",
+   "short": "Mısırlı âlim (20. yüzyıl). Ebû Dâvûd'un Sünen'inin yaygın neşrini hazırlamıştır; kartlardaki hükümler bu neşirden gelir.",
+   "long": "",
+   "aliases": [
+    "muhammad muhyi al-din abdul hamid",
+    "muhyi al-din",
+    "muhyiddin"
+   ],
+   "see": []
+  },
+  {
+   "id": "ahmed-sakir",
+   "term": "Ahmed Muhammed Şâkir",
+   "category": "alim",
+   "ar": "أحمد محمد شاكر",
+   "short": "Mısırlı muhaddis (1892–1958). Tirmizî'nin Câmi'i ve Ahmed b. Hanbel'in Müsned'i üzerine yaptığı tahkiklerle tanınır.",
+   "long": "",
+   "aliases": [
+    "ahmad muhammad shakir",
+    "ahmed sakir",
+    "ahmad shakir"
+   ],
+   "see": []
+  },
+  {
+   "id": "bessar",
+   "term": "Beşşâr Avvâd Ma'rûf",
+   "category": "alim",
+   "ar": "بشار عواد معروف",
+   "short": "Iraklı tarihçi ve muhaddis (d. 1940). Tirmizî başta olmak üzere birçok eserin tahkikli neşrini hazırlamıştır.",
+   "long": "",
+   "aliases": [
+    "bashar awad maarouf",
+    "bessar",
+    "bashar"
+   ],
+   "see": []
+  },
+  {
+   "id": "ebu-gudde",
+   "term": "Abdülfettâh Ebû Gudde (Abu Ghuddah)",
+   "category": "alim",
+   "ar": "عبد الفتاح أبو غدة",
+   "short": "Suriyeli Hanefî âlim ve muhaddis (1917–1997). Nesâî'nin Sünen'inin neşri ve hadis usulü üzerine çalışmalarıyla tanınır.",
+   "long": "",
+   "aliases": [
+    "abu ghuddah",
+    "ebu gudde"
+   ],
+   "see": []
+  },
+  {
+   "id": "fuad",
+   "term": "Muhammed Fuâd Abdülbâkî",
+   "category": "alim",
+   "ar": "محمد فؤاد عبد الباقي",
+   "short": "Mısırlı âlim (20. yüzyıl). Müslim ve İbn Mâce başta olmak üzere hadis kitaplarına bugün yaygın kullanılan numaralandırmayı ve fihristleri hazırlamıştır.",
+   "long": "Müslim'deki 'Abdülbâkî numarası' ondan gelir; Zübeyr Ali Zai'nin Müslim atıfları bu numaraları kullanır.",
+   "aliases": [
+    "muhammad fouad abd al-baqi",
+    "abd al-baqi",
+    "abdulbaki",
+    "fuad abdulbaki"
+   ],
+   "see": []
+  },
+  {
+   "id": "hilali",
+   "term": "Selîm el-Hilâlî (Salim al-Hilali)",
+   "category": "alim",
+   "ar": "سليم الهلالي",
+   "short": "Ürdünlü çağdaş hadis araştırmacısı. Muvatta'nın hadislerine verdiği hükümler bu uygulamadaki Muvatta derecelerinin kaynağıdır.",
+   "long": "",
+   "aliases": [
+    "salim al-hilali",
+    "hilali",
+    "selim el-hilali"
+   ],
+   "see": []
+  },
+  {
+   "id": "nevevi",
+   "term": "Nevevî",
+   "category": "alim",
+   "ar": "النووي",
+   "short": "İmam Nevevî (ö. 676/1277). Şâfiî fakih ve muhaddis; Riyâzü's-Sâlihîn, Kırk Hadis ve Müslim şerhi (el-Minhâc) onundur.",
+   "long": "",
+   "aliases": [
+    "nevevi",
+    "nawawi",
+    "nevevî"
+   ],
+   "see": [
+    "nevevi-kirk"
+   ]
+  },
+  {
+   "id": "ibn-hacer",
+   "term": "İbn Hacer el-Askalânî",
+   "category": "alim",
+   "ar": "ابن حجر",
+   "short": "İbn Hacer el-Askalânî (ö. 852/1449). Buhârî şerhi Fethu'l-Bârî ve hadis usulü kitabı Nuhbetü'l-fiker ile tanınır.",
+   "long": "",
+   "aliases": [
+    "ibn hacer",
+    "ibn hajar"
+   ],
+   "see": [
+    "serh"
+   ]
+  },
+  {
+   "id": "ibnul-esir",
+   "term": "İbnü'l-Esîr",
+   "category": "alim",
+   "ar": "ابن الأثير",
+   "short": "Mecdüddîn İbnü'l-Esîr (ö. 606/1210). Câmiu'l-Usûl ve garîb kelimeler sözlüğü en-Nihâye'nin müellifi.",
+   "long": "",
+   "aliases": [
+    "ibnul esir",
+    "ibn al-athir",
+    "ibnü'l-esir"
+   ],
+   "see": [
+    "camiul-usul"
+   ]
+  },
+  {
+   "id": "zebidi",
+   "term": "Zebîdî",
+   "category": "alim",
+   "ar": "الزبيدي",
+   "short": "Zeynüddîn Ahmed b. Ahmed ez-Zebîdî eş-Şercî (ö. 893/1488). Yemenli muhaddis; Tecrîd-i Sarîh'in müellifi.",
+   "long": "",
+   "aliases": [
+    "zebidi",
+    "zabidi",
+    "sharji"
+   ],
+   "see": [
+    "tecrid"
+   ]
+  },
+  {
+   "id": "humeydi",
+   "term": "Humeydî",
+   "category": "alim",
+   "ar": "الحميدي",
+   "short": "Muhammed b. Ebî Nasr el-Humeydî (ö. 488/1095). Endülüslü muhaddis; el-Cem' beyne's-Sahîhayn'ın müellifi.",
+   "long": "",
+   "aliases": [
+    "humeydi",
+    "humaydi"
+   ],
+   "see": [
+    "cem-sahihayn",
+    "afrad"
+   ]
+  },
+  {
+   "id": "beykuni",
+   "term": "Beykûnî",
+   "category": "alim",
+   "ar": "البيقوني",
+   "short": "Ömer b. Muhammed el-Beykûnî (ö. 1080/1669 civarı). Dımaşklı âlim; hadis usulünü 34 beyitte özetleyen Beykûniyye manzumesinin müellifi.",
+   "long": "",
+   "aliases": [
+    "beykuni",
+    "bayquni"
+   ],
+   "see": []
+  },
+  {
+   "id": "hesaplanmis",
+   "term": "Hesaplanmış eşleşme ve eşleşme skoru",
+   "category": "proje",
+   "ar": "",
+   "short": "İki kaynak arasındaki bağlantının kaynakta yazmadığını, uygulamanın metin benzerliğiyle bulduğunu gösterir. Skor 0 ile 1 arasındadır; yüksek skor daha güvenilir eşleşme demektir.",
+   "long": "Skor, iki metindeki nadir kelimelerin ne kadar örtüştüğüne bakar. Bazen aynı konudaki benzer lafızlı başka bir rivayet eşleşebilir (test edilen örneklerde yaklaşık %2-4). Şüphelendiğinde 'Arapça' kutusunu açıp asıl metne bakabilirsin.",
+   "aliases": [
+    "hesaplanmis",
+    "eslesme",
+    "computed"
+   ],
+   "see": [
+    "camiul-usul"
+   ]
+  },
+  {
+   "id": "tekrarsiz",
+   "term": "Tekrarsız okuma",
+   "category": "proje",
+   "ar": "",
+   "short": "Aynı hadisin farklı rivayetlerini tekrar tekrar okumamak için hazırlanmış okuma listeleri (Buhârî için Tecrîd-i Sarîh, Müslim için Humeydî, Ebû Dâvûd için Zübeyr Ali Zai atıfları).",
+   "long": "",
+   "aliases": [
+    "tekrarsiz"
+   ],
+   "see": [
+    "tecrid",
+    "cem-sahihayn",
+    "zubair"
+   ]
+  },
+  {
+   "id": "proje-cevirisi",
+   "term": "Proje çevirisi",
+   "category": "proje",
+   "ar": "",
+   "short": "Konu başlıklarının Türkçesi kaynakta olmadığı için uygulama tarafından çevrilmiştir. Arapça asılları her zaman yanında gösterilir.",
+   "long": "",
+   "aliases": [
+    "proje cevirisi"
+   ],
+   "see": []
+  },
+  {
+   "id": "yz-tercume",
+   "term": "Yapay zekâ tercümesi",
+   "category": "proje",
+   "ar": "",
+   "short": "Kaynakta Türkçesi bulunmayan metinlerin Claude tarafından yapılmış tercümesi. Bir âlim tarafından kontrol edilmemiştir; Arapça asıl her zaman yanındadır.",
+   "long": "",
+   "aliases": [
+    "yapay zeka tercumesi",
+    "yz tercumesi"
+   ],
+   "see": []
+  },
+  {
+   "id": "ibn-mace-ilavesi",
+   "term": "İbn Mâce ilavesi",
+   "category": "proje",
+   "ar": "",
+   "short": "Câmiu'l-Usûl maddelerinde karşılığı bulunamayan İbn Mâce hadisleri. İbrahim Canan'ın eserinde de bu hadisler sona eklenmiştir.",
+   "long": "Liste hesaplanmıştır (metin benzerliği), bu yüzden az sayıda hatalı kayıt içerebilir.",
+   "aliases": [
+    "ibn mace ilavesi"
+   ],
+   "see": [
+    "zevaid",
+    "ibn-mace"
+   ]
+  },
+  {
+   "id": "musalsal",
+   "term": "Müselsel",
+   "category": "senet",
+   "ar": "مسلسل",
+   "short": "Senetteki bütün râvilerin aynı söz, hal veya hareketi tekrarlayarak naklettiği hadis (ör. hepsinin hadisi anlatırken tebessüm etmesi).",
+   "long": "Beykûniyye'nin 10-11. beyitlerinde örneklerle anlatılır.",
+   "aliases": [
+    "musalsal",
+    "müselsel",
+    "muselsel"
+   ],
+   "see": [
+    "senet"
+   ]
+  },
+  {
+   "id": "mubham",
+   "term": "Mübhem",
+   "category": "senet",
+   "ar": "مبهم",
+   "short": "Senedinde veya metninde adı anılmayan bir kişi bulunan hadis ('bir adam', 'bir kadın' gibi).",
+   "long": "",
+   "aliases": [
+    "mubham",
+    "mübhem",
+    "mubhem"
+   ],
+   "see": [
+    "mechul"
+   ]
+  },
+  {
+   "id": "ali-nazil",
+   "term": "Âlî ve nâzil isnad",
+   "category": "senet",
+   "ar": "عالٍ / نازل",
+   "short": "Râvi sayısı az olan, Peygamber'e daha az halkayla ulaşan senede 'âlî' (yüksek), sayısı fazla olana 'nâzil' (aşağı) denir.",
+   "long": "Muhaddisler âlî senetleri değerli bulur, çünkü halka azaldıkça hata ihtimali azalır.",
+   "aliases": [
+    "ali isnad",
+    "nazil",
+    "âlî"
+   ],
+   "see": [
+    "senet"
+   ]
+  },
+  {
+   "id": "mudebbec",
+   "term": "Müdebbec",
+   "category": "cerh",
+   "ar": "مدبج",
+   "short": "Akran iki râvinin her birinin diğerinden hadis rivayet etmesi.",
+   "long": "",
+   "aliases": [
+    "mudabbaj",
+    "müdebbec",
+    "mudebbec"
+   ],
+   "see": [
+    "ravi"
+   ]
+  },
+  {
+   "id": "muttefik-mufterik",
+   "term": "Müttefik ve müfterik",
+   "category": "cerh",
+   "ar": "المتفق والمفترق",
+   "short": "Yazılışı ve okunuşu aynı olan, ama farklı kişilere ait râvi isimleri. Karıştırılmamaları için muhaddisler bunları ayrıca kaydetmiştir.",
+   "long": "",
+   "aliases": [
+    "muttefik",
+    "mufterik",
+    "müfterik"
+   ],
+   "see": [
+    "ravi"
+   ]
+  },
+  {
+   "id": "mutelif-muhtelif",
+   "term": "Mü'telif ve muhtelif",
+   "category": "cerh",
+   "ar": "المؤتلف والمختلف",
+   "short": "Yazılışı aynı olup okunuşu farklı olan râvi isimleri (harekeleri veya noktaları farklı).",
+   "long": "Beykûniyye 'hataya düşmekten sakın' diye uyarır; bu isimleri yanlış okumak râvileri karıştırmaya yol açar.",
+   "aliases": [
+    "mutelif",
+    "muhtelif",
+    "mu'talif"
+   ],
+   "see": [
+    "ravi"
+   ]
+  }
+ ]
+}

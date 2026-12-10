@@ -1,4 +1,5 @@
 {% from "_bookmark.html" import controls %}
+{% from "_ui.html" import term_badge, term_link %}
 {% macro he_card(item) %}
 <article class="card bg-base-100 shadow-sm mb-4">
   <div class="card-body gap-3 p-5">
@@ -6,11 +7,12 @@
     {% if item.title %}<h2 class="font-semibold leading-snug">{{ item.title }}</h2>{% endif %}
     {% if item.turkish %}<p class="turkish">{{ item.turkish }}</p>{% else %}<p class="italic text-base-content/60">Türkçe tercüme kaynakta yok.</p>{% endif %}
     <div class="flex flex-wrap gap-1.5 text-xs">
-      {% if item.grade %}<span class="badge badge-sm badge-soft badge-success h-auto py-0.5">{{ item.grade }}</span>{% endif %}
-      {% if item.attribution %}<span class="badge badge-sm badge-outline badge-primary h-auto py-0.5">{{ item.attribution }}</span>{% endif %}
+      {% if item.grade %}{{ term_badge(item.grade, "badge-soft badge-success") }}{% endif %}
+      {% if item.attribution %}{{ term_badge(item.attribution, "badge-outline badge-primary") }}{% endif %}
     </div>
     {% if item.jamiusul and item.jamiusul.kitab %}
-      <a class="link link-primary text-xs" href="/konu/{{ item.jamiusul.kitab.id }}/oku?i={{ item.jamiusul.position }}">Câmiu'l-Usûl'de: {{ label(item.jamiusul.kitab) }} · {{ item.jamiusul.position }}. madde (hesaplanmış eşleşme) →</a>
+      <a class="link link-primary text-xs" href="/konu/{{ item.jamiusul.kitab.id }}/oku?i={{ item.jamiusul.position }}">Câmiu'l-Usûl'de: {{ label(item.jamiusul.kitab) }} · {{ item.jamiusul.position }}. madde →</a>
+      <span class="text-xs text-base-content/60">({{ term_link("hesaplanmis", "hesaplanmış eşleşme") }})</span>
     {% endif %}
     {% if item.arabic %}
     <details class="collapse collapse-arrow bg-base-200">

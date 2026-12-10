@@ -14,15 +14,24 @@
       <a href="/konular" class="btn btn-ghost btn-sm">Konular</a>
       <a href="/" class="btn btn-ghost btn-sm">Tekrarsız</a>
       <a href="/ara" class="btn btn-ghost btn-sm">Ara</a>
+      <a href="/usul" class="btn btn-ghost btn-sm">Usul</a>
       <a href="/isaretler" class="btn btn-ghost btn-sm">Kaydedilenler</a>
     </nav>
     <form method="post" action="/cikis"><button type="submit" class="btn btn-ghost btn-sm text-base-content/60">Çıkış</button></form>
   </header>
   <main class="mx-auto max-w-3xl px-4 pt-4 pb-40">{% block content %}{% endblock %}</main>
+  <dialog id="term-modal" class="modal modal-bottom sm:modal-middle" hx-boost="false">
+    <div class="modal-box max-h-[80vh]">
+      <form method="dialog"><button class="btn btn-sm btn-circle btn-ghost absolute right-3 top-3" aria-label="Kapat">✕</button></form>
+      <div id="term-box"></div>
+    </div>
+    <form method="dialog" class="modal-backdrop"><button>kapat</button></form>
+  </dialog>
   <nav class="dock dock-md sm:hidden bg-base-100 border-t border-base-300 z-20">
     <a href="/konular"><span class="text-xl">☰</span><span class="dock-label">Konular</span></a>
     <a href="/"><span class="text-xl">↻</span><span class="dock-label">Tekrarsız</span></a>
     <a href="/ara"><span class="text-xl">⌕</span><span class="dock-label">Ara</span></a>
+    <a href="/usul"><span class="text-xl">ⓘ</span><span class="dock-label">Usul</span></a>
     <a href="/isaretler"><span class="text-xl">★</span><span class="dock-label">Kaydedilenler</span></a>
   </nav>
 </body>

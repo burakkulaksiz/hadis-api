@@ -29,6 +29,7 @@ RUN --mount=type=secret,id=ca,required=false \
  && .venv/bin/python -m hadis.importers.openiti_jamiusul \
  && .venv/bin/python -m hadis.importers.hadeethenc \
  && .venv/bin/python -m hadis.importers.link_hadeethenc \
+ && .venv/bin/python -m hadis.importers.openiti_bayquniyya \
  && .venv/bin/python -c "import sqlite3; c=sqlite3.connect('data/hadis.db'); c.execute('PRAGMA journal_mode=DELETE'); c.execute('VACUUM'); c.close()"
 
 FROM base

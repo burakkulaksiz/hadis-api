@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Hadis usulü sözlüğü · Hadis{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-2"><h1 class="text-xl font-bold">Sözlük</h1><a href="/usul" class="btn btn-sm btn-ghost">Beykûniyye →</a></div>
+<p class="text-xs text-base-content/60 mb-4">Hadis usulü kavramları, kitaplar ve âlimler. Açıklamalar proje tarafından avam diliyle yazılmıştır; ayrıntı için TDV İslâm Ansiklopedisi'nin ilgili maddelerine bakılabilir.</p>
+<label class="input w-full mb-4"><span class="opacity-60">⌕</span>
+  <input type="search" placeholder="Terim ara… (ör. mürsel, Elbânî)" class="grow" autocomplete="off"
+         oninput="const q=this.value.toLocaleLowerCase('tr');document.querySelectorAll('[data-term]').forEach(e=>{e.hidden=q&&!e.dataset.term.includes(q)});document.querySelectorAll('[data-cat]').forEach(c=>{c.hidden=![...c.querySelectorAll('[data-term]')].some(e=>!e.hidden)})">
+</label>
+{% for key, name in categories.items() %}
+<section data-cat class="mb-6">
+  <h2 class="text-sm font-semibold text-base-content/60 mb-2">{{ name }}</h2>
+  <ul class="list bg-base-100 rounded-box shadow-sm">
+    {% for t in terms if t.category == key %}
+    <li class="list-row py-3" data-term="{{ (t.term ~ ' ' ~ t.aliases|join(' ') ~ ' ' ~ t.short) | lower }}">
+      <a href="/terimler/{{ t.id }}" class="list-col-grow"><div class="font-semibold">{{ t.term }}</div><div class="text-sm text-base-content/70">{{ t.short }}</div></a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

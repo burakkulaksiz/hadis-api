@@ -1,25 +1,26 @@
 {% from "_hadith.html" import grade_badges %}
 {% from "_bookmark.html" import controls %}
+{% from "_ui.html" import term_badge, term_link %}
 {% macro entry_card(item) %}
 <article class="card bg-base-100 shadow-sm mb-4">
   <div class="card-body gap-3 p-5">
     <div class="breadcrumbs text-xs text-base-content/60 py-0"><ul>{% for p in item.path[2:] %}<li>{{ label(p) }}</li>{% endfor %}</ul></div>
     <div class="flex flex-wrap items-center gap-1.5">
-      {% for b in item.books %}<span class="badge badge-sm badge-outline badge-primary">{{ b }}</span>{% endfor %}
-      {% if item.razin %}<span class="badge badge-sm badge-soft badge-warning" title="Kitap kodu yok: Rezîn'in ilavesi, altı kitapta bulunmayabilir">Rezîn ilavesi</span>{% endif %}
-      <span class="text-xs text-base-content/50">Câmi' {{ item.number }}</span>
+      {% for b in item.books %}{{ term_badge(b, "badge-outline badge-primary") }}{% endfor %}
+      {% if item.razin %}{{ term_badge("Rezîn ilavesi", "badge-soft badge-warning") }}{% endif %}
+      <span class="text-xs text-base-content/50">{{ term_link("camiul-usul", "Câmi' " ~ item.number) }}</span>
     </div>
     {% if item.turkish %}
       {% set tr = item.turkish.texts | selectattr("language", "equalto", "tr") | list %}
       <p class="turkish">{{ tr[0].text }}</p>
       <p class="text-xs text-base-content/60">Türkçe: en yakın rivayet
         <a class="link" href="/hadis/{{ item.turkish.collection.slug }}/{{ item.turkish.number }}">{{ item.turkish_match.book_name }} {{ item.turkish_match.number }}</a>
-        · eşleşme {{ "%.2f" | format(item.turkish_match.score) }} (hesaplanmış{% if item.turkish_match.outside_codes %}, Câmi' kodlarında olmayan kitaptan{% endif %})</p>
+        · eşleşme {{ "%.2f" | format(item.turkish_match.score) }} ({{ term_link("hesaplanmis", "hesaplanmış") }}{% if item.turkish_match.outside_codes %}, Câmi' kodlarında olmayan kitaptan{% endif %})</p>
       {{ grade_badges(item.turkish) }}
     {% elif item.he_turkish %}
       <p class="turkish">{{ item.he_turkish.turkish }}</p>
       <p class="text-xs text-base-content/60">Türkçe: <a class="link" href="/hadeethenc/{{ item.he_turkish.number }}">HadeethEnc tercümesi</a>
-        (v{{ item.he_turkish.version }}) · eşleşme {{ "%.2f" | format(item.he_turkish.score) }} (hesaplanmış)</p>
+        (v{{ item.he_turkish.version }}) · eşleşme {{ "%.2f" | format(item.he_turkish.score) }} ({{ term_link("hesaplanmis", "hesaplanmış") }})</p>
     {% else %}
       <div role="alert" class="alert alert-soft text-sm">Türkçe karşılık bulunamadı (eşleşme yok). Arapça aslı aşağıda.</div>
     {% endif %}

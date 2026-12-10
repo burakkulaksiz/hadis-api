@@ -1,12 +1,13 @@
 {# Tek hadis kartı. hadith: api.hadith_detail çıktısı #}
 {% from "_bookmark.html" import controls %}
+{% from "_ui.html" import term_badge %}
 {% macro grade_badges(h) %}
 <div class="flex flex-wrap gap-1.5">
   {% if h.collection_grade %}
-    <span class="badge badge-sm badge-soft {{ GRADE_CLASS[h.collection_grade.category] }}" title="{{ h.collection_grade.basis }}">{{ GRADE_LABELS[h.collection_grade.category] }} (koleksiyon)</span>
+    {{ term_badge(GRADE_LABELS[h.collection_grade.category] ~ " (koleksiyon)", "badge-soft " ~ GRADE_CLASS[h.collection_grade.category], q="koleksiyon " ~ GRADE_LABELS[h.collection_grade.category] ~ " " ~ h.collection.name_tr) }}
   {% endif %}
   {% for g in h.grades %}
-    <span class="badge badge-sm badge-soft {{ GRADE_CLASS[g.category] }}" title="{{ g.grade }}">{{ g.scholar }}: {{ g.grade }}</span>
+    {{ term_badge(g.scholar ~ ": " ~ g.grade, "badge-soft " ~ GRADE_CLASS[g.category]) }}
   {% endfor %}
 </div>
 {% endmacro %}
@@ -19,6 +20,7 @@
       {% if show_link %}<a class="link link-hover font-semibold" href="/hadis/{{ hadith.collection.slug }}/{{ hadith.number }}">{% else %}<span class="font-semibold">{% endif %}
       {{ hadith.collection.name_tr }} · {{ hadith.number }}
       {% if show_link %}</a>{% else %}</span>{% endif %}
+      {{ term_badge("ⓘ", "badge-ghost", q=hadith.collection.name_tr) }}
       {% if hadith.section and hadith.section.name_en %}<span class="text-base-content/60"> · {{ hadith.section.name_en }}</span>{% endif %}
     </div>
     {% set ar_html %}{% if ar %}<p class="arabic" lang="ar" dir="rtl">{{ ar[0].text }}</p>{% else %}<p class="italic text-base-content/60">Arapça metin kaynakta yok.</p>{% endif %}{% endset %}

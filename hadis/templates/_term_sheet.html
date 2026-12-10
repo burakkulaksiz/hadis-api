@@ -1,0 +1,14 @@
+{% if terms %}
+  {% for t in terms %}
+  <section class="{% if not loop.first %}mt-5 pt-4 border-t border-base-300{% endif %}">
+    <h3 class="font-bold text-lg pr-8">{{ t.term }}{% if t.ar %} <span class="ar-small font-normal text-base-content/60" lang="ar" dir="rtl">{{ t.ar }}</span>{% endif %}</h3>
+    <p class="mt-2">{{ t.short }}</p>
+    {% if t.long %}<p class="mt-2 text-sm text-base-content/80">{{ t.long }}</p>{% endif %}
+    <a href="/terimler/{{ t.id }}" class="link link-primary text-sm mt-2 inline-block">Sözlükte aç →</a>
+  </section>
+  {% endfor %}
+{% else %}
+  <p class="pr-8">Bu ifade için sözlükte açıklama yok.</p>
+  <a href="/terimler" class="link link-primary text-sm">Sözlüğe göz at →</a>
+{% endif %}
+<p class="text-xs text-base-content/50 mt-4">Açıklamalar proje tarafından yazılmıştır (proje açıklaması).</p>

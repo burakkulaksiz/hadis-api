@@ -24,3 +24,14 @@
   </div>
 </a>
 {% endmacro %}
+
+{% macro term_badge(text, cls="badge-ghost", q=None) %}
+<button type="button" class="badge badge-sm {{ cls }} h-auto py-0.5 cursor-pointer text-left"
+        hx-get="/terim?q={{ (q or text) | urlencode }}" hx-target="#term-box" hx-swap="innerHTML"
+        hx-on::after-request="document.getElementById('term-modal').showModal()"
+        title="Açıklama için dokun">{{ text }}</button>
+{% endmacro %}
+{% macro term_link(term_id, text) %}
+<button type="button" class="link link-hover" hx-get="/terim?id={{ term_id }}" hx-target="#term-box"
+        hx-on::after-request="document.getElementById('term-modal').showModal()">{{ text }}</button>
+{% endmacro %}

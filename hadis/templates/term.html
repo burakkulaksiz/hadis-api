@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_ui.html" import term_link %}
+{% block title %}{{ t.term }} · Sözlük{% endblock %}
+{% block content %}
+<div class="breadcrumbs text-sm"><ul><li><a href="/terimler">Sözlük</a></li><li>{{ categories[t.category] }}</li></ul></div>
+<article class="card bg-base-100 shadow-sm"><div class="card-body gap-3">
+  <h1 class="text-2xl font-bold">{{ t.term }}</h1>
+  {% if t.ar %}<p class="ar-small text-xl text-base-content/60" lang="ar" dir="rtl">{{ t.ar }}</p>{% endif %}
+  <p class="text-lg">{{ t.short }}</p>
+  {% if t.long %}<p>{{ t.long }}</p>{% endif %}
+  {% if see %}<div class="flex flex-wrap gap-2 pt-2"><span class="text-sm text-base-content/60">İlgili:</span>{% for s in see %}<a class="badge badge-outline" href="/terimler/{{ s.id }}">{{ s.term }}</a>{% endfor %}</div>{% endif %}
+  {% if beyits %}<p class="text-sm text-base-content/70">Beykûniyye'de: {% for b in beyits %}<a class="link" href="/usul#b{{ b }}">{{ b }}. beyit</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  <p class="text-xs text-base-content/50">Proje açıklaması.</p>
+</div></article>
+{% endblock %}

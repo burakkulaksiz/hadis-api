@@ -51,6 +51,9 @@ def db_path(tmp_path_factory):
     hadeethenc.run(path, log=lambda *a: None)[0].close()
     import hadis.importers.link_hadeethenc as link_he
     link_he.run(path, log=lambda *a: None).close()
+    import hadis.importers.openiti_bayquniyya as bayq
+    mp.setattr(bayq, "fetch", fake_openiti_fetch)
+    bayq.run(path, log=lambda *a: None)[0].close()
     yield path
     mp.undo()
 
