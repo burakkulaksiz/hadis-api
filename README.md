@@ -62,6 +62,13 @@ Telefon öncelikli sayfalar: `/` (tekrarsız okuma ve ilerleme), `/oku/{kitap}`,
   (`hadis/data/beykuniyye_tr.json`). İçe aktarma: `python -m hadis.importers.openiti_bayquniyya`.
   Usul koleksiyonu arama, rastgele ve koleksiyon listesine karışmaz.
 
+## Sünnet-i Seniyye
+
+- `/sunnet`: günlük hayatta uygulanan sünnetler; 21 konu, günün sünneti, "Uyguluyorum" işareti (kullanıcı DB: `sunnah_practice`, yedeğe dahil).
+- Veri: `hadis/data/sunnetler.json` (üretici: `scripts/build_sunnetler.py`). Her madde yalnızca (koleksiyon, numara) referansı ve
+  proje tarafından yazılmış kısa başlık taşır; hadis metni, derece ve şerh veritabanından (HadeethEnc) gelir. Fıkhî hüküm yazılmaz.
+- Yalnızca sahih/hasen hadisler; Docker build'de `python -m hadis.sunnah` her referansı doğrular. Madde kimlikleri (s001…) kalıcıdır.
+
 ## Tekrarsız okuma
 Önerilen sıra: Buhârî → Müslim → Ebû Dâvûd → Tirmizî → Nesâî → İbn Mâce → Muvatta.
 

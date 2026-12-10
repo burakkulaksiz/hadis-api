@@ -1,0 +1,2 @@
+<button type="button" class="btn btn-sm {{ 'btn-success' if on else 'btn-outline' }}" hx-post="/sunnet/{{ id }}/uygula" hx-swap="outerHTML"
+        aria-pressed="{{ 'true' if on else 'false' }}">{{ '✓ Uyguluyorum' if on else 'Uyguluyorum' }}</button>

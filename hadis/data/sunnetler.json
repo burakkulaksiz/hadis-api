@@ -1,0 +1,4307 @@
+{
+ "_note": "Proje derlemesi: başlıklar proje açıklamasıdır, fıkhî hüküm bildirmez. Hadis metinleri veritabanından gelir.",
+ "version": "2026-12-10",
+ "categories": [
+  {
+   "id": "temizlik",
+   "name": "Temizlik ve fıtrat"
+  },
+  {
+   "id": "abdest",
+   "name": "Abdest ve gusül"
+  },
+  {
+   "id": "namaz",
+   "name": "Namaz ve ezan"
+  },
+  {
+   "id": "mescid",
+   "name": "Mescid, cemaat ve cuma"
+  },
+  {
+   "id": "nafile",
+   "name": "Nafile ve gece namazı"
+  },
+  {
+   "id": "kuran",
+   "name": "Kur'an"
+  },
+  {
+   "id": "zikir",
+   "name": "Zikir ve istiğfar"
+  },
+  {
+   "id": "dua",
+   "name": "Dua"
+  },
+  {
+   "id": "oruc",
+   "name": "Oruç ve Ramazan"
+  },
+  {
+   "id": "yemek",
+   "name": "Yeme ve içme"
+  },
+  {
+   "id": "uyku",
+   "name": "Uyku, uyanma ve rüya"
+  },
+  {
+   "id": "giyim",
+   "name": "Giyim ve süslenme"
+  },
+  {
+   "id": "yol",
+   "name": "Ev, yol ve yolculuk"
+  },
+  {
+   "id": "selam",
+   "name": "Selam, ziyaret ve meclis"
+  },
+  {
+   "id": "konusma",
+   "name": "Dil ve konuşma"
+  },
+  {
+   "id": "ahlak",
+   "name": "Güzel ahlak"
+  },
+  {
+   "id": "aile",
+   "name": "Aile ve çocuk"
+  },
+  {
+   "id": "akraba",
+   "name": "Anne-baba, akraba ve komşu"
+  },
+  {
+   "id": "sadaka",
+   "name": "Sadaka, infak ve alışveriş"
+  },
+  {
+   "id": "hasta",
+   "name": "Hastalık, şifa ve vefat"
+  },
+  {
+   "id": "hac",
+   "name": "Hac, umre ve mübarek günler"
+  }
+ ],
+ "items": [
+  {
+   "id": "s160",
+   "cat": "temizlik",
+   "title": "Tuvalete girerken Allah'a sığınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10571"
+    }
+   ]
+  },
+  {
+   "id": "s204",
+   "cat": "temizlik",
+   "title": "Tuvaletten çıkınca \"Gufrâneke\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10046"
+    }
+   ]
+  },
+  {
+   "id": "s205",
+   "cat": "temizlik",
+   "title": "Tuvalette kıbleye önünü veya arkasını dönmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3078"
+    }
+   ]
+  },
+  {
+   "id": "s206",
+   "cat": "temizlik",
+   "title": "İnsanların yoluna ve gölgeliğine abdest bozmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10051"
+    }
+   ]
+  },
+  {
+   "id": "s207",
+   "cat": "temizlik",
+   "title": "İdrar sıçramasından sakınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10044"
+    }
+   ]
+  },
+  {
+   "id": "s208",
+   "cat": "temizlik",
+   "title": "Misvak kullanmak, uyanınca ağzı temizlemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3063"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3588"
+    }
+   ]
+  },
+  {
+   "id": "s209",
+   "cat": "temizlik",
+   "title": "Eve girince önce misvak kullanmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3652"
+    }
+   ]
+  },
+  {
+   "id": "s210",
+   "cat": "temizlik",
+   "title": "Fıtrat sünnetleri: tırnak kesmek, bıyık kısaltmak, koltuk altı ve etek temizliği",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3730"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3144"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "66049"
+    }
+   ]
+  },
+  {
+   "id": "s211",
+   "cat": "temizlik",
+   "title": "Bıyıkları kısaltıp sakalı bırakmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3279"
+    }
+   ]
+  },
+  {
+   "id": "s037",
+   "cat": "abdest",
+   "title": "Abdesti güzelce almak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3284"
+    }
+   ]
+  },
+  {
+   "id": "s114",
+   "cat": "abdest",
+   "title": "Abdestte burna su çekip sümkürmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3033"
+    }
+   ]
+  },
+  {
+   "id": "s212",
+   "cat": "abdest",
+   "title": "Abdesti güzelce alıp günahlardan arınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6263"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6264"
+    }
+   ]
+  },
+  {
+   "id": "s213",
+   "cat": "abdest",
+   "title": "Her namaz için abdest tazelemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65080"
+    }
+   ]
+  },
+  {
+   "id": "s214",
+   "cat": "abdest",
+   "title": "Abdestte topukları ve hiçbir yeri kuru bırakmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "66392"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3535"
+    }
+   ]
+  },
+  {
+   "id": "s215",
+   "cat": "abdest",
+   "title": "Abdestte parmak aralarını hilallemek ve burna suyu iyice çekmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8378"
+    }
+   ]
+  },
+  {
+   "id": "s216",
+   "cat": "abdest",
+   "title": "Abdestte sakalı hilallemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8379"
+    }
+   ]
+  },
+  {
+   "id": "s217",
+   "cat": "abdest",
+   "title": "Abdest ve gusülde suyu az kullanmak, israf etmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65371"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "8387"
+    }
+   ]
+  },
+  {
+   "id": "s218",
+   "cat": "abdest",
+   "title": "Gece namazı için misvak ve abdest suyunu önceden hazırlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3758"
+    }
+   ]
+  },
+  {
+   "id": "s219",
+   "cat": "abdest",
+   "title": "Abdeste besmeleyle başlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8384"
+    }
+   ]
+  },
+  {
+   "id": "s221",
+   "cat": "abdest",
+   "title": "Uykudan uyanınca abdest alırken üç kez burnu temizlemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8377"
+    }
+   ]
+  },
+  {
+   "id": "s222",
+   "cat": "abdest",
+   "title": "Abdestte kolları dirseklerden ileri yıkamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8383"
+    }
+   ]
+  },
+  {
+   "id": "s223",
+   "cat": "abdest",
+   "title": "Guslü sünnete uygun almak: önce eller, sonra abdest, sonra tüm beden",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3316"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10032"
+    }
+   ]
+  },
+  {
+   "id": "s226",
+   "cat": "abdest",
+   "title": "Haftada en az bir kere yıkanmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65084"
+    }
+   ]
+  },
+  {
+   "id": "s227",
+   "cat": "abdest",
+   "title": "Eşler arasında tekrar ilişki öncesi abdest almak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10033"
+    }
+   ]
+  },
+  {
+   "id": "s020",
+   "cat": "namaz",
+   "title": "Namazı vaktinde kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3365"
+    }
+   ]
+  },
+  {
+   "id": "s028",
+   "cat": "namaz",
+   "title": "Ezanı duyunca müezzinin dediklerini tekrarlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65086"
+    }
+   ]
+  },
+  {
+   "id": "s029",
+   "cat": "namaz",
+   "title": "Ezandan sonra salavat getirip dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65087"
+    }
+   ]
+  },
+  {
+   "id": "s030",
+   "cat": "namaz",
+   "title": "Namazda vesvese gelince Allah'a sığınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65105"
+    }
+   ]
+  },
+  {
+   "id": "s146",
+   "cat": "namaz",
+   "title": "Her farz namazdan sonra tesbihat yapmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6259"
+    }
+   ]
+  },
+  {
+   "id": "s198",
+   "cat": "namaz",
+   "title": "Günah işleyince abdest alıp iki rekât namaz kılıp istiğfar etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65063"
+    }
+   ]
+  },
+  {
+   "id": "s220",
+   "cat": "namaz",
+   "title": "Abdestten sonra iki rekât namaz kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8388"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3313"
+    }
+   ]
+  },
+  {
+   "id": "s228",
+   "cat": "namaz",
+   "title": "Sütre koyarak namaz kılmak, namaz kılanın önünden geçmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3098"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3097"
+    }
+   ]
+  },
+  {
+   "id": "s229",
+   "cat": "namaz",
+   "title": "Namazın rükünlerini acele etmeden, ölçülü kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3175"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10924"
+    }
+   ]
+  },
+  {
+   "id": "s230",
+   "cat": "namaz",
+   "title": "Namazda dikkat dağıtan şeyleri kaldırmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10882"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10881"
+    }
+   ]
+  },
+  {
+   "id": "s231",
+   "cat": "namaz",
+   "title": "Namazda esnemeyi tutmaya çalışmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10884"
+    }
+   ]
+  },
+  {
+   "id": "s232",
+   "cat": "namaz",
+   "title": "Namazdan sağa ve sola selam vererek çıkmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65463"
+    }
+   ]
+  },
+  {
+   "id": "s233",
+   "cat": "namaz",
+   "title": "Teşehhüdde Ettehiyyâtü'yü okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10943"
+    }
+   ]
+  },
+  {
+   "id": "s234",
+   "cat": "namaz",
+   "title": "Son oturuşta dört şeyden Allah'a sığınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3103"
+    }
+   ]
+  },
+  {
+   "id": "s235",
+   "cat": "namaz",
+   "title": "Namaza başlarken \"Allahumme bâid beynî…\" duasını okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3104"
+    }
+   ]
+  },
+  {
+   "id": "s236",
+   "cat": "namaz",
+   "title": "Her namazın sonunda \"Allahumme einnî alâ zikrike…\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3518"
+    }
+   ]
+  },
+  {
+   "id": "s237",
+   "cat": "namaz",
+   "title": "Namazdan sonra 33 tesbih, 33 tahmid, 33 tekbir çekmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10948"
+    }
+   ]
+  },
+  {
+   "id": "s238",
+   "cat": "namaz",
+   "title": "Farz namazlardan sonra Âyetü'l-Kürsî okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10950"
+    }
+   ]
+  },
+  {
+   "id": "s239",
+   "cat": "namaz",
+   "title": "Rükûdan doğrulunca \"Semiallâhu limen hamideh, Rabbenâ leke'l-hamd\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65101"
+    }
+   ]
+  },
+  {
+   "id": "s240",
+   "cat": "namaz",
+   "title": "Namazdan sonra \"Allahumme ente's-selâm…\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10947"
+    }
+   ]
+  },
+  {
+   "id": "s241",
+   "cat": "namaz",
+   "title": "İki secde arasında \"Allahummağfirlî verhamnî…\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10930"
+    }
+   ]
+  },
+  {
+   "id": "s242",
+   "cat": "namaz",
+   "title": "Sabah namazını kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6269"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5435"
+    }
+   ]
+  },
+  {
+   "id": "s243",
+   "cat": "namaz",
+   "title": "Çokça secde etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3732"
+    }
+   ]
+  },
+  {
+   "id": "s244",
+   "cat": "namaz",
+   "title": "Sabah ve ikindi namazlarına özen göstermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4198"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6215"
+    }
+   ]
+  },
+  {
+   "id": "s245",
+   "cat": "namaz",
+   "title": "Ezanda şehadet kelimesini işitince şehadeti tekrarlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6272"
+    }
+   ]
+  },
+  {
+   "id": "s246",
+   "cat": "namaz",
+   "title": "Ezandan sonra vesile duasını okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10635"
+    }
+   ]
+  },
+  {
+   "id": "s279",
+   "cat": "namaz",
+   "title": "Sabah namazından sonra güneş doğana kadar yerinde oturup zikretmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65411"
+    }
+   ]
+  },
+  {
+   "id": "s283",
+   "cat": "namaz",
+   "title": "Namazda gereksiz hareket etmemek, sağa sola bakmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10877"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10878"
+    }
+   ]
+  },
+  {
+   "id": "s284",
+   "cat": "namaz",
+   "title": "Namazda gözünü gökyüzüne kaldırmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10883"
+    }
+   ]
+  },
+  {
+   "id": "s285",
+   "cat": "namaz",
+   "title": "Rükû ve secdeyi tam yapmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65100"
+    }
+   ]
+  },
+  {
+   "id": "s286",
+   "cat": "namaz",
+   "title": "Unutulan namazı hatırlayınca kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65088"
+    }
+   ]
+  },
+  {
+   "id": "s287",
+   "cat": "namaz",
+   "title": "Yemek hazırken veya tuvalet ihtiyacı varken namaza durmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3088"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3066"
+    }
+   ]
+  },
+  {
+   "id": "s007",
+   "cat": "mescid",
+   "title": "Ezana ve birinci safa koşmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65735"
+    }
+   ]
+  },
+  {
+   "id": "s161",
+   "cat": "mescid",
+   "title": "Mescide girerken ve çıkarken dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65092"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "8294"
+    }
+   ]
+  },
+  {
+   "id": "s224",
+   "cat": "mescid",
+   "title": "Cuma günü gusletmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5394"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10035"
+    }
+   ]
+  },
+  {
+   "id": "s225",
+   "cat": "mescid",
+   "title": "Cuma namazına erkenden gitmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5393"
+    }
+   ]
+  },
+  {
+   "id": "s247",
+   "cat": "mescid",
+   "title": "Namazı cemaatle kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3435"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3441"
+    }
+   ]
+  },
+  {
+   "id": "s248",
+   "cat": "mescid",
+   "title": "Mescide yürüyerek gitmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3713"
+    }
+   ]
+  },
+  {
+   "id": "s249",
+   "cat": "mescid",
+   "title": "Safları önden tamamlamak ve düzgün tutmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65738"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "11299"
+    }
+   ]
+  },
+  {
+   "id": "s250",
+   "cat": "mescid",
+   "title": "Kamet getirilince farza durmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65739"
+    }
+   ]
+  },
+  {
+   "id": "s251",
+   "cat": "mescid",
+   "title": "Soğan-sarımsak yedikten sonra mescide gitmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4850"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "8953"
+    }
+   ]
+  },
+  {
+   "id": "s252",
+   "cat": "mescid",
+   "title": "Sabah akşam mescide gidip gelmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5436"
+    }
+   ]
+  },
+  {
+   "id": "s253",
+   "cat": "mescid",
+   "title": "Yatsı ve sabah namazlarını cemaatle kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "11306"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3366"
+    }
+   ]
+  },
+  {
+   "id": "s259",
+   "cat": "mescid",
+   "title": "Mescide girince iki rekât tahiyyetü'l-mescid kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65091"
+    }
+   ]
+  },
+  {
+   "id": "s272",
+   "cat": "mescid",
+   "title": "Bayram namazına aileyle, kadınlarla birlikte çıkmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "7200"
+    }
+   ]
+  },
+  {
+   "id": "s275",
+   "cat": "mescid",
+   "title": "Safları düzeltmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3085"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3031"
+    }
+   ]
+  },
+  {
+   "id": "s276",
+   "cat": "mescid",
+   "title": "Mescidleri sevmek, onlarla gönül bağı kurmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4933"
+    }
+   ]
+  },
+  {
+   "id": "s277",
+   "cat": "mescid",
+   "title": "Mescidleri temiz ve güzel kokulu tutmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10885"
+    }
+   ]
+  },
+  {
+   "id": "s278",
+   "cat": "mescid",
+   "title": "Mescidde alışveriş yapmamak, kayıp ilanı vermemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10890"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10891"
+    }
+   ]
+  },
+  {
+   "id": "s280",
+   "cat": "mescid",
+   "title": "Mescide girerken salavat getirmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65418"
+    }
+   ]
+  },
+  {
+   "id": "s281",
+   "cat": "mescid",
+   "title": "Mescidde sesini yükseltmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8952"
+    }
+   ]
+  },
+  {
+   "id": "s282",
+   "cat": "mescid",
+   "title": "Mescidi ve kıble tarafını temiz tutmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10896"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10880"
+    }
+   ]
+  },
+  {
+   "id": "s254",
+   "cat": "nafile",
+   "title": "Vitir namazını kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "11263"
+    }
+   ]
+  },
+  {
+   "id": "s256",
+   "cat": "nafile",
+   "title": "Gecenin başında uyuyup sonunda namaz kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4247"
+    }
+   ]
+  },
+  {
+   "id": "s257",
+   "cat": "nafile",
+   "title": "Gece namazı kaçarsa gündüz kaza etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4829"
+    }
+   ]
+  },
+  {
+   "id": "s258",
+   "cat": "nafile",
+   "title": "Nafile namazları evde kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "11292"
+    }
+   ]
+  },
+  {
+   "id": "s260",
+   "cat": "nafile",
+   "title": "Sabah namazının sünnetine özen göstermek ve hafif kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3440"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "11248"
+    }
+   ]
+  },
+  {
+   "id": "s261",
+   "cat": "nafile",
+   "title": "İkindiden önce dört rekât kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "11252"
+    }
+   ]
+  },
+  {
+   "id": "s262",
+   "cat": "nafile",
+   "title": "Öğlenin öncesinde ve sonrasında dörder rekât kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "11251"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "11249"
+    }
+   ]
+  },
+  {
+   "id": "s263",
+   "cat": "nafile",
+   "title": "Gece namazını ikişer rekât kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3528"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "11259"
+    }
+   ]
+  },
+  {
+   "id": "s264",
+   "cat": "nafile",
+   "title": "Vitri sabah vakti girmeden kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3655"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "11275"
+    }
+   ]
+  },
+  {
+   "id": "s265",
+   "cat": "nafile",
+   "title": "Namazda uyku bastırırsa önce uyuyup sonra kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5789"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3734"
+    }
+   ]
+  },
+  {
+   "id": "s266",
+   "cat": "nafile",
+   "title": "İbadette gücü yettiği kadarına devam etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5845"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5828"
+    }
+   ]
+  },
+  {
+   "id": "s267",
+   "cat": "nafile",
+   "title": "Gece okuyamadığı hizbini sabahla öğle arasında okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5443"
+    }
+   ]
+  },
+  {
+   "id": "s268",
+   "cat": "nafile",
+   "title": "Unutulan vitri hatırlayınca kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "11277"
+    }
+   ]
+  },
+  {
+   "id": "s269",
+   "cat": "nafile",
+   "title": "Gece kalkamamaktan korkan kişinin vitri yatmadan kılması",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "11278"
+    }
+   ]
+  },
+  {
+   "id": "s270",
+   "cat": "nafile",
+   "title": "Gece namazına devam etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "11261"
+    }
+   ]
+  },
+  {
+   "id": "s273",
+   "cat": "nafile",
+   "title": "Kuşluk (duha) namazı kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "11281"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "11283"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "4538"
+    }
+   ]
+  },
+  {
+   "id": "s274",
+   "cat": "nafile",
+   "title": "İşlerinde istihare etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3293"
+    }
+   ]
+  },
+  {
+   "id": "s008",
+   "cat": "kuran",
+   "title": "Her gün Kur'an okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5383"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10851"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6275"
+    }
+   ]
+  },
+  {
+   "id": "s009",
+   "cat": "kuran",
+   "title": "Kur'an'ı güzel sesle okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6276"
+    }
+   ]
+  },
+  {
+   "id": "s010",
+   "cat": "kuran",
+   "title": "Kur'an'ı zorlansa da okumaya devam etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10113"
+    }
+   ]
+  },
+  {
+   "id": "s011",
+   "cat": "kuran",
+   "title": "Kur'an'ı tertil ile (ağır ağır, düzgünce) okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65054"
+    }
+   ]
+  },
+  {
+   "id": "s073",
+   "cat": "kuran",
+   "title": "Ezberlenen Kur'an'ı tekrar ederek korumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5658"
+    }
+   ]
+  },
+  {
+   "id": "s074",
+   "cat": "kuran",
+   "title": "Yüksek sesle okurken başkalarını rahatsız etmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65252"
+    }
+   ]
+  },
+  {
+   "id": "s154",
+   "cat": "kuran",
+   "title": "Geceleyin Bakara'nın son iki ayetini okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6274"
+    }
+   ]
+  },
+  {
+   "id": "s023",
+   "cat": "zikir",
+   "title": "Tesbih, tahmid ve tekbir getirmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4558"
+    }
+   ]
+  },
+  {
+   "id": "s024",
+   "cat": "zikir",
+   "title": "Her gün tövbe ve istiğfar etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4809"
+    }
+   ]
+  },
+  {
+   "id": "s025",
+   "cat": "zikir",
+   "title": "Bir meclisten Allah'ı anmadan kalkmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3910"
+    }
+   ]
+  },
+  {
+   "id": "s026",
+   "cat": "zikir",
+   "title": "Dilini Allah'ı zikretmekle ıslak tutmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4716"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "66541"
+    }
+   ]
+  },
+  {
+   "id": "s027",
+   "cat": "zikir",
+   "title": "\"Sübhânallâhi ve bi-hamdihî\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5402"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5516"
+    }
+   ]
+  },
+  {
+   "id": "s031",
+   "cat": "zikir",
+   "title": "\"Lâ ilâhe illallâhu vahdehû lâ şerîke leh…\" zikrini çokça söylemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65905"
+    }
+   ]
+  },
+  {
+   "id": "s032",
+   "cat": "zikir",
+   "title": "Günah işleyince hemen istiğfar etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4817"
+    }
+   ]
+  },
+  {
+   "id": "s142",
+   "cat": "zikir",
+   "title": "Günde yetmiş defadan fazla istiğfar etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4808"
+    }
+   ]
+  },
+  {
+   "id": "s143",
+   "cat": "zikir",
+   "title": "\"Sübhânallâhi'l-azîm ve bi-hamdihî\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4201"
+    }
+   ]
+  },
+  {
+   "id": "s144",
+   "cat": "zikir",
+   "title": "Günde yüz tesbih ile bin sevap kazanmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3762"
+    }
+   ]
+  },
+  {
+   "id": "s145",
+   "cat": "zikir",
+   "title": "\"Estağfirullâhe'llezî lâ ilâhe illâ huve'l-hayye'l-kayyûme ve etûbu ileyh\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10576"
+    }
+   ]
+  },
+  {
+   "id": "s147",
+   "cat": "zikir",
+   "title": "Akla gelen kötü vesveseye karşı Allah'a sığınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65013"
+    }
+   ]
+  },
+  {
+   "id": "s148",
+   "cat": "zikir",
+   "title": "\"Sübhânallâhi ve bi-hamdihî adede halkıhî…\" zikrini okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5508"
+    }
+   ]
+  },
+  {
+   "id": "s149",
+   "cat": "zikir",
+   "title": "Akşam olunca \"Emseynâ ve emse'l-mülkü lillâh…\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3008"
+    }
+   ]
+  },
+  {
+   "id": "s150",
+   "cat": "zikir",
+   "title": "Sabah-akşam \"Allahumme bike asbahnâ…\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5490"
+    }
+   ]
+  },
+  {
+   "id": "s151",
+   "cat": "zikir",
+   "title": "Seyyidü'l-istiğfarı okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5503"
+    }
+   ]
+  },
+  {
+   "id": "s152",
+   "cat": "zikir",
+   "title": "Sabah-akşam İhlas, Felak ve Nas'ı üçer defa okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6082"
+    }
+   ]
+  },
+  {
+   "id": "s153",
+   "cat": "zikir",
+   "title": "Sabah-akşam \"Bismillâhillezî lâ yedurru…\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6093"
+    }
+   ]
+  },
+  {
+   "id": "s155",
+   "cat": "zikir",
+   "title": "Peygamberimiz anıldığında salavat getirmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5511"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6014"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5403"
+    }
+   ]
+  },
+  {
+   "id": "s156",
+   "cat": "zikir",
+   "title": "\"Radîtu billâhi rabben…\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65906"
+    }
+   ]
+  },
+  {
+   "id": "s157",
+   "cat": "zikir",
+   "title": "\"Lâ ilâhe illallah\" ve \"Elhamdülillah\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3567"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5475"
+    }
+   ]
+  },
+  {
+   "id": "s158",
+   "cat": "zikir",
+   "title": "Dile hafif, mizanda ağır iki kelimeyi söylemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5507"
+    }
+   ]
+  },
+  {
+   "id": "s195",
+   "cat": "zikir",
+   "title": "Ölümü çokça hatırlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "66232"
+    }
+   ]
+  },
+  {
+   "id": "s197",
+   "cat": "zikir",
+   "title": "Günah işleyince ümitsizliğe düşmeden tövbe etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4313"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5344"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "4318"
+    }
+   ]
+  },
+  {
+   "id": "s033",
+   "cat": "dua",
+   "title": "Din kardeşine gıyabında dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3219"
+    }
+   ]
+  },
+  {
+   "id": "s034",
+   "cat": "dua",
+   "title": "Her işte Allah'a dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5496"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5509"
+    }
+   ]
+  },
+  {
+   "id": "s139",
+   "cat": "dua",
+   "title": "Yatmadan önce \"Allahumme eslemtu nefsî ileyk…\" duasını okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3056"
+    }
+   ]
+  },
+  {
+   "id": "s140",
+   "cat": "dua",
+   "title": "\"Yâ ze'l-celâli ve'l-ikrâm\" diyerek dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3167"
+    }
+   ]
+  },
+  {
+   "id": "s162",
+   "cat": "dua",
+   "title": "Sıkıntı anında sıkıntı duasını okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5141"
+    }
+   ]
+  },
+  {
+   "id": "s163",
+   "cat": "dua",
+   "title": "Rüzgâra sövmeyip hayrını istemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5976"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "8956"
+    }
+   ]
+  },
+  {
+   "id": "s166",
+   "cat": "dua",
+   "title": "Hilali görünce dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6177"
+    }
+   ]
+  },
+  {
+   "id": "s167",
+   "cat": "dua",
+   "title": "Dua ederken elleri açmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5499"
+    }
+   ]
+  },
+  {
+   "id": "s168",
+   "cat": "dua",
+   "title": "Kısa ve kapsamlı dualar etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5886"
+    }
+   ]
+  },
+  {
+   "id": "s169",
+   "cat": "dua",
+   "title": "Dua ederken kesin bir istekle istemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5978"
+    }
+   ]
+  },
+  {
+   "id": "s170",
+   "cat": "dua",
+   "title": "Gecenin son kısmında dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3625"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3236"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6181"
+    }
+   ]
+  },
+  {
+   "id": "s171",
+   "cat": "dua",
+   "title": "Ezan ile kamet arasında dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5479"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5035"
+    }
+   ]
+  },
+  {
+   "id": "s172",
+   "cat": "dua",
+   "title": "Secdede çokça dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5382"
+    }
+   ]
+  },
+  {
+   "id": "s173",
+   "cat": "dua",
+   "title": "\"Allahumme innî es'ele'l-hudâ ve't-tukâ…\" duasını okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3596"
+    }
+   ]
+  },
+  {
+   "id": "s174",
+   "cat": "dua",
+   "title": "\"Allah'ım! Yaratılışımı güzel kıldığın gibi ahlakımı da güzelleştir\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5491"
+    }
+   ]
+  },
+  {
+   "id": "s175",
+   "cat": "dua",
+   "title": "Acizlik ve tembellikten Allah'a sığınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5878"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5914"
+    }
+   ]
+  },
+  {
+   "id": "s176",
+   "cat": "dua",
+   "title": "\"Allâhümmekfinî bi-helâlike an harâmik…\" duasını okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5884"
+    }
+   ]
+  },
+  {
+   "id": "s177",
+   "cat": "dua",
+   "title": "Allah'tan dünya ve ahirette afiyet istemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "2932"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5485"
+    }
+   ]
+  },
+  {
+   "id": "s178",
+   "cat": "dua",
+   "title": "\"Yâ mukallibe'l-kulûb…\" duasını çokça okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3142"
+    }
+   ]
+  },
+  {
+   "id": "s179",
+   "cat": "dua",
+   "title": "\"Rabbenâ âtinâ fi'd-dünyâ haseneten…\" duasını çokça okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5502"
+    }
+   ]
+  },
+  {
+   "id": "s180",
+   "cat": "dua",
+   "title": "Allah'tan hidayet ve doğruluk istemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5915"
+    }
+   ]
+  },
+  {
+   "id": "s181",
+   "cat": "dua",
+   "title": "Borcun ağırlığından Allah'a sığınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5489"
+    }
+   ]
+  },
+  {
+   "id": "s182",
+   "cat": "dua",
+   "title": "Kötü ahlaktan Allah'a sığınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5329"
+    }
+   ]
+  },
+  {
+   "id": "s183",
+   "cat": "dua",
+   "title": "Allah'tan Firdevs cennetini istemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65188"
+    }
+   ]
+  },
+  {
+   "id": "s271",
+   "cat": "oruc",
+   "title": "Kadir gecesini ibadetle geçirmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4202"
+    }
+   ]
+  },
+  {
+   "id": "s302",
+   "cat": "oruc",
+   "title": "Ramazan orucunu iman ve ihlasla tutmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4196"
+    }
+   ]
+  },
+  {
+   "id": "s304",
+   "cat": "oruc",
+   "title": "İftarda acele etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4438"
+    }
+   ]
+  },
+  {
+   "id": "s305",
+   "cat": "oruc",
+   "title": "Sahuru geciktirmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4457"
+    }
+   ]
+  },
+  {
+   "id": "s306",
+   "cat": "oruc",
+   "title": "Sahura kalkmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4498"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6105"
+    }
+   ]
+  },
+  {
+   "id": "s307",
+   "cat": "oruc",
+   "title": "Orucu hurma veya su ile açmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6185"
+    }
+   ]
+  },
+  {
+   "id": "s308",
+   "cat": "oruc",
+   "title": "Oruçluya iftar ettirmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6271"
+    }
+   ]
+  },
+  {
+   "id": "s309",
+   "cat": "oruc",
+   "title": "Her aydan üç gün (13-14-15) oruç tutmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6017"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10111"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10108"
+    }
+   ]
+  },
+  {
+   "id": "s310",
+   "cat": "oruc",
+   "title": "Pazartesi ve perşembe oruç tutmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5908"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6183"
+    }
+   ]
+  },
+  {
+   "id": "s311",
+   "cat": "oruc",
+   "title": "Şaban ayında çokça oruç tutmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6213"
+    }
+   ]
+  },
+  {
+   "id": "s312",
+   "cat": "oruc",
+   "title": "Aşure orucunu tutmak ve bir gün öncesini eklemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6217"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10121"
+    }
+   ]
+  },
+  {
+   "id": "s313",
+   "cat": "oruc",
+   "title": "Yalnız cuma günü oruç tutmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4449"
+    }
+   ]
+  },
+  {
+   "id": "s314",
+   "cat": "oruc",
+   "title": "Kadir gecesini son on gecenin teklerinde aramak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4540"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "4545"
+    }
+   ]
+  },
+  {
+   "id": "s315",
+   "cat": "oruc",
+   "title": "Ramazanın son on gecesini ihya etmek, aileyi uyandırmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4944"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3755"
+    }
+   ]
+  },
+  {
+   "id": "s316",
+   "cat": "oruc",
+   "title": "Ramazanın son on gününde itikafa girmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4495"
+    }
+   ]
+  },
+  {
+   "id": "s085",
+   "cat": "yemek",
+   "title": "Yemekten sonra parmakları yalamak, kabı sıyırmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "2935"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "10103"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "4298"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5653"
+    }
+   ]
+  },
+  {
+   "id": "s086",
+   "cat": "yemek",
+   "title": "Yemeğe besmeleyle başlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3507"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "4209"
+    }
+   ]
+  },
+  {
+   "id": "s087",
+   "cat": "yemek",
+   "title": "Yemeği birlikte yemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4212"
+    }
+   ]
+  },
+  {
+   "id": "s088",
+   "cat": "yemek",
+   "title": "Su ikram eden kişinin en son içmesi",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4299"
+    }
+   ]
+  },
+  {
+   "id": "s089",
+   "cat": "yemek",
+   "title": "Suyu oturarak içmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5349"
+    }
+   ]
+  },
+  {
+   "id": "s090",
+   "cat": "yemek",
+   "title": "İçeceğe üflememek, kabın içine solumamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5453"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "58123"
+    }
+   ]
+  },
+  {
+   "id": "s091",
+   "cat": "yemek",
+   "title": "İkramda sağdan başlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5651"
+    }
+   ]
+  },
+  {
+   "id": "s092",
+   "cat": "yemek",
+   "title": "Yemeği paylaşmak: iki kişilik yemek üç kişiye yeter",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6057"
+    }
+   ]
+  },
+  {
+   "id": "s095",
+   "cat": "yemek",
+   "title": "Yemeği tabağın kenarından yemek, ortasından değil",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58121"
+    }
+   ]
+  },
+  {
+   "id": "s096",
+   "cat": "yemek",
+   "title": "Sağ elle yemek ve içmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3372"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "58122"
+    }
+   ]
+  },
+  {
+   "id": "s097",
+   "cat": "yemek",
+   "title": "Yemeği ayıplamamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4966"
+    }
+   ]
+  },
+  {
+   "id": "s098",
+   "cat": "yemek",
+   "title": "Yemeği bir yere yaslanarak yememek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58119"
+    }
+   ]
+  },
+  {
+   "id": "s099",
+   "cat": "yemek",
+   "title": "Yiyip içtikten sonra Allah'a hamd etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5798"
+    }
+   ]
+  },
+  {
+   "id": "s100",
+   "cat": "yemek",
+   "title": "Önünden yemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58120"
+    }
+   ]
+  },
+  {
+   "id": "s164",
+   "cat": "yemek",
+   "title": "Yemekten sonra hamd duası okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4828"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5882"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5431"
+    }
+   ]
+  },
+  {
+   "id": "s196",
+   "cat": "yemek",
+   "title": "Az yemek: midenin üçte birini yemeğe, üçte birini suya ayırmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4723"
+    }
+   ]
+  },
+  {
+   "id": "s331",
+   "cat": "yemek",
+   "title": "Sirke ile katık yapmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5447"
+    }
+   ]
+  },
+  {
+   "id": "s332",
+   "cat": "yemek",
+   "title": "Bal ve tatlıyı sevmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58130"
+    }
+   ]
+  },
+  {
+   "id": "s093",
+   "cat": "uyku",
+   "title": "Yatmadan kapları örtmek, kapıları kapatmak, ateşi söndürmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8925"
+    }
+   ]
+  },
+  {
+   "id": "s111",
+   "cat": "uyku",
+   "title": "Yatarken \"Allahumme fâtıra's-semâvâti…\" duasını okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3006"
+    }
+   ]
+  },
+  {
+   "id": "s112",
+   "cat": "uyku",
+   "title": "Uyumadan önce ateşi (ocak, mum vb.) söndürmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4235"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "8930"
+    }
+   ]
+  },
+  {
+   "id": "s113",
+   "cat": "uyku",
+   "title": "Cünüp iken uyumadan önce abdest almak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3021"
+    }
+   ]
+  },
+  {
+   "id": "s115",
+   "cat": "uyku",
+   "title": "Yatarken İhlas, Felak ve Nas'ı okuyup vücuduna sürmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65060"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5879"
+    }
+   ]
+  },
+  {
+   "id": "s116",
+   "cat": "uyku",
+   "title": "Yatmadan önce yatağı silkelemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6034"
+    }
+   ]
+  },
+  {
+   "id": "s117",
+   "cat": "uyku",
+   "title": "Sağ yan üzerine yatmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6335"
+    }
+   ]
+  },
+  {
+   "id": "s118",
+   "cat": "uyku",
+   "title": "Yatarken 33 Sübhanallah, 33 Elhamdülillah, 34 Allahu Ekber demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6076"
+    }
+   ]
+  },
+  {
+   "id": "s119",
+   "cat": "uyku",
+   "title": "Uyanınca Allah'ı anmak, abdest almak ve namaz kılmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3731"
+    }
+   ]
+  },
+  {
+   "id": "s120",
+   "cat": "uyku",
+   "title": "Güzel rüya görünce Allah'a hamd etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3285"
+    }
+   ]
+  },
+  {
+   "id": "s121",
+   "cat": "uyku",
+   "title": "Kötü rüya görünce Allah'a sığınmak ve kimseye anlatmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3586"
+    }
+   ]
+  },
+  {
+   "id": "s127",
+   "cat": "giyim",
+   "title": "Güzel koku hediyesini geri çevirmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5732"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5733"
+    }
+   ]
+  },
+  {
+   "id": "s134",
+   "cat": "giyim",
+   "title": "Elbiseyi kibirle yerde sürümemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4964"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5370"
+    }
+   ]
+  },
+  {
+   "id": "s135",
+   "cat": "giyim",
+   "title": "Beyaz elbise giymek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65553"
+    }
+   ]
+  },
+  {
+   "id": "s136",
+   "cat": "giyim",
+   "title": "Elbise giyerken ve abdest alırken sağdan başlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3356"
+    }
+   ]
+  },
+  {
+   "id": "s137",
+   "cat": "giyim",
+   "title": "Ayakkabıyı giyerken sağdan, çıkarırken soldan başlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5357"
+    }
+   ]
+  },
+  {
+   "id": "s138",
+   "cat": "giyim",
+   "title": "Tek ayakkabıyla yürümemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5369"
+    }
+   ]
+  },
+  {
+   "id": "s324",
+   "cat": "giyim",
+   "title": "Beyazlamış saçı kınayla boyamak, siyahtan kaçınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8909"
+    }
+   ]
+  },
+  {
+   "id": "s325",
+   "cat": "giyim",
+   "title": "Beyaz kılları yolmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8911"
+    }
+   ]
+  },
+  {
+   "id": "s326",
+   "cat": "giyim",
+   "title": "Ayakkabısı kopsa bile tek ayakkabıyla yürümemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8907"
+    }
+   ]
+  },
+  {
+   "id": "s003",
+   "cat": "yol",
+   "title": "Yolculukta geride kalan ve zorlanan arkadaşa yardım etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5971"
+    }
+   ]
+  },
+  {
+   "id": "s017",
+   "cat": "yol",
+   "title": "Yoldan insanlara eziyet veren şeyi kaldırmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6469"
+    }
+   ]
+  },
+  {
+   "id": "s101",
+   "cat": "yol",
+   "title": "Yolda oturulursa yolun hakkını vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5501"
+    }
+   ]
+  },
+  {
+   "id": "s102",
+   "cat": "yol",
+   "title": "Yolculukta topluluğun dağılmayıp bir arada konaklaması",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5948"
+    }
+   ]
+  },
+  {
+   "id": "s103",
+   "cat": "yol",
+   "title": "Yolcuyu dua ile uğurlamak: \"Estevdiullâhe dîneke…\"",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3058"
+    }
+   ]
+  },
+  {
+   "id": "s104",
+   "cat": "yol",
+   "title": "Yolculuğa çıkarken yolculuk duasını okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5937"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6003"
+    }
+   ]
+  },
+  {
+   "id": "s105",
+   "cat": "yol",
+   "title": "Yolculuğa yalnız çıkmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5938"
+    }
+   ]
+  },
+  {
+   "id": "s106",
+   "cat": "yol",
+   "title": "Hayvana yolculukta merhametli davranmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5961"
+    }
+   ]
+  },
+  {
+   "id": "s107",
+   "cat": "yol",
+   "title": "Yokuş çıkarken tekbir, inerken tesbih getirmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6102"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6206"
+    }
+   ]
+  },
+  {
+   "id": "s108",
+   "cat": "yol",
+   "title": "Zikri bağırmadan, yumuşak sesle yapmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6207"
+    }
+   ]
+  },
+  {
+   "id": "s109",
+   "cat": "yol",
+   "title": "Yolculukta içlerinden birini başkan seçmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5970"
+    }
+   ]
+  },
+  {
+   "id": "s110",
+   "cat": "yol",
+   "title": "Bir yerde konaklayınca sığınma duasını okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5932"
+    }
+   ]
+  },
+  {
+   "id": "s141",
+   "cat": "yol",
+   "title": "Eve girerken ve yemekte Allah'ı anmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3037"
+    }
+   ]
+  },
+  {
+   "id": "s159",
+   "cat": "yol",
+   "title": "Evden çıkarken \"Bismillâhi tevekkeltü alallah…\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3504"
+    }
+   ]
+  },
+  {
+   "id": "s165",
+   "cat": "yol",
+   "title": "Binerken \"Bismillah\" demek ve binek duası",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5271"
+    }
+   ]
+  },
+  {
+   "id": "s255",
+   "cat": "yol",
+   "title": "Konaklayınca önce hayvanların yükünü indirip onları rahatlatmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5999"
+    }
+   ]
+  },
+  {
+   "id": "s015",
+   "cat": "selam",
+   "title": "Selamı önce veren olmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3621"
+    }
+   ]
+  },
+  {
+   "id": "s021",
+   "cat": "selam",
+   "title": "Selamı yaymak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5520"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3361"
+    }
+   ]
+  },
+  {
+   "id": "s065",
+   "cat": "selam",
+   "title": "Bir meclise varırken ve ayrılırken selam vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3173"
+    }
+   ]
+  },
+  {
+   "id": "s066",
+   "cat": "selam",
+   "title": "Küçüğün büyüğe, yürüyenin oturana selam vermesi",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5352"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "4243"
+    }
+   ]
+  },
+  {
+   "id": "s067",
+   "cat": "selam",
+   "title": "Topluluk adına birinin selam vermesi, birinin alması",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5355"
+    }
+   ]
+  },
+  {
+   "id": "s068",
+   "cat": "selam",
+   "title": "Çocuklara selam vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5659"
+    }
+   ]
+  },
+  {
+   "id": "s069",
+   "cat": "selam",
+   "title": "Arada bir engel olup tekrar karşılaşınca yeniden selam vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3552"
+    }
+   ]
+  },
+  {
+   "id": "s070",
+   "cat": "selam",
+   "title": "Selamı tam vermek: \"es-Selâmu aleykum ve rahmetullâhi ve berekâtüh\"",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3587"
+    }
+   ]
+  },
+  {
+   "id": "s075",
+   "cat": "selam",
+   "title": "Karşılaşınca tokalaşmak (musafaha)",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5384"
+    }
+   ]
+  },
+  {
+   "id": "s076",
+   "cat": "selam",
+   "title": "Müslümanın Müslüman üzerindeki haklarını gözetmek: selam, ziyaret, davet, hapşırana dua",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3706"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5343"
+    }
+   ]
+  },
+  {
+   "id": "s094",
+   "cat": "selam",
+   "title": "Davete icabet etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58112"
+    }
+   ]
+  },
+  {
+   "id": "s122",
+   "cat": "selam",
+   "title": "Meclisi geniş tutmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3270"
+    }
+   ]
+  },
+  {
+   "id": "s123",
+   "cat": "selam",
+   "title": "Bir meclise gelince boş bulduğu yere oturmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3253"
+    }
+   ]
+  },
+  {
+   "id": "s124",
+   "cat": "selam",
+   "title": "Kimseyi yerinden kaldırmamak, yer açmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5350"
+    }
+   ]
+  },
+  {
+   "id": "s125",
+   "cat": "selam",
+   "title": "Yemek ikram eden ev sahibine dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10110"
+    }
+   ]
+  },
+  {
+   "id": "s126",
+   "cat": "selam",
+   "title": "Davet edilince gitmek; oruçluysa ev sahibine dua etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58114"
+    }
+   ]
+  },
+  {
+   "id": "s128",
+   "cat": "selam",
+   "title": "Esnerken elini ağzına koymak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5280"
+    }
+   ]
+  },
+  {
+   "id": "s129",
+   "cat": "selam",
+   "title": "Aksırınca \"Elhamdülillah\" demek, cevap olarak \"Yerhamükellah\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3433"
+    }
+   ]
+  },
+  {
+   "id": "s130",
+   "cat": "selam",
+   "title": "Aksırırken elini veya elbisesini ağzına tutmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3317"
+    }
+   ]
+  },
+  {
+   "id": "s006",
+   "cat": "konusma",
+   "title": "Ölüleri kötü sözle anmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5364"
+    }
+   ]
+  },
+  {
+   "id": "s052",
+   "cat": "konusma",
+   "title": "Haklıyken bile tartışmayı bırakmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5804"
+    }
+   ]
+  },
+  {
+   "id": "s056",
+   "cat": "konusma",
+   "title": "Ya hayır söylemek ya susmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5437"
+    }
+   ]
+  },
+  {
+   "id": "s058",
+   "cat": "konusma",
+   "title": "Daima doğru söylemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5504"
+    }
+   ]
+  },
+  {
+   "id": "s071",
+   "cat": "konusma",
+   "title": "Önemli sözü anlaşılması için tekrarlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3463"
+    }
+   ]
+  },
+  {
+   "id": "s072",
+   "cat": "konusma",
+   "title": "Bilmediği şeye \"Allah daha iyi bilir\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8934"
+    }
+   ]
+  },
+  {
+   "id": "s077",
+   "cat": "konusma",
+   "title": "Horoza ve zamana sövmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8960"
+    }
+   ]
+  },
+  {
+   "id": "s078",
+   "cat": "konusma",
+   "title": "Diline hâkim olmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3602"
+    }
+   ]
+  },
+  {
+   "id": "s079",
+   "cat": "konusma",
+   "title": "Sözü iyice düşünerek söylemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3479"
+    }
+   ]
+  },
+  {
+   "id": "s080",
+   "cat": "konusma",
+   "title": "Hiçbir şeye lanet etmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6986"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6984"
+    }
+   ]
+  },
+  {
+   "id": "s081",
+   "cat": "konusma",
+   "title": "Gıybetten sakınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5326"
+    }
+   ]
+  },
+  {
+   "id": "s082",
+   "cat": "konusma",
+   "title": "Birini yüzüne karşı aşırı övmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5734"
+    }
+   ]
+  },
+  {
+   "id": "s083",
+   "cat": "konusma",
+   "title": "Ölümü temenni etmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5652"
+    }
+   ]
+  },
+  {
+   "id": "s193",
+   "cat": "konusma",
+   "title": "Laf taşımamak (koğuculuk yapmamak)",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5942"
+    }
+   ]
+  },
+  {
+   "id": "s004",
+   "cat": "ahlak",
+   "title": "Küslüğü üç günü geçirmemek; barışmak için önce selam vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5365"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "8882"
+    }
+   ]
+  },
+  {
+   "id": "s005",
+   "cat": "ahlak",
+   "title": "Din kardeşini yokluğunda savunmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5514"
+    }
+   ]
+  },
+  {
+   "id": "s035",
+   "cat": "ahlak",
+   "title": "Yaşlılara saygı ve ikramda bulunmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3032"
+    }
+   ]
+  },
+  {
+   "id": "s036",
+   "cat": "ahlak",
+   "title": "Hayâlı olmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3055"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5478"
+    }
+   ]
+  },
+  {
+   "id": "s039",
+   "cat": "ahlak",
+   "title": "Kardeşlik: hasetten, kinden ve sırt çevirmekten uzak durmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4706"
+    }
+   ]
+  },
+  {
+   "id": "s040",
+   "cat": "ahlak",
+   "title": "Güzel ahlaklı olmaya çalışmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5803"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5802"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5371"
+    }
+   ]
+  },
+  {
+   "id": "s041",
+   "cat": "ahlak",
+   "title": "Kötülüğe kötülükle karşılık vermeyip affetmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10974"
+    }
+   ]
+  },
+  {
+   "id": "s044",
+   "cat": "ahlak",
+   "title": "Öfkeyi yenmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3287"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5351"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "4709"
+    }
+   ]
+  },
+  {
+   "id": "s045",
+   "cat": "ahlak",
+   "title": "Allah için sevdiği kardeşine sevdiğini söylemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3017"
+    }
+   ]
+  },
+  {
+   "id": "s046",
+   "cat": "ahlak",
+   "title": "Kardeşini güler yüzle karşılamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5348"
+    }
+   ]
+  },
+  {
+   "id": "s047",
+   "cat": "ahlak",
+   "title": "Yumuşak huylu olmak (rıfk)",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5797"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "4939"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5796"
+    }
+   ]
+  },
+  {
+   "id": "s049",
+   "cat": "ahlak",
+   "title": "İnsanlara teşekkür etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "66255"
+    }
+   ]
+  },
+  {
+   "id": "s050",
+   "cat": "ahlak",
+   "title": "Başkasının ayıbını örtmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3777"
+    }
+   ]
+  },
+  {
+   "id": "s051",
+   "cat": "ahlak",
+   "title": "Kendisi için istediğini kardeşi için de istemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4717"
+    }
+   ]
+  },
+  {
+   "id": "s055",
+   "cat": "ahlak",
+   "title": "Kötülüğün ardından bir iyilik yapmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4302"
+    }
+   ]
+  },
+  {
+   "id": "s057",
+   "cat": "ahlak",
+   "title": "İnsanlara ve tüm canlılara merhamet etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5439"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "8289"
+    }
+   ]
+  },
+  {
+   "id": "s059",
+   "cat": "ahlak",
+   "title": "Kolaylaştırmak, zorlaştırmamak; müjdelemek, nefret ettirmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5866"
+    }
+   ]
+  },
+  {
+   "id": "s060",
+   "cat": "ahlak",
+   "title": "Bir hayra vesile olmak, yol göstermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5354"
+    }
+   ]
+  },
+  {
+   "id": "s061",
+   "cat": "ahlak",
+   "title": "Öfkelenince \"Eûzü billâhi mine'ş-şeytâni'r-racîm\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3578"
+    }
+   ]
+  },
+  {
+   "id": "s062",
+   "cat": "ahlak",
+   "title": "Kötü zandan sakınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5332"
+    }
+   ]
+  },
+  {
+   "id": "s063",
+   "cat": "ahlak",
+   "title": "İnsanların kusurlarını araştırmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8879"
+    }
+   ]
+  },
+  {
+   "id": "s064",
+   "cat": "ahlak",
+   "title": "Kendisini ilgilendirmeyen şeyleri bırakmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65255"
+    }
+   ]
+  },
+  {
+   "id": "s084",
+   "cat": "ahlak",
+   "title": "Kavga anında bile yüze vurmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58257"
+    }
+   ]
+  },
+  {
+   "id": "s184",
+   "cat": "ahlak",
+   "title": "Küçüklere merhamet, büyüklere saygı göstermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3083"
+    }
+   ]
+  },
+  {
+   "id": "s185",
+   "cat": "ahlak",
+   "title": "Musibet anında \"İnnâ lillâhi ve innâ ileyhi râciûn\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65772"
+    }
+   ]
+  },
+  {
+   "id": "s186",
+   "cat": "ahlak",
+   "title": "Küsleri barıştırmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "66252"
+    }
+   ]
+  },
+  {
+   "id": "s187",
+   "cat": "ahlak",
+   "title": "Allah hakkında hep hüsnüzan beslemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3779"
+    }
+   ]
+  },
+  {
+   "id": "s188",
+   "cat": "ahlak",
+   "title": "Faydalı olana sarılmak, Allah'tan yardım istemek ve aciz düşmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5493"
+    }
+   ]
+  },
+  {
+   "id": "s189",
+   "cat": "ahlak",
+   "title": "Her işe iyi niyetle başlamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4560"
+    }
+   ]
+  },
+  {
+   "id": "s190",
+   "cat": "ahlak",
+   "title": "İhtiyaç olsa da insanlardan bir şey istememek, iffetli olmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3141"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "4189"
+    }
+   ]
+  },
+  {
+   "id": "s191",
+   "cat": "ahlak",
+   "title": "Dünyaya gönül bağlamamak, insanların elindekine göz dikmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4307"
+    }
+   ]
+  },
+  {
+   "id": "s192",
+   "cat": "ahlak",
+   "title": "İyi insanlarla arkadaşlık etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3127"
+    }
+   ]
+  },
+  {
+   "id": "s194",
+   "cat": "ahlak",
+   "title": "Kanaatkâr olmak; dünyalıkta kendinden aşağıdakine bakmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5814"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5341"
+    }
+   ]
+  },
+  {
+   "id": "s199",
+   "cat": "ahlak",
+   "title": "Sağlık ve boş vakti değerlendirmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5449"
+    }
+   ]
+  },
+  {
+   "id": "s200",
+   "cat": "ahlak",
+   "title": "Harama ansızın bakışta gözünü hemen çevirmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8902"
+    }
+   ]
+  },
+  {
+   "id": "s201",
+   "cat": "ahlak",
+   "title": "Nimete şükretmek, sıkıntıya sabretmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3298"
+    }
+   ]
+  },
+  {
+   "id": "s202",
+   "cat": "ahlak",
+   "title": "Dünyada bir garip veya yolcu gibi yaşamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4704"
+    }
+   ]
+  },
+  {
+   "id": "s203",
+   "cat": "ahlak",
+   "title": "\"Allah'a iman ettim\" deyip dosdoğru olmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65018"
+    }
+   ]
+  },
+  {
+   "id": "s337",
+   "cat": "ahlak",
+   "title": "Hediyeleşmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "66179"
+    }
+   ]
+  },
+  {
+   "id": "s338",
+   "cat": "ahlak",
+   "title": "Verdiği hediyeyi geri almamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6073"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "6074"
+    }
+   ]
+  },
+  {
+   "id": "s339",
+   "cat": "ahlak",
+   "title": "Zalim de olsa mazlum da olsa din kardeşine yardım etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4236"
+    }
+   ]
+  },
+  {
+   "id": "s340",
+   "cat": "ahlak",
+   "title": "İnsanların arasına karışıp eziyetlerine sabretmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5492"
+    }
+   ]
+  },
+  {
+   "id": "s018",
+   "cat": "aile",
+   "title": "Kazancını önce ailesinin ihtiyaçlarına harcamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3267"
+    }
+   ]
+  },
+  {
+   "id": "s019",
+   "cat": "aile",
+   "title": "Kız çocuklarını sevgiyle büyütmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3360"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3358"
+    }
+   ]
+  },
+  {
+   "id": "s303",
+   "cat": "aile",
+   "title": "Gücü yeten gencin evlenmesi",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5863"
+    }
+   ]
+  },
+  {
+   "id": "s317",
+   "cat": "aile",
+   "title": "Eşlerin mahrem sırlarını yaymamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3328"
+    }
+   ]
+  },
+  {
+   "id": "s318",
+   "cat": "aile",
+   "title": "Evlenmeden önce adayı görmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58062"
+    }
+   ]
+  },
+  {
+   "id": "s319",
+   "cat": "aile",
+   "title": "Düğün yemeği vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58116"
+    }
+   ]
+  },
+  {
+   "id": "s320",
+   "cat": "aile",
+   "title": "Ailesinden ve sorumluluğundakilerden sorumlu olduğunu bilmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5819"
+    }
+   ]
+  },
+  {
+   "id": "s321",
+   "cat": "aile",
+   "title": "Eşine yediğinden yedirip giydiğinden giydirmek, ona kötü söz söylememek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58093"
+    }
+   ]
+  },
+  {
+   "id": "s322",
+   "cat": "aile",
+   "title": "Çocuğa güzel isim koymak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65978"
+    }
+   ]
+  },
+  {
+   "id": "s323",
+   "cat": "aile",
+   "title": "Çocuklar arasında adaletli olmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6035"
+    }
+   ]
+  },
+  {
+   "id": "s343",
+   "cat": "aile",
+   "title": "Evde ailesinin işlerine yardım etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6220"
+    }
+   ]
+  },
+  {
+   "id": "s344",
+   "cat": "aile",
+   "title": "Kadınlara iyi davranmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3049"
+    }
+   ]
+  },
+  {
+   "id": "s345",
+   "cat": "aile",
+   "title": "Eşine kin beslememek, iyi huylarını görmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3071"
+    }
+   ]
+  },
+  {
+   "id": "s346",
+   "cat": "aile",
+   "title": "Gece namazına kalkıp eşini de uyandırmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3717"
+    }
+   ]
+  },
+  {
+   "id": "s012",
+   "cat": "akraba",
+   "title": "Anneye iyilik ve hürmette önceliği vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "58188"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "4182"
+    }
+   ]
+  },
+  {
+   "id": "s013",
+   "cat": "akraba",
+   "title": "Babanın dostlarına ve ailelerine iyilik etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3493"
+    }
+   ]
+  },
+  {
+   "id": "s014",
+   "cat": "akraba",
+   "title": "Anne-babaya iyilik etmek, rızalarını almak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3260"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5361"
+    }
+   ]
+  },
+  {
+   "id": "s022",
+   "cat": "akraba",
+   "title": "Akrabalarla ilişkiyi sürdürmek (sıla-i rahim)",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5372"
+    }
+   ]
+  },
+  {
+   "id": "s043",
+   "cat": "akraba",
+   "title": "Komşuya iyilik ve ikramda bulunmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3042"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "3709"
+    }
+   ]
+  },
+  {
+   "id": "s333",
+   "cat": "akraba",
+   "title": "Yemeğin suyunu çok koyup komşuya ikram etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5336"
+    }
+   ]
+  },
+  {
+   "id": "s334",
+   "cat": "akraba",
+   "title": "Komşuya kötülük etmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "66268"
+    }
+   ]
+  },
+  {
+   "id": "s335",
+   "cat": "akraba",
+   "title": "Komşu hakkını gözetmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4965"
+    }
+   ]
+  },
+  {
+   "id": "s336",
+   "cat": "akraba",
+   "title": "Komşulardan kapısı en yakın olana öncelik vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4250"
+    }
+   ]
+  },
+  {
+   "id": "s342",
+   "cat": "akraba",
+   "title": "Kendisiyle ilişkiyi kesen akrabaya da iyilik etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3854"
+    }
+   ]
+  },
+  {
+   "id": "s001",
+   "cat": "sadaka",
+   "title": "Sadaka vermek, kimseden bir şey istememek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5833"
+    }
+   ]
+  },
+  {
+   "id": "s002",
+   "cat": "sadaka",
+   "title": "Helal kazançtan sadaka vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5862"
+    }
+   ]
+  },
+  {
+   "id": "s038",
+   "cat": "sadaka",
+   "title": "Dul ve yoksulların ihtiyacı için koşturmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3135"
+    }
+   ]
+  },
+  {
+   "id": "s042",
+   "cat": "sadaka",
+   "title": "Borcunu ödemeyi geciktirmemek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6141"
+    }
+   ]
+  },
+  {
+   "id": "s048",
+   "cat": "sadaka",
+   "title": "Açı doyurmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6103"
+    }
+   ]
+  },
+  {
+   "id": "s053",
+   "cat": "sadaka",
+   "title": "Alışverişte ve alacak isterken kolaylık göstermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3716"
+    }
+   ]
+  },
+  {
+   "id": "s054",
+   "cat": "sadaka",
+   "title": "Darda kalan borçluya kolaylık göstermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3753"
+    }
+   ]
+  },
+  {
+   "id": "s294",
+   "cat": "sadaka",
+   "title": "Önce ailesine harcamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5813"
+    }
+   ]
+  },
+  {
+   "id": "s295",
+   "cat": "sadaka",
+   "title": "Veren el olmak, ihtiyaç fazlasından vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3599"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "58185"
+    }
+   ]
+  },
+  {
+   "id": "s296",
+   "cat": "sadaka",
+   "title": "Malını hayırda harcayarak ahirete göndermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3653"
+    }
+   ]
+  },
+  {
+   "id": "s297",
+   "cat": "sadaka",
+   "title": "Sağlıklıyken ve mala ihtiyaç duyarken sadaka vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4252"
+    }
+   ]
+  },
+  {
+   "id": "s298",
+   "cat": "sadaka",
+   "title": "Yerken, içerken ve giyinirken israf ve kibirden sakınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5363"
+    }
+   ]
+  },
+  {
+   "id": "s299",
+   "cat": "sadaka",
+   "title": "İnfak etmek, malı biriktirip saymamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5823"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5805"
+    }
+   ]
+  },
+  {
+   "id": "s300",
+   "cat": "sadaka",
+   "title": "Hergün hayır yolunda harcamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3379"
+    }
+   ]
+  },
+  {
+   "id": "s301",
+   "cat": "sadaka",
+   "title": "Vefat eden yakınları adına sadaka vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65613"
+    }
+   ]
+  },
+  {
+   "id": "s341",
+   "cat": "sadaka",
+   "title": "Darlıkta yiyecekleri bir araya toplayıp paylaşmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5543"
+    }
+   ]
+  },
+  {
+   "id": "s016",
+   "cat": "hasta",
+   "title": "Hasta ziyaretine gitmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6256"
+    }
+   ]
+  },
+  {
+   "id": "s131",
+   "cat": "hasta",
+   "title": "Hastaya şifa duası okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5542"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5541"
+    }
+   ]
+  },
+  {
+   "id": "s132",
+   "cat": "hasta",
+   "title": "Hastayı ve din kardeşini Allah rızası için ziyaret etmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3442"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "5647"
+    }
+   ]
+  },
+  {
+   "id": "s133",
+   "cat": "hasta",
+   "title": "Hastaya \"Lâ be's, tahûrun inşâallah\" diyerek moral vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6009"
+    }
+   ]
+  },
+  {
+   "id": "s288",
+   "cat": "hasta",
+   "title": "Musibette feryat etmemek, üstünü başını yırtmamak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "4849"
+    },
+    {
+     "c": "hadeethenc",
+     "n": "8917"
+    }
+   ]
+  },
+  {
+   "id": "s289",
+   "cat": "hasta",
+   "title": "Taziyede \"Alan da veren de Allah'tır, sabret\" demek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3290"
+    }
+   ]
+  },
+  {
+   "id": "s290",
+   "cat": "hasta",
+   "title": "Musibetin ilk anında sabretmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "3295"
+    }
+   ]
+  },
+  {
+   "id": "s291",
+   "cat": "hasta",
+   "title": "Ölüm döşeğindekine \"Lâ ilâhe illallah\"ı hatırlatmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "65546"
+    }
+   ]
+  },
+  {
+   "id": "s292",
+   "cat": "hasta",
+   "title": "Üzüntüde Allah'ın razı olacağı sözden başkasını söylememek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5026"
+    }
+   ]
+  },
+  {
+   "id": "s293",
+   "cat": "hasta",
+   "title": "Kabir ziyaretinde kabir ehline selam vermek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "10407"
+    }
+   ]
+  },
+  {
+   "id": "s327",
+   "cat": "hasta",
+   "title": "Hastanın başında yedi kere \"Es'elullâhe'l-azîm…\" şifa duası okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6270"
+    }
+   ]
+  },
+  {
+   "id": "s328",
+   "cat": "hasta",
+   "title": "\"Bismillâhi erkîk…\" diye rukye yapmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "5650"
+    }
+   ]
+  },
+  {
+   "id": "s329",
+   "cat": "hasta",
+   "title": "Ağrıyan yere elini koyup \"Bismillah\" ve sığınma duası okumak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6018"
+    }
+   ]
+  },
+  {
+   "id": "s330",
+   "cat": "hasta",
+   "title": "Nazardan ve cinlerden Felak ve Nas ile Allah'a sığınmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6184"
+    }
+   ]
+  },
+  {
+   "id": "s347",
+   "cat": "hac",
+   "title": "Ramazanda umre yapmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "2753"
+    }
+   ]
+  },
+  {
+   "id": "s348",
+   "cat": "hac",
+   "title": "Arefe gününün kıymetini bilmek",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "8288"
+    }
+   ]
+  },
+  {
+   "id": "s349",
+   "cat": "hac",
+   "title": "Zilhiccenin ilk on gününde salih amelleri artırmak",
+   "refs": [
+    {
+     "c": "hadeethenc",
+     "n": "6255"
+    }
+   ]
+  }
+ ]
+}

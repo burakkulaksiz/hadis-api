@@ -24,6 +24,11 @@ CREATE TABLE IF NOT EXISTS bookmarks (
   updated_at  TEXT NOT NULL,
   UNIQUE (collection, number)
 );
+-- Sünnet-i Seniyye: "uyguluyorum" işaretleri (madde kimliği: sunnetler.json'daki s001…)
+CREATE TABLE IF NOT EXISTS sunnah_practice (
+  item_id     TEXT PRIMARY KEY,
+  created_at  TEXT NOT NULL
+);
 """
 
 
@@ -96,4 +101,19 @@ def export_all():
     with connect() as c:
         return {"exported_at": _now(),
                 "reading_progress": [dict(r) for r in c.execute("SELECT * FROM reading_progress")],
-                "bookmarks": [dict(r) for r in c.execute("SELECT * FROM bookmarks")]}
+                "bookmarks": [dict(r) for r in c.execute("SELECT * FROM bookmarks")],
+                "sunnah_practice": [dict(r) for r in c.execute("SELECT * FROM sunnah_practice")]}
+
+
+def practiced():
+    with connect() as c:
+        return {r["item_id"] for r in c.execute("SELECT item_id FROM sunnah_practice")}
+
+
+def toggle_practice(item_id):
+    """İşaret varsa kaldırır, yoksa ekler. Yeni durumu (True/False) döner."""
+    with connect() as c:
+        if c.execute("DELETE FROM sunnah_practice WHERE item_id=?", (item_id,)).rowcount:
+            return False
+        c.execute("INSERT INTO sunnah_practice(item_id, created_at) VALUES (?,?)", (item_id, _now()))
+    return True

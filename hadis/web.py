@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from hadis import api, glossary, topics, userdb
+from hadis import api, glossary, sunnah, topics, userdb
 from hadis.normalize import GRADE_CATEGORIES
 
 templates = Jinja2Templates(directory=str(Path(__file__).with_name("templates")))
@@ -277,3 +277,29 @@ def usul_page(request: Request):
     with api.db() as conn:
         p = poem(conn)
     return render(request, "usul.html", poem=p, term_count=len(glossary.all_terms()), source_uri=VERSION_URI)
+
+
+@pages.get("/sunnet", response_class=HTMLResponse)
+def sunnah_home(request: Request):
+    done = userdb.practiced()
+    cats = [{**c, "done": sum(1 for it in sunnah.items(c["id"]) if it["id"] in done)} for c in sunnah.categories()]
+    today = sunnah.with_hadiths(sunnah.daily())
+    return render(request, "sunnah.html", cats=cats, today=today, done=done,
+                  total=len(sunnah.all_items()), done_count=len(done & {i["id"] for i in sunnah.all_items()}))
+
+
+@pages.get("/sunnet/k/{cat_id}", response_class=HTMLResponse)
+def sunnah_category(request: Request, cat_id: str):
+    cat = sunnah.category(cat_id)
+    if cat is None:
+        raise HTTPException(404)
+    return render(request, "sunnah_cat.html", cat=cat, items=[sunnah.with_hadiths(i) for i in sunnah.items(cat_id)],
+                  done=userdb.practiced(), cats=sunnah.categories())
+
+
+@pages.post("/sunnet/{item_id}/uygula", response_class=HTMLResponse)
+def sunnah_toggle(request: Request, item_id: str):
+    if sunnah.get(item_id) is None:
+        raise HTTPException(404)
+    on = userdb.toggle_practice(item_id)
+    return templates.TemplateResponse(request, "_practice_button.html", {"id": item_id, "on": on})

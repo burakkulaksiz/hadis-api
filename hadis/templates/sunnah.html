@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_sunnah.html" import sunnah_card %}
+{% block title %}Sünnet-i Seniyye · Hadis{% endblock %}
+{% block content %}
+<h1 class="text-xl font-bold mb-1">Sünnet-i Seniyye</h1>
+<p class="text-sm text-base-content/70 mb-3">Günlük hayatta uygulanan sünnetler. Her maddenin altında dayandığı sahih/hasen hadisler var.</p>
+<div class="stats shadow-sm bg-base-100 w-full mb-4">
+  <div class="stat py-3"><div class="stat-title">Uyguluyorum</div><div class="stat-value text-2xl">{{ done_count }} <span class="text-base font-normal text-base-content/60">/ {{ total }}</span></div>
+    <progress class="progress progress-success w-full mt-1" value="{{ done_count }}" max="{{ total }}"></progress></div>
+</div>
+<h2 class="text-sm font-semibold text-base-content/60 mb-2">Günün sünneti</h2>
+{{ sunnah_card(today, done, open=True) }}
+<h2 class="text-sm font-semibold text-base-content/60 mt-5 mb-2">Konular</h2>
+<ul class="list bg-base-100 rounded-box shadow-sm mb-4">
+  {% for c in cats %}
+  <li><a href="/sunnet/k/{{ c.id }}" class="list-row py-3 items-center">
+    <div class="list-col-grow font-medium">{{ c.name }}</div>
+    <div class="text-sm text-base-content/60">{% if c.done %}<span class="text-success">{{ c.done }}✓</span> / {% endif %}{{ c.count }}</div>
+  </a></li>
+  {% endfor %}
+</ul>
+<p class="text-xs text-base-content/50">Proje derlemesi: madde başlıkları proje açıklamasıdır, fıkhî hüküm (farz, vacip, müstehap…) bildirmez. Hadis metinleri, dereceleri ve şerhler HadeethEnc.com'dan değiştirilmeden alınmıştır. Hüküm için bir âlime veya ilmihale başvurulmalıdır.</p>
+{% endblock %}

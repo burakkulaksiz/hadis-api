@@ -1,0 +1,21 @@
+{% from "_ui.html" import term_badge %}
+{% macro sunnah_card(it, done, open=False) %}
+<details id="{{ it.id }}" class="collapse collapse-arrow bg-base-100 shadow-sm mb-2 scroll-mt-20" {% if open %}open{% endif %}>
+  <summary class="collapse-title pr-10 py-3 min-h-0">
+    <span class="font-medium">{% if it.id in done %}<span class="text-success" title="Uyguluyorum">✓ </span>{% endif %}{{ it.title }}</span>
+  </summary>
+  <div class="collapse-content flex flex-col gap-3">
+    {% for h in it.hadiths %}
+      <div class="border-l-4 border-primary/30 pl-3">
+        <p class="turkish text-[0.95rem]">{{ h.turkish }}</p>
+        <div class="flex flex-wrap items-center gap-1.5 mt-2 text-xs">
+          {% if h.grade %}{{ term_badge(h.grade, "badge-soft badge-success") }}{% endif %}
+          {% if h.attribution %}{{ term_badge(h.attribution, "badge-outline badge-primary") }}{% endif %}
+          <a class="link link-primary ml-1" href="/hadeethenc/{{ h.number }}">Arapça ve şerh →</a>
+        </div>
+      </div>
+    {% endfor %}
+    <div>{% with id=it.id, on=(it.id in done) %}{% include "_practice_button.html" %}{% endwith %}</div>
+  </div>
+</details>
+{% endmacro %}

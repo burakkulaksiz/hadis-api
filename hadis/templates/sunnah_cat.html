@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_sunnah.html" import sunnah_card %}
+{% block title %}{{ cat.name }} · Sünnet-i Seniyye{% endblock %}
+{% block content %}
+<div class="breadcrumbs text-sm"><ul><li><a href="/sunnet">Sünnet-i Seniyye</a></li><li>{{ cat.name }}</li></ul></div>
+<h1 class="text-xl font-bold mb-3">{{ cat.name }} <span class="text-base font-normal text-base-content/60">({{ items|length }})</span></h1>
+{% for it in items %}{{ sunnah_card(it, done) }}{% endfor %}
+<div class="flex flex-wrap gap-2 mt-6">{% for c in cats if c.id != cat.id %}<a class="badge badge-outline" href="/sunnet/k/{{ c.id }}">{{ c.name }}</a>{% endfor %}</div>
+{% endblock %}
