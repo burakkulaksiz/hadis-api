@@ -6,11 +6,25 @@ Kişisel kullanım için hadis API servisi. Faz 1: Kütüb-i Sitte + Muvatta (7 
 
 1. **Teknoloji kararları kullanıcıya sorulur.** Dil, framework, veritabanı, hosting, kütüphane vb. için tek başına karar verme. 2-4 seçenek sun; her birinin artı/eksisini 1-2 satırla yaz. Önerileni ilk sıraya koy ve "(Önerilen)" diye işaretle. Cevap gelmeden o kısma geçme.
 2. **Kısa ve taranabilir yaz.** Kullanıcı çoğunlukla telefondan bağlanıyor.
-3. **Hadis verisini asla hafızadan yazma.** Metin, tercüme, numara ve sıhhat dereceleri yalnızca kaynak veri setlerinden gelir. Test fixture'ları da gerçek veriden alınır.
+3. **Hadis verisini asla hafızadan yazma.** Metin, numara ve sıhhat dereceleri yalnızca kaynak veri setlerinden gelir. Test fixture'ları da gerçek veriden alınır.
+   - **Yapay zekâ tercümesi (kullanıcı onayı, 2026-12-10):** Kaynakta Türkçesi olmayan metinler için Claude tercümesi yapılabilir. Şartlar:
+     ayrı bir katman olarak saklanır (kaynak tercümelerle karışmaz); her yerde "Yapay zekâ tercümesi · bir âlim tarafından kontrol edilmedi"
+     etiketi taşır; Arapça asıl her zaman yanında gösterilir; hangi kaynak metinden ve ne zaman çevrildiği kaydedilir.
+     Hafızadan metin yazılmaz, yalnızca kaynaktaki metin çevrilir.
+   - **Açıklama metinleri** (usul terimleri, âlim tanıtımları, ekran açıklamaları) proje tarafından yazılabilir; "proje açıklaması"
+     olarak etiketlenir ve hadis metni alıntılamaz.
 4. **Kaynak veri değiştirilmez.** Arama için normalize edilmiş ayrı alanlar üretilebilir; orijinal metin olduğu gibi saklanır.
 5. **Köken (provenance) tutulur.** Her kaydın kaynağı, baskısı (edition) ve sürümü veritabanında saklanır.
 6. **Küçük adımlar.** Anlamlı commit'ler; her aşama sonunda kısa özet.
 7. **Ağ erişimi takılırsa** alternatif yollarla vakit kaybetme; kullanıcıya hangi domain'e izin vermesi gerektiğini söyle.
+
+## Bekleyen kararlar (kullanıcıya tekrar sorulacak)
+
+- **Yeni hadis kitapları + yapay zekâ tercümesi** (Riyâzü's-Sâlihîn, Bulûğu'l-Merâm, el-Edebü'l-Müfred, Dârimî, Mişkât, Müsned…):
+  Claude API toplu tercüme (Batch) mi, oturum içi tercüme mi; model seçimi; API anahtarı. (2026-12-10'da ertelendi.)
+- **Arapça şerhlerin isteğe bağlı tercümesi** (Fethu'l-Bârî, Nevevî'nin Müslim şerhi, Tuhfetü'l-Ahvezî…): şerh metinlerini hadislere
+  bağlama + "Şerhi Türkçe oku" ile anında tercüme ve saklama. (2026-12-10'da ertelendi.)
+- **Riyâzü's-Sâlihîn Türkçe (HadisKitaplari.com GitHub):** lisans yok; depo sahibinden izin istenebilir.
 
 ## Faz 1 kaynağı: fawazahmed0/hadith-api
 
