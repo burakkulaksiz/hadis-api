@@ -25,6 +25,10 @@ Kişisel kullanım için hadis API servisi. Faz 1: Kütüb-i Sitte + Muvatta (7 
 - **Arapça şerhlerin isteğe bağlı tercümesi** (Fethu'l-Bârî, Nevevî'nin Müslim şerhi, Tuhfetü'l-Ahvezî…): şerh metinlerini hadislere
   bağlama + "Şerhi Türkçe oku" ile anında tercüme ve saklama. (2026-12-10'da ertelendi.)
 - **Riyâzü's-Sâlihîn Türkçe (HadisKitaplari.com GitHub):** lisans yok; depo sahibinden izin istenebilir.
+- **Sünnet-i Seniyye 2. aşama:** 349 madde canlıda (HadeethEnc). Hedef 1000: kalan ~650 madde Buhârî/Müslim Türkçesinden
+  derlenecek (sahih/hasen, `scripts/build_sunnetler.py`, kimlikler kalıcı). (2026-12-12'de kullanıcı "şimdilik yeter" dedi.)
+- **Risale-i Nur:** kullanım şekli konuşulacak (hadis ↔ Risale bağlantısı önerildi; telif ~2030 sonuna kadar olabilir, lügat,
+  okuma bölümü, konu bağlantısı). Sorular: amaç, baskı (Söz/Envar/Yeni Asya), tam metin mi alıntı+bağlantı mı. (Ertelendi.)
 
 ## Faz 1 kaynağı: fawazahmed0/hadith-api
 
