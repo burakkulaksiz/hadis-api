@@ -1,0 +1,31 @@
+{% from "_ui.html" import term_link %}
+{% macro context_par(segs, q) %}
+<p class="text-[0.95rem] leading-relaxed">{% for s in segs %}{% if s[0] == "t" %}{{ s[1] }}{% else %}{% set hit = (s[2] == "hadis" and s[1].strip() == q.ar) %}<span class="arabic text-[1.15rem] {{ 'bg-accent/15 rounded px-1' if hit }}" lang="ar" dir="rtl">{{ s[1] }}</span>{% if s[3] and not hit %} <span class="text-base-content/60 text-sm">({{ s[3] }})</span>{% endif %}{% endif %}{% endfor %}</p>
+{% endmacro %}
+{% macro quote_card(q, compact=False) %}
+<article id="{{ q.id }}" class="card bg-base-100 shadow-sm mb-3 scroll-mt-20 {{ 'border border-accent/30' if compact }}">
+  <div class="card-body p-4 gap-2">
+    <div class="text-xs text-base-content/60">{{ q.book_name }}{% if q.section %} · {{ q.section[-1] }}{% endif %}{% if q.page %} · s. {{ q.page }}{% endif %}</div>
+    <p class="arabic text-[1.3rem]" lang="ar" dir="rtl">{{ q.ar }}</p>
+    {% if q.meal %}<p class="font-medium">{{ q.meal }}</p><p class="text-xs text-base-content/50 -mt-1">eRisale meali</p>
+    {% elif q.fallback %}<p>{{ q.fallback.turkish }}</p><p class="text-xs text-base-content/50 -mt-1">Türkçe: eşleşen rivayetten ({{ q.fallback.name }} {{ q.fallback.number }})</p>
+    {% else %}<p class="italic text-sm text-base-content/60">Türkçe meal yok.</p>{% endif %}
+    {% if q.ref %}<p class="text-xs text-base-content/70"><span class="font-semibold">Kaynak notu:</span> {{ q.ref }}</p>{% endif %}
+    <details class="collapse collapse-arrow bg-base-200" {% if compact %}open{% endif %}>
+      <summary class="collapse-title text-sm font-medium">Risale'deki yorumu</summary>
+      <div class="collapse-content flex flex-col gap-2">
+        {% for segs in q.context %}{{ context_par(segs, q) }}{% endfor %}
+        <a class="link link-primary text-xs" href="{{ q.url }}" target="_blank" rel="noopener">eRisale'de devamını oku ↗</a>
+      </div>
+    </details>
+    {% if not compact %}
+    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+      {% if q.matches %}<span class="text-base-content/60">Kaynaklarımızda:</span>
+        {% for m in q.matches %}<a class="badge badge-sm badge-outline badge-primary" href="{{ m.url }}">{{ m.name }} {{ m.number }}</a>{% endfor %}
+        <span class="text-base-content/50">({{ term_link("hesaplanmis", "hesaplanmış eşleşme") }})</span>
+      {% else %}<span class="badge badge-sm badge-ghost">kaynaklarımızda eşleşmedi</span>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</article>
+{% endmacro %}

@@ -35,3 +35,11 @@
 <button type="button" class="link link-hover" hx-get="/terim?id={{ term_id }}" hx-target="#term-box"
         hx-on::after-request="document.getElementById('term-modal').showModal()">{{ text }}</button>
 {% endmacro %}
+
+{% macro risale_button(slug, number) %}{% set n = risale_count(slug, number) %}{% if n %}
+<div>
+  <button type="button" class="btn btn-xs btn-soft btn-accent" hx-get="/risale/bagli/{{ slug }}/{{ number }}"
+          hx-target="next .risale-box" hx-swap="innerHTML" onclick="this.disabled=true">Risale-i Nur'da ({{ n }})</button>
+  <div class="risale-box mt-2"></div>
+</div>
+{% endif %}{% endmacro %}

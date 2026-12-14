@@ -1,6 +1,6 @@
 {% from "_hadith.html" import grade_badges %}
 {% from "_bookmark.html" import controls %}
-{% from "_ui.html" import term_badge, term_link %}
+{% from "_ui.html" import term_badge, term_link, risale_button %}
 {% macro entry_card(item) %}
 <article class="card bg-base-100 shadow-sm mb-4">
   <div class="card-body gap-3 p-5">
@@ -33,6 +33,7 @@
       <summary class="collapse-title text-sm">Arapça (Câmiu'l-Usûl)</summary>
       <div class="collapse-content"><p class="arabic" lang="ar" dir="rtl">{{ item.text.text }}</p></div>
     </details>
+    {{ risale_button("jamiusul", item.number) }}
     {{ controls("jamiusul", item.number) }}
     {% if item.matches | length > 1 %}
     <details class="collapse collapse-arrow bg-base-200 text-xs">

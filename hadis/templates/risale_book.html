@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_risale.html" import quote_card %}
+{% block title %}{{ name }} · Risale-i Nur'daki hadisler{% endblock %}
+{% block content %}
+<div class="breadcrumbs text-sm"><ul><li><a href="/risale">Risale-i Nur'daki hadisler</a></li><li>{{ name }}</li></ul></div>
+<h1 class="text-xl font-bold mb-3">{{ name }} <span class="text-base font-normal text-base-content/60">({{ quotes|length }})</span></h1>
+{% for q in quotes %}{{ quote_card(q) }}{% endfor %}
+{% endblock %}

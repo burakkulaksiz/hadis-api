@@ -1,6 +1,6 @@
 {# Tek hadis kartı. hadith: api.hadith_detail çıktısı #}
 {% from "_bookmark.html" import controls %}
-{% from "_ui.html" import term_badge %}
+{% from "_ui.html" import term_badge, risale_button %}
 {% macro grade_badges(h) %}
 <div class="flex flex-wrap gap-1.5">
   {% if h.collection_grade %}
@@ -29,6 +29,7 @@
     {% elif lang == "ar" %}{{ ar_html }}<details class="collapse collapse-arrow bg-base-200"><summary class="collapse-title text-sm">Türkçe</summary><div class="collapse-content">{{ tr_html }}</div></details>
     {% else %}{{ tr_html }}<details class="collapse collapse-arrow bg-base-200"><summary class="collapse-title text-sm">Arapça</summary><div class="collapse-content">{{ ar_html }}</div></details>{% endif %}
     {{ grade_badges(hadith) }}
+    {{ risale_button(hadith.collection.slug, hadith.number) }}
     {{ controls(hadith.collection.slug, hadith.number) }}
     <details class="collapse collapse-arrow bg-base-200 text-xs">
       <summary class="collapse-title text-xs text-base-content/60">Kaynak</summary>

@@ -1,0 +1,568 @@
+{
+"_note": "Risale-i Nur'daki hadis alıntıları. Metin, meal ve kaynak notu erisale.com'dan (sitenin 'hadis' işareti); yalnızca alıntı ve çevresindeki paragraflar saklanır, tam metin saklanmaz. Kişisel kullanım.",
+"source": "https://www.erisale.com",
+"fetched": "2026-12-14",
+"books": {
+"sozler": "Sözler",
+"mektubat": "Mektubat",
+"lemalar": "Lem'alar",
+"sualar": "Şuâlar",
+"mesnevi-i-nuriye": "Mesnevî-i Nuriye",
+"isaratul-icaz": "İşârâtü'l-İ'câz",
+"asa-yi-musa": "Asâ-yı Mûsâ",
+"barla-lahikasi": "Barla Lahikası",
+"kastamonu-lahikasi": "Kastamonu Lahikası",
+"emirdag-lahikasi": "Emirdağ Lahikası",
+"iman-ve-kufur-muvazeneleri": "İman Ve Küfür Muvazeneleri",
+"sikke-i-tasdik-i-gaybi": "Sikke-i Tasdik-i Gaybî",
+"muhakemat": "Muhâkemat",
+"tarihce-i-hayat": "Tarihçe-i Hayat",
+"ilk-donem-eserleri": "İlk Dönem Eserleri"
+},
+"blocks_seen": 3417,
+"quotes": [
+{
+"id": "sozler:78:0",
+"book": "sozler",
+"page": "37",
+"section": [
+"Birinci Söz",
+"Ondördüncü Lem'a’nın İkinci Makamı",
+"Beşinci Sır"
+],
+"url": "https://www.erisale.com/tr/sozler/birinci-soz-ondorduncu-lemanin-ikinci-makami",
+"ar": "اِنَّ اللّٰهَ خَلَقَ الْاِنْسَانَ عَلٰى صُورَةِ الرَّحْمٰنِ",
+"meal": "Muhakkak ki Allah, insanı Rahmân sûretinde yaratmıştır.",
+"ref": "Buharî, İsti'zân: 1; Müslim, Birr: 115, Cennet: 28; Müsned, 2:244, 251, 315, 323, 434, 463, 519.",
+"context": [
+[
+[
+"t",
+"Bir Hadîs‑i Şerîfte vârid olmuş ki: "
+],
+[
+"a",
+"اِنَّ اللّٰهَ خَلَقَ الْاِنْسَانَ عَلٰى صُورَةِ الرَّحْمٰنِ",
+"hadis",
+"Muhakkak ki Allah, insanı Rahmân sûretinde yaratmıştır.",
+"Buharî, İsti'zân: 1; Müslim, Birr: 115, Cennet: 28; Müsned, 2:244, 251, 315, 323, 434, 463, 519."
+],
+[
+"t",
+" – ev kemâ kàl –"
+]
+],
+[
+[
+"t",
+"Bu hadîsi, bir kısım ehl‑i tarîkat, akàid-i îmâniyeye münâsib düşmeyen acîb bir tarzda tefsir etmişler. Hattâ onlardan bir kısım ehl-i aşk, insanın sîmâ-yı manevîsine bir sûret-i Rahmân nazarıyla bakmışlar. Ehl-i tarîkatın ekserinde sekr, ehl-i aşkın çoğunda istiğrak ve iltibas olduğundan, hakikate muhâlif telâkkilerinde belki mâzûrdurlar. Fakat, aklı başında olanlar, fikren onların esâs-ı akàide münâfî olan mânâlarını kabûl edemez. Etse hatâ eder."
+]
+]
+]
+},
+{
+"id": "sozler:135:0",
+"book": "sozler",
+"page": "47",
+"section": [
+"Dördüncü Söz"
+],
+"url": "https://www.erisale.com/tr/sozler/dorduncu-soz",
+"ar": "اَلصَّلَاةُ عِمَادُ الدّ۪ينِ",
+"meal": "Namaz dinin direğidir.",
+"ref": "Tirmizi, İmân: 8; İbni Mâce, Fiten: 12; Müsned, 5:231, 237; el-Hâkim, el-Müstedrek, 2:76.",
+"context": [
+[
+[
+"a",
+"﷽",
+"ayet",
+"Rahmân ve Rahîm olan Allah'ın adıyla",
+"Fâtiha Sûresi, 1:1"
+]
+],
+[
+[
+"a",
+"اَلصَّلَاةُ عِمَادُ الدّ۪ينِ",
+"hadis",
+"Namaz dinin direğidir.",
+"Tirmizi, İmân: 8; İbni Mâce, Fiten: 12; Müsned, 5:231, 237; el-Hâkim, el-Müstedrek, 2:76."
+]
+],
+[
+[
+"t",
+"Namaz, ne kadar kıymetdâr ve mühim, hem ne kadar ucuz ve az bir masraf ile kazanılır; hem namazsız adam, ne kadar dîvâne ve zararlı olduğunu, iki kere iki dört eder derecesinde kat'î anlamak istersen, şu temsîlî hikâyeciğe bak, gör…"
+]
+]
+]
+},
+{
+"id": "sozler:252:0",
+"book": "sozler",
+"page": "63",
+"section": [
+"Sekizinci Söz"
+],
+"url": "https://www.erisale.com/tr/sozler/sekizinci-soz",
+"ar": "اَنَا عِنْدَ ظَنِّ عَبْد۪ي ب۪ي",
+"meal": "Ben kulumun benim hakkımdaki zannı üzereyim. (Kulum beni nasıl tanırsa, onunla öyle muamele ederim.)",
+"ref": "Buharî, Tevhid: 15, 35; Müslim, Tevbe: 2, 19; Tirmizî, Zühd: 51, Da'avât: 131; İbni Mâce, Edeb: 58; Dârimî, Rikak: 22; Müsned, 2:251, 315, 391, 412, 445, 482, 516, 517, 524, 534, 539, 3:210, 277, 491, 4:106.",
+"context": [
+[
+[
+"t",
+"İşte şu adam sû‑i fehminden, akılsızlığından anlamıyor ki; bu, âdi bir iş değildir. Bu işler tesâdüfî olamaz. Bu acîb işler içinde garîb esrâr var. Ve pek büyük bir işleyici var olduğunu intikal etmedi. Şimdi bunun kalbi ve rûh ve aklı, şu elîm vaziyetten gizli feryâd u figân ettikleri hâlde; nefs-i emmâresi, güyâ bir şey yokmuş gibi tecâhül edip, rûh ve kalbin ağlamasından kulağını kapayıp, kendi kendini aldatarak bir bahçede bulunuyor gibi o ağacın meyvelerini yemeye başladı. Hâlbuki o meyvelerin bir kısmı zehirli ve muzır idi."
+]
+],
+[
+[
+"t",
+"Bir hadîs‑i kudsîde Cenâb-ı Hak buyurmuş: "
+],
+[
+"a",
+"اَنَا عِنْدَ ظَنِّ عَبْد۪ي ب۪ي",
+"hadis",
+"Ben kulumun benim hakkımdaki zannı üzereyim. (Kulum beni nasıl tanırsa, onunla öyle muamele ederim.)",
+"Buharî, Tevhid: 15, 35; Müslim, Tevbe: 2, 19; Tirmizî, Zühd: 51, Da'avât: 131; İbni Mâce, Edeb: 58; Dârimî, Rikak: 22; Müsned, 2:251, 315, 391, 412, 445, 482, 516, 517, 524, 534, 539, 3:210, 277, 491, 4:106."
+],
+[
+"t",
+" Yani: “Kulum beni nasıl tanırsa, onunla öyle muâmele ederim.” İşte bu bedbaht adam, sû‑i zan ile ve akılsızlığı ile gördüğünü, âdi ve ayn-ı hakikat telâkki etti. Ve öyle de muâmele gördü ve görüyor ve görecek!‥ Ne ölüyor ki kurtulsun, ne de yaşıyor. Böylece azâb çekiyor. Biz de şu meş'ûmu, bu azâbda bırakıp döneceğiz. Tâ öteki kardeşin hâlini anlayacağız."
+]
+],
+[
+[
+"t",
+"İşte, şu mübârek akıllı zât gidiyor. Fakat biraderi gibi sıkıntı çekmiyor. Çünkü; güzel ahlâklı olduğundan güzel şeyleri düşünür, güzel hülyalar eder. Kendi kendine ünsiyet eder. Hem biraderi gibi zahmet ve meşakkat çekmiyor. Çünkü nizâmı bilir, tebaiyet eder, teshîlât görür. Âsâyiş ve emniyet içinde serbest gidiyor. İşte bir bahçeye rast geldi. İçinde, hem güzel çiçek ve meyveler var. Hem bakılmadığı için murdar şeyler de bulunuyor. Kardeşi dahi böyle birisine girmişti. Fakat murdar şeylere dikkat edip meşgul olmuş, midesini bulandırmış, hiç istirahat etmeden çıkıp gitmişti. Bu zât ise, “Herşeyin iyisine bak.” kaidesiyle amel edip, murdar şeylere hiç bakmadı. İyi şeylerden iyi istifade etti. Güzelce istirahat ederek çıkıp gidiyor."
+]
+]
+]
+},
+{
+"id": "sozler:320:0",
+"book": "sozler",
+"page": "76",
+"section": [
+"Dokuzuncu Söz",
+"Beşinci Nükte"
+],
+"url": "https://www.erisale.com/tr/sozler/dokuzuncu-soz",
+"ar": "سُبْحَانَ رَبِّيَ الْعَظ۪يمِ",
+"meal": "En yüce olan Rabbimi her türlü noksandan tenzih ederim.",
+"ref": "Sahih-i Tirmizi (1/83)",
+"context": [
+[
+[
+"t",
+"İşte akşam namazı için böyle bir vakitte fıtraten bir Cemâl‑i Bâkî’ye âyine-i müştâk olan rûh-u beşer, şu azîm işleri yapan ve bu cesîm âlemleri çeviren, tebdil eden Kadîm-i Lemyezel ve Bâkî-i Lâyezâl’in arş-ı azametine yüzünü çevirip, bu fânîlerin üstünde “Allâhu Ekber” deyip, onlardan ellerini çekip, hizmet‑i Mevlâ için el bağlayıp, Dâim-i Bâkî’nin huzurunda kıyâm edip; “Elhamdülillâh” demekle, kusursuz kemâline, misilsiz cemâline, nihâyetsiz rahmetine karşı hamd ü senâ edip; "
+],
+[
+"a",
+"اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَع۪ينُ",
+"ayet",
+"Ancak Sana kulluk eder ve ancak Senden yardım dileriz.",
+"Fâtiha Sûresi, 1:5"
+],
+[
+"t",
+"demekle, muînsiz Rubûbiyet’ine, şerîksiz Ulûhiyet’ine, vezirsiz saltanatına karşı arz‑ı ubûdiyet ve istiâne etmek:"
+]
+],
+[
+[
+"t",
+"Hem nihâyetsiz kibriyâsına, hadsiz kudretine ve aczsiz izzetine karşı rükûa gidip, bütün kâinâtla beraber za'f ve aczini, fakr ve zilletini izhâr etmekle, "
+],
+[
+"a",
+"سُبْحَانَ رَبِّيَ الْعَظ۪يمِ",
+"hadis",
+"En yüce olan Rabbimi her türlü noksandan tenzih ederim.",
+"Sahih-i Tirmizi (1/83)"
+],
+[
+"t",
+" deyip, Rabb‑i Azîm’ini tesbih edip; hem zevâlsiz Cemâl-i Zât’ına, tağayyürsüz Sıfât-ı Kudsiye’sine, tebeddülsüz Kemâl-i Sermediyet’ine karşı secde edip, hayret ve mahviyet içinde terk-i mâsivâ ile, muhabbet ve ubûdiyetini ilân edip; hem bütün fânîlere bedel bir Cemîl-i Bâkî, bir Rahîm-i Sermedî bulup, "
+],
+[
+"a",
+"سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+"arabi",
+"Büyük ve yüce olan Rabbimi her türlü noksandan tenzih ederim.",
+"Sahih-i Tirmizi (1/83)"
+],
+[
+"t",
+"demekle zevâlden münezzeh, kusurdan müberrâ Rabb‑i A'lâ’sını takdis etmek…"
+]
+],
+[
+[
+"t",
+"Sonra teşehhüd edip oturup, bütün mahlûkatın tahiyyât‑ı mübârekelerini ve salavât-ı tayyibelerini kendi hesabına O Cemîl-i Lemyezel ve Celîl-i Lâyezâl’e hediye edip ve Resûl-i Ekrem’ine selâm etmekle, bîatını tecdîd ve evâmirine itâatini izhâr edip ve îmânını tecdîd ile tenvir etmek için, şu kasr-ı kâinâtın intizam-ı hakîmânesini müşâhede edip Sâni'-i Zülcelâl’in vahdâniyetine şehâdet etmek…"
+]
+]
+]
+},
+{
+"id": "sozler:552:0",
+"book": "sozler",
+"page": "113",
+"section": [
+"Onuncu Söz (Haşir Bahsi)",
+"On iki Hakikat",
+"Beşinci Hakikat"
+],
+"url": "https://www.erisale.com/tr/sozler/onuncu-soz-hasir-bahsi-on-iki-hakikat-besinci-hakikat",
+"ar": "لَوْلَاكَ لَوْلَاكَ لَمَا خَلَقْتُ الْاَفْلَاكَ",
+"meal": "Sen olmasaydın ben âlemleri yaratmazdım.",
+"ref": "Ali el-Kâri, Şerhü'ş-Şifâ: 1:6; Aclûnî, Keşfü'l-Hafâ: 2:164. Ayrıca bk. el-Hâkim, el-Müstedrek, 2:615; et-Taberâni, El-Mu'cemü'l-Evsât, 6:314.",
+"context": [
+[
+[
+"t",
+"Eğer Âhiret’in hesabsız esbâb‑ı mûcibesi, delâil-i vücûdu olmasa idi; yalnız şu Zât’ın tek duâsı, baharımızın icâdı kadar Hàlık-ı Rahîm’in kudretine hafif gelen şu Cennet’in binasına sebebiyet verecekti. Hâşiye Evet, baharımızda yeryüzünü bir mahşer eden, yüz bin haşir nümûnelerini icâd eden Kadîr‑i Mutlak’a Cennet’in icâdı nasıl ağır olabilir!"
+]
+],
+[
+[
+"t",
+"Demek, nasıl ki O’nun risaleti, şu dâr‑ı imtihanın açılmasına sebebiyet verdi, "
+],
+[
+"a",
+"لَوْلَاكَ لَوْلَاكَ لَمَا خَلَقْتُ الْاَفْلَاكَ",
+"hadis",
+"Sen olmasaydın ben âlemleri yaratmazdım.",
+"Ali el-Kâri, Şerhü'ş-Şifâ: 1:6; Aclûnî, Keşfü'l-Hafâ: 2:164. Ayrıca bk. el-Hâkim, el-Müstedrek, 2:615; et-Taberâni, El-Mu'cemü'l-Evsât, 6:314."
+],
+[
+"t",
+" sırrına mazhar oldu. Onun gibi, ubûdiyeti dahi, öteki dâr‑ı saâdetin açılmasına sebebiyet verdi."
+]
+],
+[
+[
+"t",
+"Acaba hiç mümkün müdür ki; bütün akılları hayrette bırakan şu intizam‑ı âlem ve geniş rahmet içinde kusursuz hüsn-ü san'at, misilsiz Cemâl-i Rubûbiyet; o duâya icâbet etmemekle böyle bir çirkinliği, böyle bir merhametsizliği, böyle bir intizamsızlığı kabûl etsin! Yani, en cüz'î, en ehemmiyetsiz arzuları, sesleri ehemmiyetle işitip îfâ etsin, yerine getirsin‥ en ehemmiyetli, lüzumlu arzuları ehemmiyetsiz görüp işitmesin, anlamasın, yapmasın! Hâşâ ve kellâ‥ yüz bin defa hâşâ!‥ Böyle bir Cemâl, böyle bir çirkinliği kabûl edip çirkin olamaz. Hâşiye"
+]
+]
+]
+},
+{
+"id": "sozler:2332:0",
+"book": "sozler",
+"page": "372",
+"section": [
+"Yirmibirinci Söz",
+"İkinci Makam",
+"Beşinci Vecih"
+],
+"url": "https://www.erisale.com/tr/sozler/yirmibirinci-soz-ikinci-makam",
+"ar": "اَلدِّينُ يُسْرٌ",
+"meal": "Din kolaylıktır.",
+"ref": "Buhari, Îmân: 29; Nesâî, Îmân: 28; Müsned, 5:69",
+"context": [
+[
+[
+"t",
+"İkinci Merhem: Dinde harec yoktur."
+],
+[
+"a",
+"لَا حَرَجَ فِي الدّ۪ينِ",
+"arabi",
+"Dinde zorluk yoktur.",
+"Bak. Bihâru’l-Envâr: 5/300/1"
+],
+[
+"t",
+" Mâdem dört mezheb haktır. Mâdem istiğfara müncer olan derk‑i kusur ise, gurura müncer olan hüsn-ü amelin rü'yetine – böyle vesveseli adama – müreccahtır. Yani böyle vesveseli adam, amelini güzel görüp gurura düşmektense, amelini kusurlu görse, istiğfar etse daha evlâdır."
+]
+],
+[
+[
+"t",
+"Mâdem böyledir; sen vesveseyi at. Şeytana de ki: “Şu hâl, bir harecdir. Hakikat‑i hâle muttali' olmak güçtür. Dindeki yüsre münâfîdir. "
+],
+[
+"a",
+"لَاحَرَجَ فِي الدِّينِ",
+"arabi",
+"Dinde zorluk yoktur.",
+"Bak. Bihâru’l-Envâr: 5/300/1"
+],
+[
+"a",
+"اَلدِّينُ يُسْرٌ",
+"hadis",
+"Din kolaylıktır.",
+"Buhari, Îmân: 29; Nesâî, Îmân: 28; Müsned, 5:69"
+],
+[
+"t",
+" esâsına muhâliftir. Elbette böyle amelim bir mezheb‑i hakka muvâfık gelir. O bana kâfîdir. Hem lâakal ben aczimi itiraf ederek ibâdeti lâyıkı vechile edâ edemediğimden istiğfar ve tazarru ile merhamet-i İlâhiye’ye dehàlet edip, kusurum affolunmak, kusurlu amelim kabûl olunmak için mütezellilâne bir niyâza vesiledir.”"
+]
+]
+]
+},
+{
+"id": "sozler:2343:0",
+"book": "sozler",
+"page": "374",
+"section": [
+"Yirmibirinci Söz",
+"İkinci Makam",
+"Beşinci Vecih"
+],
+"url": "https://www.erisale.com/tr/sozler/yirmibirinci-soz-ikinci-makam",
+"ar": "اَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّج۪يمِ",
+"meal": "Kovulmuş şeytanın şerrinden Allah'a sığınırım.",
+"ref": "Buhârî, Bed’ü’l-halk 11, Edeb 44, 76; Müslim, Birr 109",
+"context": [
+[
+[
+"t",
+"Eğer Desen: “Bu derece mü'minlere muzır ve müz'ic olan vesvese, ne hikmete binâen bize belâ olmuş?”"
+]
+],
+[
+[
+"t",
+"Elcevab: İfrata varmamak, hem galebe çalmamak şartıyla, asl‑ı vesvese teyakkuza sebebdir, taharrîye dâîdir, ciddiyete vesiledir. Lâkaydlığı atar, tehâvünü def'eder. Onun için Hakîm-i Mutlak, şu dâr-ı imtihanda, şu meydân-ı müsâbakada, bize bir kamçı-yı teşvik olarak vesveseyi şeytanın eline vermiş; beşerin başına vuruyor. Şâyet ziyâde incitse, Hakîm-i Rahîm’e şekvâ etmeli, "
+],
+[
+"a",
+"اَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّج۪يمِ",
+"hadis",
+"Kovulmuş şeytanın şerrinden Allah'a sığınırım.",
+"Buhârî, Bed’ü’l-halk 11, Edeb 44, 76; Müslim, Birr 109"
+],
+[
+"t",
+" demeli…"
+]
+]
+]
+},
+{
+"id": "sozler:2585:0",
+"book": "sozler",
+"page": "415",
+"section": [
+"Yirmiikinci Söz",
+"Hâtime"
+],
+"url": "https://www.erisale.com/tr/sozler/yirmiikinci-soz-hatime",
+"ar": "لَٓا اِلٰهَ اِلَّا اللّٰهُ وَحْدَهُ لَا شَر۪يكَ لَهُ ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْي۪ي وَيُم۪يتُ وَهُوَ حَيٌّ لَا يَمُوتُ بِيَدِهِ الْخَيْرُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَد۪يرٌ",
+"meal": "Allah'tan başka ibadete lâyık hiçbir ilâh yoktur. O birdir; Onun hiçbir şeriki yoktur. Mülk Ona ait, hamd Ona mahsustur. Hayatı veren de Odur, ölümü veren de Odur. O, kendisine asla ölüm ârız olmayan Hayy-ı Ezelîdir. Bütün hayır Onun elindedir. O her şeye hakkıyla kàdirdir.",
+"ref": "Buharî, Ezân: 155; Teheccüd: 21; Müslim, Zikir: 28, 30, 74, 75, 76; Tirmizî, Mevâkıt: 108; Hac: 104; Nesâî, Sehiv: 83-86; İbni Mâce, Dua: 10, 14, 16; Ebû Dâvud, Menâsik: 56; Dârîmî, Salât: 88, 90; Muvatta', Hac: 121, 243; Kur'an: 20, 22; Müsned, 1:47; 2:5; 3:320; 4:4; 5:191",
+"context": [
+[
+[
+"t",
+"Ey aklı hüşyâr, kalbi müteyakkız arkadaş! Eğer şu Yirmiikinci Söz’ün başından buraya kadar fehmetmişsen, On iki Lem'a’yı birden elinde tut. Binler elektrik kuvvetinde bir sirâc‑ı hakikat bularak, Arş-ı A'zamdan uzatılıp gelen Âyât-ı Kur'âniye’ye yapış. Burâk-ı tevfike bin, semâvât-ı hakàikta urûc et, Arş-ı Mârifetullâh’a çık, "
+],
+[
+"a",
+"اَشْهَدُ اَنْ لَٓا اِلٰهَ اِلَّا اَنْتَ وَحْدَكَ لَا شَر۪يكَ لَكَ",
+"arabi",
+"Senden başka ilâh olmadığına şehadet ederim. Sen birsin ve Senin hiçbir şerikin yoktur.",
+"Hadis-i Şeriften iktibâs olarak. Bk. Buharî, Ezân: 155; Teheccüd: 21; Müslim, Zikir: 28, 30, 74, 75, 76; Tirmizî, Mevâkıt: 108; Hac: 104; Nesâî, Sehiv: 83-86; İbni Mâce, Dua: 10, 14, 16; Ebû Dâvud, Menâsik: 56; Dârîmî, Salât: 88, 90; Muvatta', Hac: 121, 243; Kur'an: 20, 22; Müsned, 1:47; 2:5; 3:320; 4:4; 5:191"
+],
+[
+"t",
+" de. Ve "
+],
+[
+"a",
+"لَٓا اِلٰهَ اِلَّا اللّٰهُ وَحْدَهُ لَا شَر۪يكَ لَهُ ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْي۪ي وَيُم۪يتُ وَهُوَ حَيٌّ لَا يَمُوتُ بِيَدِهِ الْخَيْرُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَد۪يرٌ",
+"hadis",
+"Allah'tan başka ibadete lâyık hiçbir ilâh yoktur. O birdir; Onun hiçbir şeriki yoktur. Mülk Ona ait, hamd Ona mahsustur. Hayatı veren de Odur, ölümü veren de Odur. O, kendisine asla ölüm ârız olmayan Hayy-ı Ezelîdir. Bütün hayır Onun elindedir. O her şeye hakkıyla kàdirdir.",
+"Buharî, Ezân: 155; Teheccüd: 21; Müslim, Zikir: 28, 30, 74, 75, 76; Tirmizî, Mevâkıt: 108; Hac: 104; Nesâî, Sehiv: 83-86; İbni Mâce, Dua: 10, 14, 16; Ebû Dâvud, Menâsik: 56; Dârîmî, Salât: 88, 90; Muvatta', Hac: 121, 243; Kur'an: 20, 22; Müsned, 1:47; 2:5; 3:320; 4:4; 5:191"
+],
+[
+"t",
+" diyerek, bütün mevcûdât‑ı kâinâtın başları üstünde ve mescid-i kebîr-i âlemde vahdâniyeti ilân et!‥"
+]
+],
+[
+[
+"a",
+"سُبْحَانَكَ لَا عِلْمَ لَنَٓا اِلَّا مَا عَلَّمْتَنَٓا اِنَّكَ اَنْتَ الْعَل۪يمُ الْحَك۪يمُ",
+"ayet",
+"Seni her türlü noksandan tenzih ederiz. Senin bize öğrettiğinden başka bilgimiz yoktur. Muhakkak ki Sen, ilmi ve hikmeti her şeyi kuşatan Alîm-i Hakîmsin.",
+"Bakara Sûresi, 2:32"
+]
+]
+]
+},
+{
+"id": "sozler:2832:0",
+"book": "sozler",
+"page": "458",
+"section": [
+"Yirmidördüncü Söz",
+"Üçüncü Dal",
+"Altıncı Asıl:"
+],
+"url": "https://www.erisale.com/tr/sozler/yirmidorduncu-soz-ucuncu-dal",
+"ar": "اِنَّ ف۪ي اُمَّت۪ي مُحَدَّثُونَ",
+"meal": "Ümmetimin içinde muhaddesûn (ilhama mazhar olanlar) vardır.",
+"ref": "Buhari, Fadâilü's-Sahâbe: 6, Enbiyâ: 54; Müslim, Fadâilü's-Sahâbe: 23; Tirmizi, Menâkıb: 17; Müsned, 6:55; el-Kurtubî, el-Câmi'li Ahkâm'l-Kur'ân 13:174.",
+"context": [
+[
+[
+"t",
+"Dördüncü Asıl: Ehâdîs‑i Şerîfe râvilerinin bazı kavilleri veyâhut istinbat ettikleri mânâları, metn-i hadîsten telâkki ediliyordu. Hâlbuki insan hatâdan hàlî olmadığı için hilâf-ı vâki bazı istinbatları veya kavilleri hadîs zannedilerek za'fına hükmedilmiş."
+]
+],
+[
+[
+"t",
+"Beşinci Asıl: "
+],
+[
+"a",
+"اِنَّ ف۪ي اُمَّت۪ي مُحَدَّثُونَ",
+"hadis",
+"Ümmetimin içinde muhaddesûn (ilhama mazhar olanlar) vardır.",
+"Buhari, Fadâilü's-Sahâbe: 6, Enbiyâ: 54; Müslim, Fadâilü's-Sahâbe: 23; Tirmizi, Menâkıb: 17; Müsned, 6:55; el-Kurtubî, el-Câmi'li Ahkâm'l-Kur'ân 13:174."
+],
+[
+"t",
+" yani "
+],
+[
+"a",
+"مُلْهَمُونَ",
+"arabi",
+"Kendilerine ilhâm olunan kimseler",
+"REF-YOK"
+],
+[
+"t",
+" sırrınca bazı ehl‑i keşf ve ehl-i velâyet olan muhaddisîn-i muhaddesûn ilhâmlarıyla gelen bazı maânî, hadîs telâkki edilmiş. Hâlbuki, ilhâm-ı evliyâ – bazı ârızalarla – hatâ olabilir. İşte bu nev'iden bir kısım, hilâf-ı hakikat çıkabilir."
+]
+],
+[
+[
+"t",
+"Altıncı Asıl: Beyne'n‑nâs iştihâr bulmuş bazı hikâyeler bulunuyor ki; durûb-u emsâl hükmüne geçer. Hakîki mânâsına bakılmaz. Ne maksad için sevkedilir, ona bakılır. İşte bu nev'iden beyne'n-nâs teârüf etmiş bazı kıssa ve hikâyâtı, Resûl-i Ekrem Aleyhissalâtü Vesselâm bir maksad-ı irşadî için temsîl ve kinâye nev'inden zikredivermiş. Şu nev'i mes'elelerin mânâ-yı hakîkisinde kusur varsa, örf ve âdât-ı nâsa aittir ve teârüf ve tesâmu'-u umumîye râci'dir."
+]
+]
+]
+},
+{
+"id": "sozler:2873:0",
+"book": "sozler",
+"page": "466",
+"section": [
+"Yirmidördüncü Söz",
+"Üçüncü Dal",
+"Onuncu Asıl:"
+],
+"url": "https://www.erisale.com/tr/sozler/yirmidorduncu-soz-ucuncu-dal",
+"ar": "مَنْ قَرَاَ هٰذَا اُعْطِيَ لَهُ مِثْلُ ثَوَابِ مُوسٰى وَهَارُونَ",
+"meal": "Kim bunu okursa, Mûsâ ile Hârun'un sevaplarının misli ona verilir.",
+"ref": "Şeyh Ahmed Gümüşhanevî, Mecmuatü'l-Ahzâb, s. 263",
+"context": [
+[
+[
+"t",
+"Şimdi terğîb ve teşvik için o mübhem ferd‑i mükemmel, mutlak bir sûrette her yerde bulunmasının imkânını vâki bir sûrette göstermekle hayra şevki ve şerden nefreti tahrîk etmektir."
+]
+],
+[
+[
+"t",
+"Hem de şu âlemin mikyâsıyla, âlem‑i ebedînin şeyleri tartılmaz. Buranın en büyüğü, oranın en küçüğüne muvâzi gelemez. Sevâb-ı a'mâl o âleme baktığı için dünyevî nazarımız ona dar geliyor, aklımıza sığıştıramıyoruz. Meselâ: "
+],
+[
+"a",
+"مَنْ قَرَاَ هٰذَا اُعْطِيَ لَهُ مِثْلُ ثَوَابِ مُوسٰى وَهَارُونَ",
+"hadis",
+"Kim bunu okursa, Mûsâ ile Hârun'un sevaplarının misli ona verilir.",
+"Şeyh Ahmed Gümüşhanevî, Mecmuatü'l-Ahzâb, s. 263"
+],
+[
+"t",
+"Yani: "
+],
+[
+"a",
+"اَلْحَمْدُ لِلّٰهِ رَبِّ السَّمٰوَاتِ وَرَبِّ الْاَرَض۪ينَ ❋ رَبِّ الْعَالَم۪ينَ وَلَهُ الْكِبْرِيَاءُ فِي السَّمٰوَاتِ وَالْاَرْضِ وَهُوَ الْعَز۪يزُ الْحَك۪يمُ ❋ اَلْحَمْدُ لِلّٰهِ رَبِّ السَّمٰوَاتِ وَرَبِّ الْاَرَض۪ينَ ❋ رَبِّ الْعَالَم۪ينَ وَلَهُ الْعَظَمَةُ فِي السَّمٰوَاتِ وَالْاَرْضِ وَهُوَ الْعَز۪يزُ الْحَك۪يمُ ❋ وَلَهُ الْمُلْكُ رَبُّ السَّمٰوَاتِ وَهُوَ الْعَز۪يزُ الْحَك۪يمُ",
+"arabi",
+"Hamd o Allah'a mahsustur ki, Göklerin Rabbi, Yerlerin Rabbi, Âlemlerin Rabbidir. Göklerde ve yerde kibriyâ Ona mahsustur. Onun kudreti her şeye galiptir ve hikmeti her şeyi kuşatır. Hamd o Allah'a mahsustur ki, Göklerin Rabbi, Yerlerin Rabbi, Âlemlerin Rabbidir. Göklerde ve yerde azamet Onundur. Onun kudreti her şeye galiptir ve hikmeti her şeyi kuşatır. Mülk de Ona âittir. O Göklerin Rabbidir. Onun kudreti her şeye galiptir ve hikmeti her şeyi kuşatır.",
+"REF-BSN"
+]
+],
+[
+[
+"t",
+"İnsafsız ve dikkatsizlerin en ziyâde nazar‑ı dikkatini celbeden şu gibi rivâyetlerdir. Hakikati şudur ki: Dünyada dar nazarımızla, kısacık fikrimizle Mûsa ve Hârun Aleyhimesselâm’ın sevâblarını ne derece tasavvur ediyoruz, biliyoruz. Âlem-i ebediyette Rahîm-i Mutlak, saâdet-i ebediyede nihâyetsiz ihtiyaç içinde bir abdine, bir tek virde mukâbil vereceği hakikat-i sevâb, o iki Zât’ın sevâblarına – fakat dâire-i ilmimize ve tahminimize giren sevâblarına – müsâvî olabilir."
+]
+]
+]
+},
+{
+"id": "sozler:2886:0",
+"book": "sozler",
+"page": "468",
+"section": [
+"Yirmidördüncü Söz",
+"Üçüncü Dal",
+"Onbirinci Asıl:"
+],
+"url": "https://www.erisale.com/tr/sozler/yirmidorduncu-soz-ucuncu-dal",
+"ar": "تَنَامُ عَيْن۪ي وَلَا يَنَامُ قَلْب۪ي",
+"meal": "Benim gözüm uyur, fakat kalbim uyumaz.",
+"ref": "Buhari, Teheccüd 16, Teravih 1, Menâkıb 24.",
+"context": [
+[
+[
+"t",
+"Onbirinci Asıl: Nasıl, Kur'ân‑ı Hakîm’in müteşâbihâtı var; te'vile muhtaçtır veyâhut mutlak teslîm istiyor. Ehâdîsin de Kur'ân’ın müteşâbihâtı gibi müşkülâtı vardır. Bazen çok dikkatli bir tefsire ve tâbire muhtaçtır. Geçmiş misâllerle iktifâ edebilirsiniz."
+]
+],
+[
+[
+"t",
+"Evet, nasıl ki hüşyâr olan adam, yatmış olan adamın rüyasını tâbir eder; öyle de, bazen uykuda olan bir adam, yanında uyanık olan konuşanların sözlerini işitiyor. Fakat kendi âlem‑i menâmına tatbik eder bir tarzda mânâ veriyor, tâbir ediyor. Öyle de: Ey gaflet ve felsefe uykusu içinde tenvîm edilen insafsız adam!‥ Sırr-ı "
+],
+[
+"a",
+"مَا زَاغَ الْبَصَرُ وَمَا طَغٰى",
+"ayet",
+"Göz ne şaştı, ne de başka bir şeye baktı.",
+"Necm Sûresi, 53:17"
+],
+[
+"t",
+" ve "
+],
+[
+"a",
+"تَنَامُ عَيْن۪ي وَلَا يَنَامُ قَلْب۪ي",
+"hadis",
+"Benim gözüm uyur, fakat kalbim uyumaz.",
+"Buhari, Teheccüd 16, Teravih 1, Menâkıb 24."
+],
+[
+"t",
+" hükmüne mazhar ve hakîki hüşyâr ve yakzân olan Zât’ın gördüğünü sen kendi rüyanda inkâr değil, tâbir et. Evet uykuda bir adamı bir sinek ısırsa, müdhiş bir harpte yaralar alır gibi bir hakikat‑i nevmiye bazen telâkki eder. Ondan sorulsa, “Hakikaten ben yaralandım. Bana top, tüfek atıldı!” diyecek. Yanında oturanlar onun uykusundaki ızdırâbına gülüyorlar. İşte bu nevm-âlûd nazar-ı gaflet ve fikr-i felsefe elbette hakàik-ı Nübüvvet’e mehenk olamazlar."
+]
+],
+[
+[
+"t",
+"Onikinci Asıl: Nazar‑ı Nübüvvet ve tevhid ve îmân; vahdete, âhirete, Ulûhiyet’e baktığı için, hakàikı ona göre görür. Ehl-i felsefe ve hikmetin nazarı; kesrete, esbâba, tabiata bakar, ona göre görür. Nokta-i nazar birbirinden çok uzaktır. Ehl-i felsefenin en büyük bir maksadı, ehl-i usûli'd-din ve ulemâ-i ilm-i kelâmın makàsıdı içinde görünmeyecek bir derecede küçük ve ehemmiyetsizdir."
+]
+]
+]
+}
+]
+}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% from "_entry.html" import entry_card %}
+{% block title %}Câmiu'l-Usûl {{ item.number }} · Hadis{% endblock %}
+{% block content %}{{ entry_card(item) }}{% endblock %}

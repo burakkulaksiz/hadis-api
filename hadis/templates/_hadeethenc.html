@@ -1,5 +1,5 @@
 {% from "_bookmark.html" import controls %}
-{% from "_ui.html" import term_badge, term_link %}
+{% from "_ui.html" import term_badge, term_link, risale_button %}
 {% macro he_card(item) %}
 <article class="card bg-base-100 shadow-sm mb-4">
   <div class="card-body gap-3 p-5">
@@ -29,6 +29,7 @@
       </div>
     </details>
     {% endif %}
+    {{ risale_button("hadeethenc", item.number) }}
     {{ controls("hadeethenc", item.number) }}
     <details class="collapse collapse-arrow bg-base-200 text-xs">
       <summary class="collapse-title text-xs text-base-content/60">Kaynak</summary>

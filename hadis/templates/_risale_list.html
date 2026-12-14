@@ -1,0 +1,3 @@
+{% from "_risale.html" import quote_card %}
+{% for q in quotes %}{{ quote_card(q, compact=compact) }}{% else %}<p class="text-sm text-base-content/60">Kayıt yok.</p>{% endfor %}
+{% if quotes %}<p class="text-xs text-base-content/50">Risale metni, meal ve kaynak notu eRisale'den; eşleşme hesaplanmıştır.</p>{% endif %}

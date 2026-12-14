@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Risale-i Nur'daki hadisler · Hadis{% endblock %}
+{% block content %}
+<h1 class="text-xl font-bold mb-1">Risale-i Nur'daki hadisler</h1>
+<p class="text-sm text-base-content/70 mb-3">Bediüzzaman'ın Risale-i Nur'da andığı hadisler, geçtikleri yerdeki yorumlarıyla. Hadis kartlarında da "Risale-i Nur'da" düğmesiyle görünür.</p>
+<div class="stats shadow-sm bg-base-100 w-full mb-4">
+  <div class="stat py-3"><div class="stat-title">Hadis alıntısı</div><div class="stat-value text-2xl">{{ total }}</div></div>
+  <div class="stat py-3"><div class="stat-title">Kaynaklarımızda eşleşen</div><div class="stat-value text-2xl">{{ matched }}</div></div>
+</div>
+<ul class="list bg-base-100 rounded-box shadow-sm mb-4">
+  {% for b in books %}
+  <li><a href="/risale/k/{{ b.slug }}" class="list-row py-3 items-center">
+    <div class="list-col-grow font-medium">{{ b.name }}</div>
+    <div class="text-sm text-base-content/60">{{ b.count }}</div>
+  </a></li>
+  {% endfor %}
+</ul>
+<p class="text-xs text-base-content/50">Kaynak: <a class="link" href="https://www.erisale.com" target="_blank" rel="noopener">eRisale</a> (Risale-i Nur Külliyatı). Yalnızca hadis alıntıları ve çevresindeki paragraflar alınmıştır; meal ve kaynak notları eRisale'nindir. Kişisel kullanım.</p>
+{% endblock %}

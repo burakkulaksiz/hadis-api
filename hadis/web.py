@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from hadis import api, glossary, sunnah, topics, userdb
+from hadis import api, glossary, risale, sunnah, topics, userdb
 from hadis.normalize import GRADE_CATEGORIES
 
 templates = Jinja2Templates(directory=str(Path(__file__).with_name("templates")))
@@ -303,3 +303,35 @@ def sunnah_toggle(request: Request, item_id: str):
         raise HTTPException(404)
     on = userdb.toggle_practice(item_id)
     return templates.TemplateResponse(request, "_practice_button.html", {"id": item_id, "on": on})
+
+
+templates.env.globals.update(risale_count=risale.count)
+
+
+@pages.get("/risale", response_class=HTMLResponse)
+def risale_home(request: Request):
+    bs = risale.books()
+    return render(request, "risale.html", books=bs, total=sum(b["count"] for b in bs),
+                  matched=sum(b["matched"] for b in bs))
+
+
+@pages.get("/risale/k/{book}", response_class=HTMLResponse)
+def risale_book(request: Request, book: str):
+    name, quotes = risale.book_quotes(book)
+    if name is None:
+        raise HTTPException(404)
+    return render(request, "risale_book.html", name=name, quotes=quotes)
+
+
+@pages.get("/risale/bagli/{collection}/{number}", response_class=HTMLResponse)
+def risale_linked(request: Request, collection: str, number: str):
+    return templates.TemplateResponse(request, "_risale_list.html",
+                                      {"quotes": risale.quotes_for(collection, number), "compact": True})
+
+
+@pages.get("/camiul-usul/{number}", response_class=HTMLResponse)
+def jamiusul_page(request: Request, number: str):
+    item = topics.entry_by_number(number, "jamiusul")
+    if item is None:
+        raise HTTPException(404)
+    return render(request, "jamiusul_page.html", item=item)
