@@ -22,11 +22,12 @@ from hadis.normalize import normalize, normalize_arabic
 DATA = Path(__file__).resolve().parent.parent / "data" / "risale_hadisler.json"
 SLUG = "risale"
 RELATION = "risale_quote"
-METHOD = "idf-coverage+phrase-v1"
+METHOD = "idf-coverage+phrase-v2"
 MIN_IDF = 2.5
 MIN_COV = 0.8            # kaynak notu kitabı doğrulamıyorsa
 MIN_COV_REF = 0.65       # kaynak notunda o kitap geçiyorsa
-MIN_PHRASE_SHORT = 0.75  # 3'ten az nadir kelimeli kısa alıntılarda ardışık ifade oranı
+MIN_PHRASE_SHORT = 0.6   # 3'ten az nadir kelimeli kısa alıntı: kaynak notu kitabı gösteriyorsa ardışık ifade oranı
+MIN_PHRASE_NOREF = 0.25  # kaynak notu kitabı göstermiyorsa en az ifade oranı
 TARGETS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "hadeethenc", "jamiusul"]
 REF_NAMES = {  # kaynak notundaki adlar (normalize edilmiş Türkçe) -> koleksiyon
     "bukhari": ["buhari"], "muslim": ["muslim"], "abudawud": ["ebu davud", "ebû dâvûd"],
@@ -83,8 +84,10 @@ def match(index, texts, quote_ar, ref):
             if cov < MIN_COV_REF:
                 continue
             ph = phrase_ratio(words, texts[book][k])
-            if len(rare) < 3 and ph < MIN_PHRASE_SHORT:
-                continue
+            if len(rare) < 3 and ph < (MIN_PHRASE_SHORT if book in named else 1.0):
+                continue  # kısa alıntı: not kitabı göstermiyorsa ifade tam geçmeli
+            if book not in named and ph < (0.5 if len(words) <= 8 else MIN_PHRASE_NOREF):
+                continue  # not kitabı göstermiyorsa: kısa alıntıda ifadenin yarısı ardışık geçmeli
             if cov < (MIN_COV_REF if book in named else MIN_COV):
                 continue
             if cov < MIN_COV and ph < 0.5:  # yalnız kaynak notuna dayanan zayıf eşleşmede ifade de tutmalı
@@ -143,7 +146,7 @@ def run(db_path=None, log=print):
             "SELECT value, hadith_id FROM hadith_numbers WHERE collection_id=? AND scheme='risale.id'", (coll,))}
         keep = set()
         for i, q in enumerate(data["quotes"], 1):
-            attrs = {k: q[k] for k in ("book", "page", "section", "url", "ref")}
+            attrs = {k: q.get(k) for k in ("book", "page", "section", "url", "ref", "basis")}
             hid = existing.get(q["id"])
             if hid is None:
                 hid = conn.execute("INSERT INTO hadiths(collection_id, section_id, sort_key, attributes_json) VALUES (?,?,?,?)",

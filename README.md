@@ -69,6 +69,18 @@ Telefon öncelikli sayfalar: `/` (tekrarsız okuma ve ilerleme), `/oku/{kitap}`,
   proje tarafından yazılmış kısa başlık taşır; hadis metni, derece ve şerh veritabanından (HadeethEnc) gelir. Fıkhî hüküm yazılmaz.
 - Yalnızca sahih/hasen hadisler; Docker build'de `python -m hadis.sunnah` her referansı doğrular. Madde kimlikleri (s001…) kalıcıdır.
 
+## Risale-i Nur'daki hadisler
+
+- `/risale`: Risale-i Nur'da geçen hadisler kitap kitap; her alıntıda Arapça, eRisale meali, kaynak notu ve **Risale'deki yorumu**
+  (alıntının paragrafı + bir önceki ve bir sonraki paragraf), eRisale'ye bağlantı. Hadis kartlarında "Risale-i Nur'da" düğmesi.
+- Kaynak: erisale.com herkese açık bölüm sayfaları (kişisel, ticari olmayan kullanım). Tam metin saklanmaz; site bir kez
+  yavaşça tarandı, yalnızca alıntılar ve çevresindeki paragraflar `hadis/data/risale_hadisler.json`'a yazıldı
+  (`scripts/extract_risale.py`). Şifreli kitap içeriği kullanılmaz.
+- Hadis sayılan: sitenin "hadis" diye işaretlediği Arapça ibareler + kaynak notu hadis kaynağı gösteren "arabi" ibareler (`basis`).
+- Kendi kitaplarımızla eşleştirme **hesaplanmıştır** (`python -m hadis.importers.risale`, `hadith_links.relation='risale_quote'`,
+  yöntem ve skor `note`'ta). Eşleşmeyenler "kaynaklarımızda eşleşmedi" etiketiyle gösterilir. Risale koleksiyonu arama,
+  rastgele ve koleksiyon listesine karışmaz.
+
 ## Tekrarsız okuma
 Önerilen sıra: Buhârî → Müslim → Ebû Dâvûd → Tirmizî → Nesâî → İbn Mâce → Muvatta.
 

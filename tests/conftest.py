@@ -15,6 +15,7 @@ import hadis.importers.takhrij_links as takhrij
 FIXTURES = Path(__file__).parent / "fixtures" / "fawazahmed0" / "1"
 TAJRID_FIXTURE = Path(__file__).parent / "fixtures" / "openiti" / tajrid.RAW.name
 HUMAYDI_FIXTURE = Path(__file__).parent / "fixtures" / "openiti" / (humaydi.VERSION_URI + ".txt")
+RISALE_FIXTURE = Path(__file__).parent / "fixtures" / "risale" / "risale_hadisler.json"
 JAMIUSUL_FIXTURE = Path(__file__).parent / "fixtures" / "openiti" / (jamiusul.VERSION_URI + ".txt")
 
 
@@ -54,6 +55,9 @@ def db_path(tmp_path_factory):
     import hadis.importers.openiti_bayquniyya as bayq
     mp.setattr(bayq, "fetch", fake_openiti_fetch)
     bayq.run(path, log=lambda *a: None)[0].close()
+    import hadis.importers.risale as risale_imp
+    mp.setattr(risale_imp, "DATA", RISALE_FIXTURE)
+    risale_imp.run(path, log=lambda *a: None)[0].close()
     yield path
     mp.undo()
 

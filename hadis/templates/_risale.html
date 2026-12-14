@@ -1,8 +1,8 @@
 {% from "_ui.html" import term_link %}
 {% macro context_par(segs, q) %}
-<p class="text-[0.95rem] leading-relaxed">{% for s in segs %}{% if s[0] == "t" %}{{ s[1] }}{% else %}{% set hit = (s[2] == "hadis" and s[1].strip() == q.ar) %}<span class="arabic text-[1.15rem] {{ 'bg-accent/15 rounded px-1' if hit }}" lang="ar" dir="rtl">{{ s[1] }}</span>{% if s[3] and not hit %} <span class="text-base-content/60 text-sm">({{ s[3] }})</span>{% endif %}{% endif %}{% endfor %}</p>
+<p class="text-[0.95rem] leading-relaxed">{% for s in segs %}{% if s[0] == "t" %}{{ s[1] }}{% else %}{% set hit = (s[1].strip() == q.ar) %}<span class="arabic text-[1.15rem] {{ 'bg-accent/15 rounded px-1' if hit }}" lang="ar" dir="rtl">{{ s[1] }}</span>{% if s[3] and not hit %} <span class="text-base-content/60 text-sm">({{ s[3] }})</span>{% endif %}{% endif %}{% endfor %}</p>
 {% endmacro %}
-{% macro quote_card(q, compact=False) %}
+{% macro quote_card(q, compact=False, open=False) %}
 <article id="{{ q.id }}" class="card bg-base-100 shadow-sm mb-3 scroll-mt-20 {{ 'border border-accent/30' if compact }}">
   <div class="card-body p-4 gap-2">
     <div class="text-xs text-base-content/60">{{ q.book_name }}{% if q.section %} · {{ q.section[-1] }}{% endif %}{% if q.page %} · s. {{ q.page }}{% endif %}</div>
@@ -11,7 +11,8 @@
     {% elif q.fallback %}<p>{{ q.fallback.turkish }}</p><p class="text-xs text-base-content/50 -mt-1">Türkçe: eşleşen rivayetten ({{ q.fallback.name }} {{ q.fallback.number }})</p>
     {% else %}<p class="italic text-sm text-base-content/60">Türkçe meal yok.</p>{% endif %}
     {% if q.ref %}<p class="text-xs text-base-content/70"><span class="font-semibold">Kaynak notu:</span> {{ q.ref }}</p>{% endif %}
-    <details class="collapse collapse-arrow bg-base-200" {% if compact %}open{% endif %}>
+    {% if q.basis == "kaynak" %}<p class="text-xs text-base-content/50">eRisale bu ibareyi "hadis" diye işaretlememiş; kaynak notu hadis kaynağı gösterdiği için alındı (hadisten iktibas olabilir).</p>{% endif %}
+    <details class="collapse collapse-arrow bg-base-200" {% if open %}open{% endif %}>
       <summary class="collapse-title text-sm font-medium">Risale'deki yorumu</summary>
       <div class="collapse-content flex flex-col gap-2">
         {% for segs in q.context %}{{ context_par(segs, q) }}{% endfor %}

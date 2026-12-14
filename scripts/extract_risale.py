@@ -2,17 +2,36 @@
 
 Girdi: tarayıcının kaydettiği blok JSON'ları (sitenin herkese açık sayfalarındaki SSR `initialBlocks`) ve
 herkese açık içindekiler (toc-tr.json). Tam metin saklanmaz: yalnızca sitenin "hadis" olarak işaretlediği
-Arapça alıntılar, sitenin meali ve kaynak notu ile alıntının geçtiği paragraf + bir önceki ve bir sonraki paragraf.
+ya da kaynak notunda hadis kaynağı gösterilen Arapça alıntılar, sitenin meali ve kaynak notu ile alıntının geçtiği paragraf + bir önceki ve bir sonraki paragraf.
 Kullanım: python scripts/extract_risale.py BLOK_DIZINI toc-tr.json
 """
 import glob
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "hadis" / "data" / "risale_hadisler.json"
 TEXT_TYPES = {"Paragraph", "CenteredParagraph", "Blockquote"}
+# Sitenin "arabi" dediği ama kaynak notunda hadis kaynağı gösterilen ibareler de alınır (basis="kaynak").
+HADITH_REF = re.compile(
+    r"hadis|hadîs|Buh[aâ]r[iîı]|M[uü]slim|Tirmiz|D[aâ]v[uû]d|Nes[aâ][iîı]|[İI]bn[-i ]*M[aâ]ce|M[uü]sned|H[aâ]kim|"
+    r"M[uü]stedrek|Taber[aâ]n|Beyhak|Deylem|Acl[uû]n|Ke[şs]f[uü]'?l-?Haf|Muvatta|D[aâ]rim|Bezz[aâ]r|[İI]bn[-i ]*Hibb|"
+    r"Heysem|Kenz[uü]'?l-?Umm", re.I)
+QURAN_REF = re.compile(r"S[uû]re|[âa]yet|Kur'?[aâ]n", re.I)
+
+
+def basis(seg):
+    """Alıntı hadis mi? "isaret": site "hadis" diye işaretlemiş; "kaynak": "arabi" ama kaynak notu hadis kaynağı."""
+    if seg[0] != "a":
+        return None
+    if seg[2] == "hadis":
+        return "isaret"
+    ref = seg[4] or ""
+    if seg[2] == "arabi" and HADITH_REF.search(ref) and not QURAN_REF.search(ref):
+        return "kaynak"
+    return None
 
 
 def segments(node, out=None):
@@ -55,7 +74,7 @@ def main(block_dir, toc_path):
             page[book] = "".join(s[1] for s in segments(c))
             continue
         segs = segments(c)
-        had = [s for s in segs if s[0] == "a" and s[2] == "hadis"]
+        had = [s for s in segs if basis(s)]
         if not had:
             continue
         # bağlam: aynı kitapta önceki ve sonraki metin bloğu (başlık/sayfa no değil)
@@ -82,13 +101,15 @@ def main(block_dir, toc_path):
                 "page": page.get(book),
                 "section": [h[2] for h in sec],
                 "url": f"https://www.erisale.com/tr/{book}/{sec[-1][3]}" if sec and sec[-1][3] else f"https://www.erisale.com/tr/{book}",
+                "basis": basis(s),
                 "ar": s[1].strip(),
                 "meal": s[3].strip(),
                 "ref": "" if s[4] == "REF-YOK" else s[4].strip(),
                 "context": [x for x in (neighbour(-1), segs, neighbour(1)) if x],
             })
     data = {
-        "_note": ("Risale-i Nur'daki hadis alıntıları. Metin, meal ve kaynak notu erisale.com'dan (sitenin 'hadis' işareti); "
+        "_note": ("Risale-i Nur'daki hadis alıntıları. Metin, meal ve kaynak notu erisale.com'dan (sitenin 'hadis' işareti ya da "
+                  "kaynak notu hadis kaynağı gösteren Arapça ibareler); "
                   "yalnızca alıntı ve çevresindeki paragraflar saklanır, tam metin saklanmaz. Kişisel kullanım."),
         "source": "https://www.erisale.com",
         "fetched": date.today().isoformat(),
